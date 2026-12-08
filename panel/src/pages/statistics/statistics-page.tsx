@@ -1,7 +1,8 @@
 import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { ChartColumnBig, Shapes, Store } from "lucide-react";
-import { PageHeader, PanelSkeleton } from "@/components/panel";
+import { ChartPanelSkeleton, FiguresSkeleton } from "@/components/skeletons";
+import { PageHeader } from "@/components/panel";
 import { PeriodPicker } from "@/components/period-picker";
 import { Notice } from "@/components/notice";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -79,7 +80,13 @@ export function StatisticsPage() {
             </TabsContent>
           </>
         ) : (
-          <PanelSkeleton className="mt-6 h-96" />
+          <div className="mt-6 grid gap-6">
+            <FiguresSkeleton />
+            <div className="grid gap-6 xl:grid-cols-2">
+              <ChartPanelSkeleton height={300} />
+              <ChartPanelSkeleton height={300} />
+            </div>
+          </div>
         )}
       </Tabs>
     </>

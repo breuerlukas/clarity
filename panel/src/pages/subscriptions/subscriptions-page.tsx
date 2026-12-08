@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { PageHeader, PanelSkeleton } from "@/components/panel";
+import { FiguresSkeleton, ListGridSkeleton } from "@/components/skeletons";
+import { PageHeader } from "@/components/panel";
 import { Notice } from "@/components/notice";
 import { useAllRecurringPayments } from "@/hooks/use-finances";
 import type { Category, RecurringPayment } from "@/lib/api";
@@ -68,7 +69,10 @@ export function SubscriptionsPage() {
           </div>
         </div>
       ) : (
-        <PanelSkeleton className="h-96" />
+        <div className="grid gap-6">
+          <FiguresSkeleton />
+          <ListGridSkeleton rows={5} />
+        </div>
       )}
       <SubscriptionDialog payment={selected} onClose={() => setSelected(null)} />
     </>

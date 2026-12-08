@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/notice";
-import { PageHeader, Panel, PanelSkeleton } from "@/components/panel";
+import { GoalCardSkeleton } from "@/components/skeletons";
+import { PageHeader, Panel } from "@/components/panel";
 import { useConnections } from "@/hooks/use-finances";
 import { useGoals } from "@/hooks/use-goals";
 import type { SavingsGoal } from "@/lib/api";
@@ -34,7 +35,12 @@ export function GoalsPage() {
         </Button>
       </PageHeader>
       {goals.isError && <Notice className="mb-6">{t("common.error")}</Notice>}
-      {goals.isPending && <PanelSkeleton className="h-56" />}
+      {goals.isPending && (
+        <div className="grid gap-6 md:grid-cols-2 2xl:grid-cols-3">
+          <GoalCardSkeleton />
+          <GoalCardSkeleton />
+        </div>
+      )}
       {goals.data?.length === 0 && (
         <Panel>
           <p className="text-muted-foreground">{t("goals.empty")}</p>

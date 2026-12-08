@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/notice";
-import { PageHeader, Panel, PanelSkeleton } from "@/components/panel";
+import { ChartPanelSkeleton, FiguresSkeleton, ListPanelSkeleton } from "@/components/skeletons";
+import { PageHeader, Panel } from "@/components/panel";
 import { RevenueChart } from "@/components/charts/revenue-chart";
 import { useContracts } from "@/hooks/use-business";
 import { HISTORY_MONTHS, useConnections } from "@/hooks/use-finances";
@@ -63,7 +64,16 @@ export function BusinessOverviewPage() {
           </div>
         </div>
       ) : (
-        <PanelSkeleton className="h-96" />
+        <div className="grid gap-6">
+          <FiguresSkeleton />
+          <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+            <div className="grid gap-6">
+              <ChartPanelSkeleton height={300} />
+              <ListPanelSkeleton rows={3} />
+            </div>
+            <ListPanelSkeleton rows={3} />
+          </div>
+        </div>
       )}
     </>
   );
