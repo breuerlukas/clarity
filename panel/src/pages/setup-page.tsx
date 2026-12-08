@@ -7,6 +7,7 @@ import { AuthHeading } from "@/components/auth-heading";
 import { CodeInput } from "@/components/code-input";
 import { CommandLine } from "@/components/command-line";
 import { Field } from "@/components/field";
+import { SetupCodeInput } from "@/components/setup-code-input";
 import { Notice } from "@/components/notice";
 import { Splash } from "@/components/splash";
 import { Button } from "@/components/ui/button";
@@ -101,20 +102,22 @@ function SetupCodeStep({
         <span className="text-sm font-medium">{t("setup.code_where")}</span>
         <CommandLine command="docker compose logs api | grep setup" />
       </div>
-      <Field
-        label={t("setup.code")}
-        value={setupCode}
-        onChange={(event) => onChange(event.target.value.toUpperCase())}
-        placeholder="XXXX-XXXX-XXXX"
-        autoComplete="off"
-        autoCapitalize="characters"
-        spellCheck={false}
-        autoFocus
-        className="figures tracking-[0.12em]"
-        required
-      />
+      <div className="grid gap-2">
+        <span className="text-sm font-medium">{t("setup.code")}</span>
+        <SetupCodeInput
+          value={setupCode}
+          onChange={onChange}
+          onComplete={onContinue}
+          label={t("setup.code")}
+        />
+      </div>
       {error && <ErrorText error={error} />}
-      <Button type="submit" size="lg" loading={pending}>
+      <Button
+        type="submit"
+        size="lg"
+        loading={pending}
+        disabled={setupCode.length < 12}
+      >
         {t("setup.continue")}
       </Button>
     </StepForm>
