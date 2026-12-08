@@ -3,6 +3,8 @@ package de.lukasbreuer.clarity.api.web.space;
 import de.lukasbreuer.clarity.api.space.SpaceRepository;
 import de.lukasbreuer.clarity.api.space.investment.InvestmentPosition;
 import de.lukasbreuer.clarity.api.space.investment.InvestmentPositionRepository;
+import de.lukasbreuer.clarity.api.space.investment.InvestmentPrice;
+import de.lukasbreuer.clarity.api.space.investment.InvestmentPriceHistory;
 import de.lukasbreuer.clarity.api.web.request.ApiRequestBody;
 import de.lukasbreuer.clarity.api.web.request.UuidParameter;
 import de.lukasbreuer.clarity.api.web.response.ApiResponse;
@@ -14,14 +16,15 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * The ETF and share positions of a space: list, create, change and delete
- * them. Error codes: 5001 unknown space, 8300 unknown position, 8301
+ * The ETF and share positions of a space with their daily prices: list,
+ * create, change and delete them. Saving a position records its price for
+ * the day. Error codes: 5001 unknown space, 8300 unknown position, 8301
  * invalid position.
  */
 @RestController
@@ -29,6 +32,7 @@ import java.util.concurrent.CompletableFuture;
 public final class InvestmentController {
   private final SpaceRepository spaceRepository;
   private final InvestmentPositionRepository positionRepository;
+  private final InvestmentPriceHistory priceHistory;
 
   @RequestMapping(path = "/investments/", method = RequestMethod.GET)
   public CompletableFuture<ApiResponse> findPositions(
@@ -39,8 +43,17 @@ public final class InvestmentController {
       return ApiResponse.error(5001).future();
     }
     return positionRepository.findBySpaceIdOrderByCreatedAt(spaceId.get())
-      .thenApply(positions -> ApiResponse.success(Map.of("positions",
-        positions.stream().map(InvestmentPosition::information).toList())));
+      .thenCompose(positions -> priceHistory.prices(positions)
+        .thenApply(prices -> positionsResponse(positions, prices)));
+  }
+
+  private ApiResponse positionsResponse(
+    List<InvestmentPosition> positions, List<InvestmentPrice> prices
+  ) {
+    return ApiResponse.success(Map.of(
+      "positions", positions.stream().map(InvestmentPosition::information)
+        .toList(),
+      "prices", prices.stream().map(InvestmentPrice::information).toList()));
   }
 
   @RequestMapping(path = "/investments/create/", method = RequestMethod.POST)
@@ -82,7 +95,8 @@ public final class InvestmentController {
   }
 
   private CompletableFuture<ApiResponse> save(InvestmentPosition position) {
-    return positionRepository.save(position).thenApply(saved ->
+    return positionRepository.save(position)
+      .thenCompose(priceHistory::record).thenApply(saved ->
       ApiResponse.success(Map.of("position", saved.information())));
   }
 
@@ -101,7 +115,12 @@ public final class InvestmentController {
     Optional<InvestmentPosition> position
   ) {
     return position.map(found -> positionRepository.delete(found)
-        .thenApply(_ -> ApiResponse.success()))
+        .thenApply(_ -> forgotten(found)))
       .orElse(ApiResponse.error(8300).future());
+  }
+
+  private ApiResponse forgotten(InvestmentPosition position) {
+    priceHistory.forget(position);
+    return ApiResponse.success();
   }
 }

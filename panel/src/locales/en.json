@@ -813,6 +813,18 @@
     "errors": {
       "8300": "This position no longer exists.",
       "8301": "Check name, ISIN, units and prices."
-    }
+    },
+    "chart_label": "Depot value over time",
+    "invested_label": "Invested",
+    "gain": "Gain",
+    "range": "Range",
+    "range_3m": "3 months",
+    "range_1y": "1 year",
+    "range_max": "All",
+    "history_empty": "The curve fills in as you update prices.",
+    "allocation": "Allocation",
+    "positions_count_one": "position",
+    "positions_count_other": "positions",
+    "performance": "Performance"
   }
 }

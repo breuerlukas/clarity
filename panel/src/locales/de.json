@@ -813,6 +813,18 @@
     "errors": {
       "8300": "Diese Position gibt es nicht mehr.",
       "8301": "Prüf Name, ISIN, Stückzahl und Kurse."
-    }
+    },
+    "chart_label": "Depotwert im Verlauf",
+    "invested_label": "Investiert",
+    "gain": "Gewinn",
+    "range": "Zeitraum",
+    "range_3m": "3 Monate",
+    "range_1y": "1 Jahr",
+    "range_max": "Alles",
+    "history_empty": "Die Kurve füllt sich, sobald du Kurse aktualisierst.",
+    "allocation": "Aufteilung",
+    "positions_count_one": "Position",
+    "positions_count_other": "Positionen",
+    "performance": "Performance"
   }
 }

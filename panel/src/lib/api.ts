@@ -123,6 +123,13 @@ export interface InvestmentPosition {
   created_at: number;
 }
 
+/** The price of one position on one day. */
+export interface InvestmentPrice {
+  position: string;
+  date: string;
+  price: number;
+}
+
 export interface InvestmentDraft {
   name: string;
   isin: string;
@@ -554,7 +561,7 @@ export const api = {
     post<{ goal: SavingsGoal }>("/goals/deposit/", { id, amount: String(amount) }),
   deleteGoal: (id: string) => post("/goals/delete/", { id }),
   investments: (space: string) =>
-    get<{ positions: InvestmentPosition[] }>(`/investments/?space=${space}`),
+    get<{ positions: InvestmentPosition[]; prices: InvestmentPrice[] }>(`/investments/?space=${space}`),
   createInvestment: (space: string, draft: InvestmentDraft) =>
     post<{ position: InvestmentPosition }>("/investments/create/", { space, ...investmentPayload(draft) }),
   updateInvestment: (id: string, draft: InvestmentDraft) =>

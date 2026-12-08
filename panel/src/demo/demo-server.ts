@@ -150,13 +150,17 @@ export async function handleDemoRequest(
     case "POST /receipts/cash/":
       return bookReceiptAsCash(database, body);
     case "GET /investments/":
-      return ok({ positions: database.investments.filter((position) => position.space === url.searchParams.get("space")) });
+      {
+      const positions = database.investments.filter((position) => position.space === url.searchParams.get("space"));
+      const held = new Set(positions.map((position) => position.id));
+      return ok({ positions, prices: database.investmentPrices.filter((price) => held.has(price.position)) });
+    }
     case "POST /investments/create/":
-      return createInvestment(database.investments, body);
+      return createInvestment(database.investments, database.investmentPrices, body);
     case "POST /investments/update/":
-      return updateInvestment(database.investments, body);
+      return updateInvestment(database.investments, database.investmentPrices, body);
     case "POST /investments/delete/":
-      return deleteInvestment(database.investments, body.id);
+      return deleteInvestment(database.investments, database.investmentPrices, body.id);
     case "GET /goals/":
       return ok({ goals: database.goals.filter((goal) => goal.space === url.searchParams.get("space")) });
     case "POST /goals/create/":

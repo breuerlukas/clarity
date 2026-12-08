@@ -19,6 +19,13 @@ when it last changed so the page can say how old it is. Fetching prices by
 ISIN from a quote service is the next step and would run in the api only,
 because the panel loads nothing from third parties.
 
+## Price history
+
+Every save records the position's price for that day in `investment_price`
+(one row per position and day, a second change that day overwrites it).
+The depot curve carries each price forward until the next one and uses
+today's units for every day, since buys and sells have no history yet.
+
 ## What counts where
 
 The depot is not everyday money: it stays out of the spending room and the

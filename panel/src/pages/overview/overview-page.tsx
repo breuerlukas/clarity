@@ -84,8 +84,8 @@ export function OverviewPage() {
         </div>
         <div className="flex min-w-0 flex-col gap-6">
           <AccountsCard connections={connections.data} cash={cash.data} viewAll={path("/accounts")} />
-          {investments.data && investments.data.length > 0 && (
-            <InvestmentsCard positions={investments.data} viewAll={path("/investments")} />
+          {investments.data && investments.data.positions.length > 0 && (
+            <InvestmentsCard positions={investments.data.positions} viewAll={path("/investments")} />
           )}
           <ActivityCard transactions={history.data} />
           <UpcomingPayments payments={recurring.data} payday={room?.payday} className="flex-1" />
