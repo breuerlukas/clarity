@@ -150,7 +150,6 @@ function AuthenticatorStep({
           onChange={setCode}
           onComplete={(entered) => confirm.mutate(entered)}
           label={t("setup.totp_code")}
-          disabled={confirm.isPending}
         />
       </div>
       {confirm.error && <ErrorText error={confirm.error} />}

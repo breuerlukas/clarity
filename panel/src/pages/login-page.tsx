@@ -166,7 +166,6 @@ function CodeStep({
         onChange={onCodeChange}
         onComplete={onSubmit}
         label={t("login.code")}
-        disabled={pending}
       />
       {error && (
         <Notice>
