@@ -19,18 +19,51 @@ export function Ledger({
   return <ul className={cn("zebra -mx-2", className)}>{children}</ul>;
 }
 
+function SkeletonRow() {
+  return (
+    <li className="grid grid-cols-[auto_1fr_auto] items-center gap-3 px-2 py-2">
+      <Skeleton className="size-9 rounded-full" />
+      <span className="grid gap-1.5">
+        <Skeleton className="h-4 w-2/5" />
+        <Skeleton className="h-3.5 w-1/4" />
+      </span>
+      <Skeleton className="h-6 w-20 rounded-full" />
+    </li>
+  );
+}
+
 /** Stand-in rows while the data loads, shaped like a {@link LedgerRow}. */
 export function LedgerSkeleton({ rows }: { rows: number }) {
   return (
     <ul className="-mx-2" aria-busy="true">
       {Array.from({ length: rows }, (_, index) => (
-        <li key={index} className="grid grid-cols-[auto_1fr_auto] items-center gap-3 px-2 py-2">
-          <Skeleton className="size-9 rounded-full" />
-          <span className="grid gap-1.5">
-            <Skeleton className="h-4 w-2/5" />
-            <Skeleton className="h-3.5 w-1/4" />
-          </span>
-          <Skeleton className="h-6 w-20 rounded-full" />
+        <SkeletonRow key={index} />
+      ))}
+    </ul>
+  );
+}
+
+const FILL_DAYS = 8;
+const ROWS_PER_DAY = 4;
+
+/**
+ * Stand-in days for a list that fills its box to the bottom of the screen:
+ * day headings with rows under them, more than ever fit, cut off by the box.
+ * Below lg the box grows with its content instead, so only two days show.
+ */
+export function LedgerFillSkeleton() {
+  return (
+    <ul className="-mx-2 max-lg:[&>li:nth-child(n+3)]:hidden" aria-busy="true">
+      {Array.from({ length: FILL_DAYS }, (_, day) => (
+        <li key={day}>
+          <div className="px-2 pt-3 pb-1.5">
+            <Skeleton className="h-4 w-28" />
+          </div>
+          <ul>
+            {Array.from({ length: ROWS_PER_DAY }, (_, row) => (
+              <SkeletonRow key={row} />
+            ))}
+          </ul>
         </li>
       ))}
     </ul>
