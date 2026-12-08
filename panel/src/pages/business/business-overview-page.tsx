@@ -91,9 +91,9 @@ function RevenueFigures({ history }: { history: RevenuePoint[] }) {
   ];
   return (
     <section className="overflow-hidden rounded-3xl border bg-card">
-      <dl className="grid grid-cols-2 gap-px bg-divider lg:grid-cols-4">
+      <dl className="-mr-px -mb-px grid grid-cols-2 lg:grid-cols-4">
         {figures.map((figure) => (
-          <div key={figure.label} className="grid content-start gap-1 bg-card p-5 sm:p-6">
+          <div key={figure.label} className="grid content-start gap-1 border-r border-b border-divider p-5 sm:p-6">
             <dt className="text-sm text-muted-foreground">{figure.label}</dt>
             <dd className="figures text-[clamp(1.25rem,4.5vw,1.75rem)] leading-tight font-extrabold">{figure.value}</dd>
             {figure.note && <dd className="text-sm text-muted-foreground">{figure.note}</dd>}
