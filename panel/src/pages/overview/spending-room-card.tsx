@@ -91,10 +91,9 @@ export function SpendingRoomCard({ room, budget }: { room: SpendingRoom; budget:
             />
           )}
         </div>
-        <span className="text-xs text-muted-foreground">
-          {budget
-            ? t("room.spent", { amount: formatMoney(budget.spent), day, days: room.cycleDays })
-            : t("room.progress", { day, days: room.cycleDays })}
+        <span className="flex justify-between gap-4 text-xs text-muted-foreground">
+          <span>{budget ? t("room.spent", { amount: formatMoney(budget.spent) }) : null}</span>
+          <span>{t("room.progress", { day, days: room.cycleDays })}</span>
         </span>
       </div>
       <MonthlyBudgetDialog open={editing} budget={budget} onClose={() => setEditing(false)} />
