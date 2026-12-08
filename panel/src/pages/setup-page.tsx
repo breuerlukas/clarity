@@ -205,7 +205,7 @@ function ScanStep({
           {answer.totp_secret.match(/.{1,4}/g)?.join(" ")}
         </code>
       </details>
-      <Button type="submit" size="lg" autoFocus>
+      <Button type="submit" size="lg">
         {t("setup.scanned")}
       </Button>
     </StepForm>
