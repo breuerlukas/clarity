@@ -25,6 +25,9 @@ import java.util.concurrent.CompletableFuture;
 /**
  * Creates the owner in two steps: name, password and the setup code from the
  * log first, then a code from the authenticator app to prove it was set up.
+ * The setup code can be checked on its own beforehand, so the panel can say
+ * it is wrong before asking for anything else; that check is throttled like
+ * every other attempt.
  * Error codes: 1001 too many attempts, 1002 wrong setup code or an owner
  * already exists, 1003 password shorter than 12 characters.
  */
@@ -46,6 +49,18 @@ public final class SetupController {
     return ownerRepository.existsByConfirmed(true)
       .thenApply(exists -> ApiResponse.success(Map.of("setup_required",
         !exists)));
+  }
+
+  @PublicEndpoint
+  @RequestMapping(path = "/setup/check/", method = RequestMethod.POST)
+  public CompletableFuture<ApiResponse> check(
+    HttpServletRequest request, @RequestBody String payload,
+    HttpServletResponse response
+  ) {
+    var body = ApiRequestBody.of(payload, response);
+    var rejection = rejectSetup(ClientAddress.of(request).value(),
+      body.getString("setup_code"));
+    return (rejection != null ? rejection : ApiResponse.success()).future();
   }
 
   @PublicEndpoint

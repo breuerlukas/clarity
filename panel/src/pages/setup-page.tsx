@@ -17,16 +17,21 @@ type SetupStep = 1 | 2 | 3 | 4;
 
 /**
  * First setup, one thing per step: the setup code from the server log, the
- * account, the authenticator app, then a code from it. The api checks the
- * setup code only with the account, so a wrong one sends the owner back to
- * the first step with the error. Once the account exists there is no way
- * back past it, because the api has already handed out the key.
+ * account, the authenticator app, then a code from it. The setup code is
+ * checked right away; should it still be refused with the account, the
+ * owner lands back on the first step with the error. Once the account
+ * exists there is no way back past it, because the api has already handed
+ * out the key.
  */
 export function SetupPage() {
   const setup = useSetupStatus();
   const [step, setStep] = useState<SetupStep>(1);
   const [setupCode, setSetupCode] = useState("");
   const [codeError, setCodeError] = useState<Error | null>(null);
+  const check = useMutation({
+    mutationFn: () => api.checkSetupCode(setupCode),
+    onSuccess: () => setStep(2),
+  });
   const [answer, setAnswer] = useState<SetupAnswer | null>(null);
   if (setup.isPending) {
     return <Splash />;
@@ -35,6 +40,7 @@ export function SetupPage() {
     return <Navigate to="/login" replace />;
   }
   const rejectSetupCode = (error: Error) => {
+    check.reset();
     setCodeError(error);
     setStep(1);
   };
@@ -48,10 +54,11 @@ export function SetupPage() {
         <SetupCodeStep
           setupCode={setupCode}
           onChange={setSetupCode}
-          error={codeError}
+          error={check.error ?? codeError}
+          pending={check.isPending}
           onContinue={() => {
             setCodeError(null);
-            setStep(2);
+            check.mutate();
           }}
         />
       )}
@@ -77,11 +84,13 @@ function SetupCodeStep({
   setupCode,
   onChange,
   error,
+  pending,
   onContinue,
 }: {
   setupCode: string;
   onChange: (code: string) => void;
   error: Error | null;
+  pending: boolean;
   onContinue: () => void;
 }) {
   const { t } = useTranslation();
@@ -105,7 +114,7 @@ function SetupCodeStep({
         required
       />
       {error && <ErrorText error={error} />}
-      <Button type="submit" size="lg">
+      <Button type="submit" size="lg" loading={pending}>
         {t("setup.continue")}
       </Button>
     </StepForm>
