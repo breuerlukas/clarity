@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { Panel, PanelSkeleton } from "@/components/panel";
+import { ListPanelSkeleton } from "@/components/skeletons";
+import { Panel } from "@/components/panel";
 import { AmountBadge } from "@/components/amount-badge";
 import { CategoryIcon } from "@/components/category-icon";
 import { useCategoryLook } from "@/hooks/use-categories";
@@ -24,7 +25,7 @@ export function PeriodSummary({
   const { t } = useTranslation();
   const look = useCategoryLook();
   if (!transactions) {
-    return <PanelSkeleton className="hidden h-96 2xl:flex" />;
+    return <ListPanelSkeleton rows={6} className="hidden 2xl:flex" />;
   }
   const summary = summarizeMonth(transactions);
   return (

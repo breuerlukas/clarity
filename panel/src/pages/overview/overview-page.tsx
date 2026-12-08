@@ -2,7 +2,8 @@ import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/notice";
-import { PageHeader, PanelSkeleton } from "@/components/panel";
+import { ChartPanelSkeleton, HeroSkeleton } from "@/components/skeletons";
+import { PageHeader } from "@/components/panel";
 import { SyncButton } from "@/components/sync-button";
 import { useCashWallet } from "@/hooks/use-cash";
 import { useBudgets } from "@/hooks/use-categories";
@@ -72,13 +73,13 @@ export function OverviewPage() {
           {room && recurring.data && history.data ? (
             <SpendingRoomCard room={room} budget={monthlyBudget(space.monthly_budget, room, recurring.data, history.data)} />
           ) : (
-            <PanelSkeleton className="h-72" />
+            <HeroSkeleton chartHeight={72} />
           )}
           {usage && <BudgetsCard usage={usage} />}
           {accounts && history.data ? (
             <BalanceCard accounts={accounts} history={history.data} />
           ) : (
-            <PanelSkeleton className="h-80" />
+            <ChartPanelSkeleton height={240} />
           )}
           <RecentTransactions transactions={history.data} className="flex-1" />
         </div>
