@@ -3,12 +3,13 @@ import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/notice";
-import { PageHeader, Panel, PanelSkeleton } from "@/components/panel";
+import { PageHeader, Panel } from "@/components/panel";
 import { useInvestments } from "@/hooks/use-investments";
 import type { InvestmentPosition, InvestmentPrice } from "@/lib/api";
 import { isoDate } from "@/lib/dates";
 import { holdings } from "@/lib/investments";
 import { AllocationPanel } from "@/pages/investments/allocation-panel";
+import { DepotSkeleton } from "@/pages/investments/depot-skeleton";
 import { DepotHero } from "@/pages/investments/depot-hero";
 import { PerformancePanel } from "@/pages/investments/performance-panel";
 import { PositionDialog } from "@/pages/investments/position-dialog";
@@ -34,7 +35,7 @@ export function InvestmentsPage() {
         </Button>
       </PageHeader>
       {investments.isError && <Notice className="mb-6">{t("common.error")}</Notice>}
-      {investments.isPending && <PanelSkeleton className="h-96" />}
+      {investments.isPending && <DepotSkeleton />}
       {positions?.length === 0 && (
         <Panel>
           <p className="text-muted-foreground">{t("investments.empty")}</p>
