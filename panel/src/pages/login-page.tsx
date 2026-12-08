@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate, type Location } from "react-router"
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AuthLayout } from "@/layouts/auth-layout";
+import { AuthHeading } from "@/components/auth-heading";
 import { CodeInput } from "@/components/code-input";
 import { Field } from "@/components/field";
 import { Notice } from "@/components/notice";
@@ -10,9 +11,6 @@ import { Splash } from "@/components/splash";
 import { Button } from "@/components/ui/button";
 import { useSession, useSetupStatus } from "@/hooks/use-session";
 import { api, ApiError } from "@/lib/api";
-
-const titleClass =
-  "text-[26px] leading-tight font-extrabold tracking-[-0.02em]";
 
 /**
  * Sign-in in two steps: name and password first, then the code. The api
@@ -106,7 +104,7 @@ function CredentialsStep({
   };
   return (
     <form onSubmit={submit} className="grid gap-6">
-      <h1 className={titleClass}>{t("login.title")}</h1>
+      <AuthHeading title={t("login.title")} />
       <Field
         label={t("login.name")}
         value={name}
@@ -155,12 +153,9 @@ function CodeStep({
   };
   return (
     <form onSubmit={submit} className="grid gap-6">
-      <div className="grid gap-3">
-        <h1 className={titleClass}>{t("login.code_title")}</h1>
-        <p className="text-muted-foreground">
-          {t("login.code_intro", { name })}
-        </p>
-      </div>
+      <AuthHeading title={t("login.code_title")}>
+        {t("login.code_intro", { name })}
+      </AuthHeading>
       <CodeInput
         value={code}
         onChange={onCodeChange}
