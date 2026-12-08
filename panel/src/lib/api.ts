@@ -109,6 +109,28 @@ export interface CashWallet {
 }
 
 /** Something saved up for; `account` set means its balance is what is saved. */
+/** An ETF or share held in a space; prices are per unit. */
+export interface InvestmentPosition {
+  id: string;
+  space: string;
+  name: string;
+  isin: string | null;
+  quantity: number;
+  buy_price: number;
+  price: number;
+  /** When the price was last changed. */
+  price_date: string;
+  created_at: number;
+}
+
+export interface InvestmentDraft {
+  name: string;
+  isin: string;
+  quantity: number;
+  buy_price: number;
+  price: number;
+}
+
 export interface SavingsGoal {
   id: string;
   space: string;
@@ -437,6 +459,13 @@ export interface SetupAnswer {
 }
 
 /** Amounts as strings and empty strings for none, as the api parses them. */
+const investmentPayload = (draft: InvestmentDraft) => ({
+  ...draft,
+  quantity: String(draft.quantity),
+  buy_price: String(draft.buy_price),
+  price: String(draft.price),
+});
+
 const goalPayload = (draft: SavingsGoalDraft) => ({
   ...draft,
   target: String(draft.target),
@@ -524,6 +553,13 @@ export const api = {
   depositToGoal: (id: string, amount: number) =>
     post<{ goal: SavingsGoal }>("/goals/deposit/", { id, amount: String(amount) }),
   deleteGoal: (id: string) => post("/goals/delete/", { id }),
+  investments: (space: string) =>
+    get<{ positions: InvestmentPosition[] }>(`/investments/?space=${space}`),
+  createInvestment: (space: string, draft: InvestmentDraft) =>
+    post<{ position: InvestmentPosition }>("/investments/create/", { space, ...investmentPayload(draft) }),
+  updateInvestment: (id: string, draft: InvestmentDraft) =>
+    post<{ position: InvestmentPosition }>("/investments/update/", { id, ...investmentPayload(draft) }),
+  deleteInvestment: (id: string) => post("/investments/delete/", { id }),
   categories: () => get<{ categories: CategoryDetails[] }>("/categories/"),
   createCategory: (draft: CategoryDraft) =>
     post<{ category: CategoryDetails }>("/categories/create/", { ...draft, name: draft.name ?? "" }),

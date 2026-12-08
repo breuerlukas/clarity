@@ -1,4 +1,5 @@
 import type {
+  InvestmentPosition,
   Account,
   BusinessTransaction,
   CashWallet,
@@ -17,6 +18,7 @@ import type {
 } from "@/lib/api";
 import { demoCategories, type DemoBudget } from "@/demo/demo-categories";
 import { isoDate } from "@/lib/dates";
+import { demoInvestments } from "@/demo/demo-investments";
 import {
   BUSINESS_SPACE,
   demoBusinessConnections,
@@ -211,6 +213,7 @@ export interface DemoDatabase {
   receipts: Receipt[];
   budgets: DemoBudget[];
   goals: SavingsGoal[];
+  investments: InvestmentPosition[];
 }
 
 export function createDemoDatabase(today = TODAY()): DemoDatabase {
@@ -387,6 +390,7 @@ export function createDemoDatabase(today = TODAY()): DemoDatabase {
       { id: "goal-buffer", space: PERSONAL_SPACE, name: "Notgroschen", icon: "shield-check", target: 15000, target_date: null, account: "savings", saved: 0, created_at: today.getTime() - 86_400_000 * 200 },
       { id: "goal-laptop", space: PERSONAL_SPACE, name: "Neuer Laptop", icon: "smartphone", target: 1400, target_date: null, account: null, saved: 320, created_at: today.getTime() - 86_400_000 * 30 },
     ],
+    investments: demoInvestments(PERSONAL_SPACE, today),
     budgets: [
       { space: PERSONAL_SPACE, category: "GROCERIES", limit: 450 },
       { space: PERSONAL_SPACE, category: "DINING", limit: 120 },

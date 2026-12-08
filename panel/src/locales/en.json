@@ -14,7 +14,8 @@
     "invoices": "Invoices",
     "goals": "Savings goals",
     "hide_amounts": "Hide amounts",
-    "show_amounts": "Show amounts"
+    "show_amounts": "Show amounts",
+    "investments": "Depot"
   },
   "common": {
     "cancel": "Cancel",
@@ -788,5 +789,30 @@
     "irreversible": "This can't be undone.",
     "type": "Type <strong>{{name}}</strong> to confirm",
     "confirm": "Delete for good"
+  },
+  "investments": {
+    "title": "Depot",
+    "create": "Add position",
+    "edit": "Edit position",
+    "name": "Name",
+    "name_placeholder": "e.g. MSCI World",
+    "isin": "ISIN",
+    "isin_hint": "Optional, to find it again later.",
+    "quantity": "Units",
+    "buy_price": "Avg. buy price",
+    "price": "Current price",
+    "empty": "Add your ETFs and shares to see your depot here.",
+    "positions": "Positions",
+    "value": "Total value",
+    "invested": "{{amount}} invested",
+    "row_detail": "{{quantity}} units at {{price}}, price from {{date}}",
+    "up": "up",
+    "down": "down",
+    "delete": "Delete position",
+    "delete_consequence": "The position disappears from your depot.",
+    "errors": {
+      "8300": "This position no longer exists.",
+      "8301": "Check name, ISIN, units and prices."
+    }
   }
 }
