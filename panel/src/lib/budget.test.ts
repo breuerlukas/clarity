@@ -115,3 +115,42 @@ describe("monthlyBudget", () => {
     expect(monthlyBudget(null, spendingRoom([], [], [], today), [], bookings, today)).toBeNull();
   });
 });
+
+describe("multiple salaries", () => {
+  const pay = (date: string, amount: number, counterparty: string) =>
+    ({ date, amount, counterparty, description: "", category: "SALARY" }) as Transaction;
+  const twoJobs = [
+    pay("2026-09-01", 2000, "Brightline GmbH"),
+    pay("2026-10-01", 2000, "Brightline GmbH"),
+    pay("2026-08-15", 900, "Nordhafen AG"),
+    pay("2026-09-15", 900, "Nordhafen AG"),
+  ];
+
+  it("takes the nearest of two salaries as payday", () => {
+    const beforeSecond = spendingRoom([], [], twoJobs, new Date(2026, 9, 10));
+    expect(beforeSecond.cycleStart).toBe("2026-10-01");
+    expect(beforeSecond.payday).toBe("2026-10-15");
+    expect(beforeSecond.salary).toBe(2900);
+    const afterSecond = spendingRoom([], [], twoJobs, new Date(2026, 9, 20));
+    expect(afterSecond.cycleStart).toBe("2026-10-15");
+    expect(afterSecond.payday).toBe("2026-11-01");
+  });
+
+  it("doesn't let a bonus booked as salary move payday", () => {
+    const room = spendingRoom(
+      [],
+      [],
+      [...twoJobs.slice(0, 2), pay("2026-10-08", 1500, "Brightline GmbH")],
+      new Date(2026, 9, 10),
+    );
+    expect(room.cycleStart).toBe("2026-10-01");
+    expect(room.payday).toBe("2026-11-01");
+    expect(room.salary).toBe(2000);
+  });
+
+  it("keeps a single salary as before", () => {
+    const room = spendingRoom([], [], [pay("2026-09-27", 3000, "Brightline GmbH")], new Date(2026, 9, 12));
+    expect(room.cycleStart).toBe("2026-09-27");
+    expect(room.payday).toBe("2026-10-27");
+  });
+});

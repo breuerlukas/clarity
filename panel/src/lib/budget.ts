@@ -24,7 +24,7 @@ export interface SpendingRoom {
   cycleDays: number;
   /** The day the current pay cycle began. */
   cycleStart: string;
-  /** What the last salary brought, null when none is known. */
+  /** What all salaries bring in a month, null when none is known. */
   salary: number | null;
 }
 
@@ -57,9 +57,6 @@ export function cashAccount(wallet: CashWallet, name: string): Account {
 /**
  * The money that is really free until the next salary: the balance of the
  * everyday accounts minus every fixed cost due before payday and what is
- * set aside for savings goals. Payday is one
- * month after the last salary booking, rolled forward until it lies ahead.
- */
 /** A payment at least this large can be a salary; smaller ones are refunds and gifts. */
 const MINIMUM_SALARY = 300;
 
@@ -95,6 +92,76 @@ function lastSalary(transactions: Transaction[]): Transaction | undefined {
     .at(-1);
 }
 
+function isMonthlyRepeat(earlier: Transaction, later: Transaction): boolean {
+  const gap = daysBetween(earlier.date, later.date);
+  return (
+    bookingKey(earlier) === bookingKey(later) &&
+    gap >= 25 &&
+    gap <= 36 &&
+    Math.abs(later.amount - earlier.amount) <= 0.25 * earlier.amount
+  );
+}
+
+/**
+ * Every salary that repeats monthly, one booking each: the latest booking
+ * that follows one of the same payer and similar amount about a month
+ * earlier, and that no newer one follows yet. Two jobs, a partner's salary
+ * or a salary paid in parts each give their own entry; a bonus has no
+ * predecessor and gives none. Streams quiet for over 36 days are over.
+ * ponytail: similar means within 25 %, a raise beyond that starts a new
+ * stream only after its second payment.
+ */
+export function salaryStreams(transactions: Transaction[], today: string): Transaction[] {
+  const incomes = transactions.filter(
+    (entry) => entry.amount > 0 && (entry.category === "SALARY" || (isCounted(entry) && entry.amount >= MINIMUM_SALARY)),
+  );
+  const repeating = incomes.filter((later) => incomes.some((earlier) => isMonthlyRepeat(earlier, later)));
+  return repeating.filter(
+    (booking) =>
+      daysBetween(booking.date, today) <= 36 && !repeating.some((later) => isMonthlyRepeat(booking, later)),
+  );
+}
+
+interface PayCycle {
+  cycleStart: Date;
+  payday: Date;
+}
+
+/** One salary's cycle: rolled forward a month at a time until payday lies ahead. */
+function cycleOf(salary: Transaction, start: Date): PayCycle {
+  let cycleStart = new Date(`${salary.date}T00:00:00`);
+  let payday = sameDayNextMonth(cycleStart);
+  while (payday <= start) {
+    cycleStart = payday;
+    payday = sameDayNextMonth(payday);
+  }
+  return { cycleStart, payday };
+}
+
+/**
+ * The cycle runs from the latest payday of any salary to the nearest next
+ * one. Without a repeating salary the last salary booking alone decides, as
+ * with a single salary; without any, the calendar month.
+ */
+function payCycle(transactions: Transaction[], start: Date): PayCycle & { salaries: Transaction[] } {
+  const streams = salaryStreams(transactions, isoDate(start));
+  const last = lastSalary(transactions);
+  const salaries = streams.length > 0 ? streams : last ? [last] : [];
+  if (salaries.length === 0) {
+    return {
+      cycleStart: new Date(start.getFullYear(), start.getMonth(), 1),
+      payday: new Date(start.getFullYear(), start.getMonth() + 1, 0),
+      salaries,
+    };
+  }
+  const cycles = salaries.map((salary) => cycleOf(salary, start));
+  return {
+    cycleStart: new Date(Math.max(...cycles.map((cycle) => cycle.cycleStart.getTime()))),
+    payday: new Date(Math.min(...cycles.map((cycle) => cycle.payday.getTime()))),
+    salaries,
+  };
+}
+
 export function spendingRoom(
   accounts: Account[],
   payments: RecurringPayment[],
@@ -103,14 +170,7 @@ export function spendingRoom(
   setAside = 0,
 ): SpendingRoom {
   const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  const salary = lastSalary(transactions);
-  const lastSalaryDate = salary?.date;
-  let cycleStart = lastSalaryDate ? new Date(`${lastSalaryDate}T00:00:00`) : new Date(start.getFullYear(), start.getMonth(), 1);
-  let payday = lastSalaryDate ? sameDayNextMonth(cycleStart) : new Date(start.getFullYear(), start.getMonth() + 1, 0);
-  while (lastSalaryDate && payday <= start) {
-    cycleStart = payday;
-    payday = sameDayNextMonth(payday);
-  }
+  const { cycleStart, payday, salaries } = payCycle(transactions, start);
   const paydayIso = isoDate(payday);
   const todayIso = isoDate(start);
   const balance = total(
@@ -125,7 +185,7 @@ export function spendingRoom(
   const cycleDays = Math.max(1, Math.round((payday.getTime() - cycleStart.getTime()) / DAY));
   return {
     payday: paydayIso,
-    basedOnSalary: Boolean(lastSalaryDate),
+    basedOnSalary: salaries.length > 0,
     balance,
     upcoming,
     reserved,
@@ -136,7 +196,7 @@ export function spendingRoom(
     progress: Math.min(1, Math.max(0, 1 - daysLeft / cycleDays)),
     cycleDays,
     cycleStart: isoDate(cycleStart),
-    salary: salary?.amount ?? null,
+    salary: salaries.length > 0 ? total(salaries.map((salary) => salary.amount)) : null,
   };
 }
 
