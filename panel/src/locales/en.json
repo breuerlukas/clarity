@@ -285,7 +285,6 @@
     "activity_none": "No transactions"
   },
   "auth": {
-    "promise": "Read-only access. Runs on your own server.",
     "step": "Step {{current}} of {{total}}"
   },
   "settings": {

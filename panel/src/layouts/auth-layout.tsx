@@ -19,7 +19,7 @@ export function AuthLayout({
   return (
     <div className="flex min-h-dvh flex-col items-center px-4 py-12 sm:justify-center">
       <div className="w-full max-w-[420px]">
-        <Wordmark className="mb-8" />
+        <Wordmark className="mb-8 flex w-fit mx-auto" />
         <div className="rounded-3xl border bg-card p-6 sm:p-8">
           {step && <StepBars {...step} label={t("auth.step", step)} />}
           <div
@@ -29,7 +29,6 @@ export function AuthLayout({
             {children}
           </div>
         </div>
-        <p className="mt-6 text-center text-sm text-muted-foreground">{t("auth.promise")}</p>
       </div>
     </div>
   );
