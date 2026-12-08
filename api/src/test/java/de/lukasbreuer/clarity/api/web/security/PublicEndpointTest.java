@@ -24,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 final class PublicEndpointTest {
   private static final Set<String> PUBLIC_ENDPOINTS = Set.of(
     "GET /setup/status/",
+    "POST /setup/check/",
     "POST /setup/",
     "POST /setup/confirm/",
     "POST /login/");

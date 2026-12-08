@@ -25,7 +25,9 @@
     "view_all": "Alle ansehen",
     "close": "Schließen",
     "demo_only": "In der Demo nicht möglich.",
-    "demo": "Demo"
+    "demo": "Demo",
+    "copy": "Kopieren",
+    "copied": "Kopiert"
   },
   "category": {
     "SALARY": "Gehalt",
@@ -100,17 +102,16 @@
     "YEARLY": "jährlich"
   },
   "setup": {
-    "title": "Clarity einrichten",
-    "intro": "Lege dein Konto an. Den Einrichtungscode findest du im Server-Log.",
+    "title": "Willkommen bei Clarity",
+    "intro": "Ein paar kurze Schritte, dann geht's los. Zuerst zeigst du, dass das dein Server ist: Der Einrichtungscode steht in seinem Log.",
     "code": "Einrichtungscode",
-    "code_hint": "docker compose logs api",
     "name": "Name",
     "password": "Passwort",
     "password_hint": "Mindestens 12 Zeichen.",
     "continue": "Weiter",
-    "totp_title": "Zwei-Faktor einrichten",
-    "totp_intro": "Scanne den QR-Code mit deiner Authenticator-App. Bei jeder Anmeldung brauchst du danach einen Code daraus.",
-    "totp_manual": "Oder Schlüssel manuell eingeben:",
+    "totp_title": "Authenticator-App verbinden",
+    "totp_intro": "Scanne den Code mit einer App wie Aegis, 2FAS oder Google Authenticator. Sie gibt dir bei jeder Anmeldung einen neuen Code.",
+    "totp_manual": "Scannen klappt nicht? Schlüssel von Hand eingeben",
     "totp_code": "Code aus der App",
     "finish": "Fertig",
     "errors": {
@@ -118,7 +119,16 @@
       "1002": "Falscher Einrichtungscode.",
       "1003": "Das Passwort braucht mindestens 12 Zeichen.",
       "1004": "Falscher Code. Stimmt die Uhrzeit auf deinem Handy?"
-    }
+    },
+    "code_where": "Führ das auf dem Server aus:",
+    "account_title": "Konto anlegen",
+    "account_intro": "Mit diesem Namen und Passwort meldest du dich an.",
+    "create": "Konto anlegen",
+    "totp_qr": "QR-Code für die Authenticator-App",
+    "scanned": "Gescannt",
+    "confirm_title": "Code eingeben",
+    "confirm_intro": "Gib die 6 Ziffern ein, die deine App gerade zeigt.",
+    "back": "Zurück"
   },
   "login": {
     "title": "Anmelden",
@@ -275,7 +285,6 @@
     "activity_none": "Keine Transaktionen"
   },
   "auth": {
-    "promise": "Nur Lesezugriff. Läuft auf deinem eigenen Server.",
     "step": "Schritt {{current}} von {{total}}"
   },
   "settings": {

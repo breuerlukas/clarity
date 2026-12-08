@@ -25,7 +25,9 @@
     "view_all": "View all",
     "close": "Close",
     "demo_only": "Not available in the demo.",
-    "demo": "Demo"
+    "demo": "Demo",
+    "copy": "Copy",
+    "copied": "Copied"
   },
   "category": {
     "SALARY": "Salary",
@@ -100,17 +102,16 @@
     "YEARLY": "yearly"
   },
   "setup": {
-    "title": "Set up Clarity",
-    "intro": "Create your account. The setup code is in the server log.",
+    "title": "Welcome to Clarity",
+    "intro": "A few short steps and you're in. First, prove this is your server: the setup code is in its log.",
     "code": "Setup code",
-    "code_hint": "docker compose logs api",
     "name": "Name",
     "password": "Password",
     "password_hint": "At least 12 characters.",
     "continue": "Continue",
-    "totp_title": "Set up two-factor",
-    "totp_intro": "Scan the QR code with your authenticator app. You will need a code from it every time you sign in.",
-    "totp_manual": "Or enter the key manually:",
+    "totp_title": "Connect your authenticator app",
+    "totp_intro": "Scan the code with an app like Aegis, 2FAS or Google Authenticator. It gives you a new code for every sign-in.",
+    "totp_manual": "Can't scan? Enter the key by hand",
     "totp_code": "Code from the app",
     "finish": "Done",
     "errors": {
@@ -118,7 +119,16 @@
       "1002": "Wrong setup code.",
       "1003": "The password needs at least 12 characters.",
       "1004": "Wrong code. Is the time on your phone correct?"
-    }
+    },
+    "code_where": "Run this on the server:",
+    "account_title": "Create your account",
+    "account_intro": "You sign in with this name and password.",
+    "create": "Create account",
+    "totp_qr": "QR code for the authenticator app",
+    "scanned": "I've scanned it",
+    "confirm_title": "Enter the code",
+    "confirm_intro": "Type the 6 digits your app shows now.",
+    "back": "Back"
   },
   "login": {
     "title": "Sign in",
@@ -275,7 +285,6 @@
     "activity_none": "No transactions"
   },
   "auth": {
-    "promise": "Read-only access. Runs on your own server.",
     "step": "Step {{current}} of {{total}}"
   },
   "settings": {

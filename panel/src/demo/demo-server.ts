@@ -63,6 +63,8 @@ export async function handleDemoRequest(
     throw new ApiError(401);
   }
   switch (route) {
+    case "POST /setup/check/":
+      throw new ApiError(400, DEMO_ONLY);
     case "GET /setup/status/":
       return ok({ setup_required: false });
     case "POST /login/":
