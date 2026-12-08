@@ -264,7 +264,8 @@
 
 /*
  * Panes look like the space switcher's menu: the surface at half strength
- * over a blur of what lies behind, a thin border and a soft shadow. Kept
+ * over a blur of what lies behind, a thin border and a soft shadow; only
+ * bordered panes get the shadow, not sticky headers inside them. Kept
  * outside the layers so it wins over the bg-card and bg-sidebar utilities.
  */
 .bg-card,
@@ -277,7 +278,7 @@
   background-color: color-mix(in oklab, var(--sidebar-ground) 55%, transparent);
 }
 
-.bg-card {
+.bg-card.border {
   box-shadow:
     inset 0 1px 0 var(--glass-edge),
     0 4px 6px -1px rgb(0 0 0 / 0.1),
