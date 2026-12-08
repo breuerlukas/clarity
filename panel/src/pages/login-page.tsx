@@ -3,6 +3,7 @@ import { Navigate, useLocation, useNavigate, type Location } from "react-router"
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AuthLayout } from "@/layouts/auth-layout";
+import { CodeInput } from "@/components/code-input";
 import { Field } from "@/components/field";
 import { Notice } from "@/components/notice";
 import { Splash } from "@/components/splash";
@@ -10,6 +11,14 @@ import { Button } from "@/components/ui/button";
 import { useSession, useSetupStatus } from "@/hooks/use-session";
 import { api, ApiError } from "@/lib/api";
 
+const titleClass =
+  "text-[26px] leading-tight font-extrabold tracking-[-0.02em]";
+
+/**
+ * Sign-in in two steps: name and password first, then the code. The api
+ * still checks all three in one request, so a wrong password only shows
+ * after the code; that keeps the server free of half-signed-in state.
+ */
 export function LoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -20,9 +29,10 @@ export function LoginPage() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
+  const [step, setStep] = useState<1 | 2>(1);
   const from = (location.state as { from?: Location } | null)?.from;
   const login = useMutation({
-    mutationFn: () => api.login(name, password, code),
+    mutationFn: (entered: string) => api.login(name, password, entered),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["session"] });
       navigate(from ? `${from.pathname}${from.search}` : "/", { replace: true });
@@ -38,61 +48,138 @@ export function LoginPage() {
   if (session.data) {
     return <Navigate to="/" replace />;
   }
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    login.mutate();
+  const back = () => {
+    login.reset();
+    setCode("");
+    setStep(1);
   };
-  const errorCode =
-    login.error instanceof ApiError ? login.error.code : undefined;
   return (
-    <AuthLayout>
+    <AuthLayout step={{ current: step, total: 2 }}>
       {import.meta.env.VITE_DEMO === "true" && (
-        <div className="mb-6 grid gap-3 rounded-2xl bg-brand/10 p-4 text-sm">
-          <p>{t("login.demo")}</p>
-          <Button type="button" onClick={() => login.mutate()} loading={login.isPending}>
+        <div className="fixed right-4 bottom-4 z-10 flex items-center gap-3 rounded-2xl border bg-card py-2 pr-2 pl-4 text-sm shadow-lg">
+          <p className="text-muted-foreground">{t("login.demo")}</p>
+          <Button type="button" size="sm" onClick={() => login.mutate("")} loading={login.isPending}>
             {t("login.demo_back")}
           </Button>
         </div>
       )}
-      <form onSubmit={submit} className="grid gap-6">
-        <h1 className="text-[26px] leading-tight font-extrabold tracking-[-0.02em]">
-          {t("login.title")}
-        </h1>
-        <Field
-          label={t("login.name")}
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          autoComplete="username"
-          required
+      {step === 1 ? (
+        <CredentialsStep
+          name={name}
+          password={password}
+          onNameChange={setName}
+          onPasswordChange={setPassword}
+          onContinue={() => setStep(2)}
         />
-        <Field
-          label={t("login.password")}
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          autoComplete="current-password"
-          required
+      ) : (
+        <CodeStep
+          name={name}
+          code={code}
+          onCodeChange={setCode}
+          onSubmit={(entered) => login.mutate(entered)}
+          onBack={back}
+          pending={login.isPending}
+          error={login.error}
         />
-        <Field
-          label={t("login.code")}
-          value={code}
-          onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))}
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          pattern="\d{6}"
-          maxLength={6}
-          className="figures text-lg tracking-[0.3em]"
-          required
-        />
-        {login.error && (
-          <Notice>
-            {t(`login.errors.${errorCode}`, { defaultValue: t("common.error") })}
-          </Notice>
-        )}
-        <Button type="submit" size="lg" loading={login.isPending}>
+      )}
+    </AuthLayout>
+  );
+}
+
+function CredentialsStep({
+  name,
+  password,
+  onNameChange,
+  onPasswordChange,
+  onContinue,
+}: {
+  name: string;
+  password: string;
+  onNameChange: (name: string) => void;
+  onPasswordChange: (password: string) => void;
+  onContinue: () => void;
+}) {
+  const { t } = useTranslation();
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    onContinue();
+  };
+  return (
+    <form onSubmit={submit} className="grid gap-6">
+      <h1 className={titleClass}>{t("login.title")}</h1>
+      <Field
+        label={t("login.name")}
+        value={name}
+        onChange={(event) => onNameChange(event.target.value)}
+        autoComplete="username"
+        autoFocus
+        required
+      />
+      <Field
+        label={t("login.password")}
+        type="password"
+        value={password}
+        onChange={(event) => onPasswordChange(event.target.value)}
+        autoComplete="current-password"
+        required
+      />
+      <Button type="submit" size="lg">
+        {t("login.continue")}
+      </Button>
+    </form>
+  );
+}
+
+function CodeStep({
+  name,
+  code,
+  onCodeChange,
+  onSubmit,
+  onBack,
+  pending,
+  error,
+}: {
+  name: string;
+  code: string;
+  onCodeChange: (code: string) => void;
+  onSubmit: (code: string) => void;
+  onBack: () => void;
+  pending: boolean;
+  error: Error | null;
+}) {
+  const { t } = useTranslation();
+  const errorCode = error instanceof ApiError ? error.code : undefined;
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    onSubmit(code);
+  };
+  return (
+    <form onSubmit={submit} className="grid gap-6">
+      <div className="grid gap-3">
+        <h1 className={titleClass}>{t("login.code_title")}</h1>
+        <p className="text-muted-foreground">
+          {t("login.code_intro", { name })}
+        </p>
+      </div>
+      <CodeInput
+        value={code}
+        onChange={onCodeChange}
+        onComplete={onSubmit}
+        label={t("login.code")}
+      />
+      {error && (
+        <Notice>
+          {t(`login.errors.${errorCode}`, { defaultValue: t("common.error") })}
+        </Notice>
+      )}
+      <div className="grid gap-2">
+        <Button type="submit" size="lg" loading={pending} disabled={code.length < 6}>
           {t("login.submit")}
         </Button>
-      </form>
-    </AuthLayout>
+        <Button type="button" variant="ghost" onClick={onBack}>
+          {t("login.back")}
+        </Button>
+      </div>
+    </form>
   );
 }

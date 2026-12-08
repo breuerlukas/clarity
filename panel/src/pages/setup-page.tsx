@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { AuthLayout } from "@/layouts/auth-layout";
+import { CodeInput } from "@/components/code-input";
 import { Field } from "@/components/field";
 import { Notice } from "@/components/notice";
 import { Splash } from "@/components/splash";
@@ -11,7 +12,6 @@ import { useSetupStatus } from "@/hooks/use-session";
 import { api, ApiError, type SetupAnswer } from "@/lib/api";
 
 export function SetupPage() {
-  const { t } = useTranslation();
   const setup = useSetupStatus();
   const [setupCode, setSetupCode] = useState("");
   const [answer, setAnswer] = useState<SetupAnswer | null>(null);
@@ -22,10 +22,7 @@ export function SetupPage() {
     return <Navigate to="/login" replace />;
   }
   return (
-    <AuthLayout>
-      <p className="text-sm font-medium text-muted-foreground">
-        {t("setup.step", { step: answer ? 2 : 1 })}
-      </p>
+    <AuthLayout step={{ current: answer ? 2 : 1, total: 2 }}>
       {answer ? (
         <AuthenticatorStep setupCode={setupCode} answer={answer} />
       ) : (
@@ -60,7 +57,7 @@ function AccountStep({
     create.mutate();
   };
   return (
-    <form onSubmit={submit} className="mt-2 grid gap-6">
+    <form onSubmit={submit} className="grid gap-6">
       <div className="grid gap-3">
         <h1 className="text-[26px] leading-tight font-extrabold tracking-[-0.02em]">
           {t("setup.title")}
@@ -116,7 +113,8 @@ function AuthenticatorStep({
   const queryClient = useQueryClient();
   const [code, setCode] = useState("");
   const confirm = useMutation({
-    mutationFn: () => api.confirmSetup(setupCode, code),
+    mutationFn: (entered: string) => api.confirmSetup(setupCode, entered),
+    onError: () => setCode(""),
     onSuccess: async () => {
       await queryClient.invalidateQueries();
       navigate("/", { replace: true });
@@ -124,10 +122,10 @@ function AuthenticatorStep({
   });
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    confirm.mutate();
+    confirm.mutate(code);
   };
   return (
-    <form onSubmit={submit} className="mt-2 grid gap-6">
+    <form onSubmit={submit} className="grid gap-6">
       <div className="grid gap-3">
         <h1 className="text-[26px] leading-tight font-extrabold tracking-[-0.02em]">
           {t("setup.totp_title")}
@@ -145,19 +143,22 @@ function AuthenticatorStep({
           {answer.totp_secret.match(/.{1,4}/g)?.join(" ")}
         </code>
       </div>
-      <Field
-        label={t("setup.totp_code")}
-        value={code}
-        onChange={(event) => setCode(event.target.value.replace(/\D/g, ""))}
-        inputMode="numeric"
-        autoComplete="one-time-code"
-        pattern="\d{6}"
-        maxLength={6}
-        className="figures text-lg tracking-[0.3em]"
-        required
-      />
+      <div className="grid gap-2">
+        <span className="text-sm font-medium">{t("setup.totp_code")}</span>
+        <CodeInput
+          value={code}
+          onChange={setCode}
+          onComplete={(entered) => confirm.mutate(entered)}
+          label={t("setup.totp_code")}
+        />
+      </div>
       {confirm.error && <ErrorText error={confirm.error} />}
-      <Button type="submit" size="lg" loading={confirm.isPending}>
+      <Button
+        type="submit"
+        size="lg"
+        loading={confirm.isPending}
+        disabled={code.length < 6}
+      >
         {t("setup.finish")}
       </Button>
     </form>

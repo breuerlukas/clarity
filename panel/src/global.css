@@ -5,6 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --animate-stripe: stripe 1.2s ease-in-out infinite;
+  --animate-caret-blink: caret-blink 1s ease-out infinite;
   --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
@@ -237,4 +239,14 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+@keyframes caret-blink {
+  0%, 70%, 100% { opacity: 1; }
+  20%, 50% { opacity: 0; }
+}
+
+@keyframes stripe {
+  0%, 100% { transform: scaleX(0.35); opacity: 0.5; }
+  40% { transform: scaleX(1); opacity: 1; }
 }
