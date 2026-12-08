@@ -389,7 +389,8 @@
     "errors": {
       "5001": "Diesen Bereich gibt es nicht mehr.",
       "5004": "Gib einen Betrag über null ein."
-    }
+    },
+    "today_marker": "Heute: Wer im Plan liegt, bleibt links dieser Linie"
   },
   "budgets": {
     "title": "Budgets bis zum Gehalt",

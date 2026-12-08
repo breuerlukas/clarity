@@ -389,7 +389,8 @@
     "errors": {
       "5001": "This space no longer exists.",
       "5004": "Enter an amount above zero."
-    }
+    },
+    "today_marker": "Today: spending on pace stays left of this line"
   },
   "budgets": {
     "title": "Budgets until payday",

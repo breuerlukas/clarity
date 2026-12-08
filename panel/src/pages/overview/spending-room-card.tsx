@@ -77,12 +77,19 @@ export function SpendingRoomCard({ room, budget }: { room: SpendingRoom; budget:
         </div>
       </div>
       {uncovered && <p className="text-sm font-bold text-warning">{t("room.uncovered", { amount: formatMoney(room.room) })}</p>}
-      <div className="grid gap-1.5">
-        <div className="h-2 overflow-hidden rounded-full bg-raised">
+      <div className="grid gap-2">
+        <div className="relative h-3 rounded-full bg-raised">
           <div
             className={cn("h-full rounded-full bg-primary", over && "bg-warning")}
-            style={{ width: `${(budget ? budget.share : room.progress) * 100}%` }}
+            style={{ width: `${Math.min(1, budget ? budget.share : room.progress) * 100}%` }}
           />
+          {budget && (
+            <span
+              className="absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-foreground/70"
+              style={{ left: `${room.progress * 100}%` }}
+              title={t("room.today_marker")}
+            />
+          )}
         </div>
         <span className="text-xs text-muted-foreground">
           {budget
