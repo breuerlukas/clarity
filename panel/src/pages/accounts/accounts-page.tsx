@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/notice";
-import { PageHeader, Panel, PanelSkeleton } from "@/components/panel";
+import { ListPanelSkeleton } from "@/components/skeletons";
+import { PageHeader, Panel } from "@/components/panel";
 import { SyncButton } from "@/components/sync-button";
 import { useConnections } from "@/hooks/use-finances";
 import { ConnectionCard } from "@/pages/accounts/connection-card";
@@ -30,8 +31,8 @@ export function AccountsPage() {
       <div className="grid gap-6 xl:grid-cols-2">
         {connections.isPending && (
           <>
-            <PanelSkeleton className="h-64" />
-            <PanelSkeleton className="h-64" />
+            <ListPanelSkeleton rows={2} />
+            <ListPanelSkeleton rows={2} />
           </>
         )}
         {connections.data?.length === 0 && (

@@ -34,17 +34,6 @@ export function Panel({
 }
 
 /** A card still loading: a bar for the title, a block for the content. */
-export function PanelSkeleton({ className }: { className?: string }) {
-  return (
-    <Panel className={className}>
-      <div className="flex flex-1 flex-col gap-5" aria-busy="true">
-        <Skeleton className="h-6 w-36" />
-        <Skeleton className="flex-1 rounded-2xl" />
-      </div>
-    </Panel>
-  );
-}
-
 /** Every card's header: the title (18/800) left, a link or note right. */
 export function CardHeading({
   title,
