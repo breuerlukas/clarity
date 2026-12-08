@@ -418,7 +418,6 @@
     "notice_days": "Kündigungsfrist in Tagen",
     "notice_days_placeholder": "Keine",
     "notice_days_hint": "Wie viele Tage vor der Verlängerung gekündigt sein muss.",
-    "reminder": "{{counterparty}} bis {{date}} kündigen, sonst verlängert es sich am {{renewal}}.",
     "errors": {
       "3008": "Prüf Enddatum und Kündigungsfrist."
     },
@@ -428,7 +427,11 @@
     "bookings_other": "{{count}} Buchungen",
     "no_bookings": "Keine Buchung in den letzten 13 Monaten.",
     "name": "Name",
-    "name_hint": "Leer lassen für den Namen aus den Buchungen."
+    "name_hint": "Leer lassen für den Namen aus den Buchungen.",
+    "reminder_title": "{{counterparty}} kündigen",
+    "reminder_renewal": "Sonst verlängert es sich am {{renewal}} für {{amount}}",
+    "reminder_days_one": "noch {{count}} Tag",
+    "reminder_days_other": "noch {{count}} Tage"
   },
   "goals": {
     "title": "Sparziele",
