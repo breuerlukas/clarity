@@ -418,7 +418,6 @@
     "notice_days": "Notice period in days",
     "notice_days_placeholder": "None",
     "notice_days_hint": "How many days before renewal it has to be cancelled.",
-    "reminder": "Cancel {{counterparty}} by {{date}}, or it renews on {{renewal}}.",
     "errors": {
       "3008": "Check the end date and notice period."
     },
@@ -428,7 +427,11 @@
     "bookings_other": "{{count}} bookings",
     "no_bookings": "No booking in the last 13 months.",
     "name": "Name",
-    "name_hint": "Leave empty for the name from the bookings."
+    "name_hint": "Leave empty for the name from the bookings.",
+    "reminder_title": "Cancel {{counterparty}}",
+    "reminder_renewal": "Otherwise renews on {{renewal}} for {{amount}}",
+    "reminder_days_one": "{{count}} day left",
+    "reminder_days_other": "{{count}} days left"
   },
   "goals": {
     "title": "Savings goals",

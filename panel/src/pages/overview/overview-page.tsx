@@ -11,9 +11,9 @@ import { useGoals } from "@/hooks/use-goals";
 import { useSpace, useSpacePath } from "@/hooks/use-space";
 import { budgetUsage, cashAccount, monthlyBudget, spendingRoom } from "@/lib/budget";
 import { isoDate } from "@/lib/dates";
-import { formatDate } from "@/lib/format";
 import { setAsideForGoals } from "@/lib/goals";
-import { cancellationReminders, paymentName } from "@/lib/overview";
+import { cancellationReminders } from "@/lib/overview";
+import { CancelReminder } from "@/pages/overview/cancel-reminder";
 import { SpendingRoomCard } from "@/pages/overview/spending-room-card";
 import { BudgetsCard } from "@/pages/overview/budgets-card";
 import { AccountsCard } from "@/pages/overview/accounts-card";
@@ -47,6 +47,8 @@ export function OverviewPage() {
       ? spendingRoom(everyday, recurring.data, history.data, new Date(), setAsideForGoals(goals.data, everyday))
       : null;
   const usage = room && history.data && budgets.data?.length ? budgetUsage(budgets.data, history.data, room.cycleStart) : null;
+  const today = isoDate(new Date());
+  const reminders = cancellationReminders(recurring.data ?? [], today);
   return (
     <>
       <PageHeader title={t("nav.overview")}>
@@ -55,17 +57,13 @@ export function OverviewPage() {
       {(connections.isError || recurring.isError || history.isError || cash.isError || goals.isError) && (
         <Notice className="mb-6">{t("common.error")}</Notice>
       )}
-      {cancellationReminders(recurring.data ?? [], isoDate(new Date())).map((payment) => (
-        <Notice key={payment.key} className="mb-4">
-          <Link to={path("/subscriptions")} className="underline-offset-4 hover:underline">
-            {t("subscriptions.reminder", {
-              counterparty: paymentName(payment),
-              date: formatDate(payment.cancel_by ?? ""),
-              renewal: formatDate(payment.next_date),
-            })}
-          </Link>
-        </Notice>
-      ))}
+      {reminders.length > 0 && (
+        <div className="mb-6 grid gap-3">
+          {reminders.map((payment) => (
+            <CancelReminder key={payment.key} payment={payment} today={today} to={path("/subscriptions")} />
+          ))}
+        </div>
+      )}
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-6">
           {room && recurring.data && history.data ? (
