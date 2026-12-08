@@ -44,12 +44,12 @@ export function SetupCodeInput({
           {start > 0 && (
             <span aria-hidden="true" className="h-0.5 w-2 shrink-0 rounded-full bg-muted-foreground/50" />
           )}
-          <InputOTPGroup className="flex-1 gap-0 overflow-hidden rounded-xl bg-ground">
+          <InputOTPGroup className="flex-1 gap-0 rounded-xl bg-ground">
             {[0, 1, 2, 3].map((offset) => (
               <InputOTPSlot
                 key={offset}
                 index={start + offset}
-                className="h-12 w-auto min-w-0 flex-1 rounded-none bg-transparent text-base not-first:border-l-line"
+                className="h-12 w-auto min-w-0 flex-1 rounded-none bg-transparent text-base first:rounded-l-xl last:rounded-r-xl not-first:border-l-line"
               />
             ))}
           </InputOTPGroup>
