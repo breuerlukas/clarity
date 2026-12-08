@@ -199,6 +199,12 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
+  /* Browsers keep a fieldset at least as wide as its content, which lets
+     long, truncated option labels widen the dialog around it. */
+  fieldset {
+    min-inline-size: 0;
+  }
+
   button,
   a[href],
   select,
