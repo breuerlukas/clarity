@@ -14,6 +14,7 @@ import { DepotHero } from "@/pages/investments/depot-hero";
 import { PerformancePanel } from "@/pages/investments/performance-panel";
 import { PositionDialog } from "@/pages/investments/position-dialog";
 import { PositionsPanel } from "@/pages/investments/positions-panel";
+import { TradeRepublicLinkStatus } from "@/pages/investments/trade-republic-link";
 
 /**
  * The depot: how its value developed against the money put in, how it
@@ -29,6 +30,7 @@ export function InvestmentsPage() {
   return (
     <>
       <PageHeader title={t("investments.title")}>
+        <TradeRepublicLinkStatus />
         <Button onClick={() => setEditing({ position: null })}>
           <Plus />
           {t("investments.create")}

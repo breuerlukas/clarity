@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { InvestmentPosition, InvestmentPrice } from "@/lib/api";
-import { depotHistory, depotPerformance, holdings, inRange, positionPerformance } from "@/lib/investments";
+import { depotHistory, depotPerformance, holdings, inRange, intradayHistory, positionPerformance } from "@/lib/investments";
 
 const position = (quantity: number, buy_price: number, price: number) =>
   ({ quantity, buy_price, price }) as InvestmentPosition;
@@ -41,6 +41,8 @@ describe("depotHistory", () => {
     const points = depotHistory([world], [price("world", "2025-01-01", 90)], "2026-10-05");
     expect(inRange(points, "3m")[0].date).toBe("2026-07-05");
     expect(inRange(points, "max")).toHaveLength(points.length);
+    expect(inRange(points, "1d")).toHaveLength(2);
+    expect(inRange(points, "1w")).toHaveLength(8);
   });
 });
 
@@ -48,5 +50,23 @@ describe("holdings", () => {
   it("orders by value and gives each its share", () => {
     const result = holdings([position(1, 10, 100), position(3, 10, 100)]);
     expect(result.map((holding) => holding.share)).toEqual([0.75, 0.25]);
+  });
+});
+
+describe("intradayHistory", () => {
+  const world = { id: "world", quantity: 10, buy_price: 100, price: 120 } as InvestmentPosition;
+  const cash = { id: "manual", quantity: 1, buy_price: 50, price: 60 } as InvestmentPosition;
+  const at = (hour: number, minute: number) => new Date(2026, 11, 9, hour, minute).getTime();
+
+  it("takes each hour's last price and keeps positions without a course at their price", () => {
+    const series = [{ position: "world", points: [{ time: at(9, 5), price: 110 }, { time: at(9, 50), price: 112 }, { time: at(11, 10), price: 115 }] }];
+    const points = intradayHistory([world, cash], series);
+    expect(points.map((point) => point.date)).toEqual(["2026-12-09T09:00", "2026-12-09T10:00", "2026-12-09T11:00"]);
+    expect(points.map((point) => point.value)).toEqual([1180, 1180, 1210]);
+    expect(points[0].invested).toBe(1050);
+  });
+
+  it("is empty without any course", () => {
+    expect(intradayHistory([world], [])).toEqual([]);
   });
 });

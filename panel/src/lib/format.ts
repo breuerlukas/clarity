@@ -52,6 +52,10 @@ export function formatDay(date: string): string {
   }).format(new Date(`${date}T12:00:00`));
 }
 
+export function formatWeekday(date: string): string {
+  return new Intl.DateTimeFormat(locale(), { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+}
+
 export function formatDate(value: string | number): string {
   const date =
     typeof value === "number" ? new Date(value) : new Date(`${value}T12:00:00`);

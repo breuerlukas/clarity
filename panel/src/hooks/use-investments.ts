@@ -10,3 +10,14 @@ export function useInvestments() {
     queryFn: () => api.investments(space.id),
   });
 }
+
+/** Today's course of the linked positions, asked only while the one-day view is open. */
+export function useIntraday(enabled: boolean) {
+  const space = useSpace();
+  return useQuery({
+    queryKey: ["intraday", space.id],
+    queryFn: () => api.intraday(space.id),
+    enabled,
+    staleTime: 300_000,
+  });
+}

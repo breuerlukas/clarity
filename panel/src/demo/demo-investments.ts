@@ -92,3 +92,20 @@ export function demoInvestments(space: string, today: Date): InvestmentPosition[
     { id: "position-sap", space, name: "SAP", isin: "DE0007164600", quantity: 6, buy_price: 171.4, price: 236.9, price_date: day(0), created_at: created(150) },
   ];
 }
+
+/**
+ * A made-up trading day from 08:00 until now in steps of five minutes, each
+ * position drifting gently around its price and ending on it.
+ */
+export function demoIntraday(positions: InvestmentPosition[]) {
+  const start = new Date();
+  start.setHours(8, 0, 0, 0);
+  const steps = Math.max(2, Math.floor((Date.now() - start.getTime()) / 300_000));
+  return positions.map((position, index) => ({
+    position: position.id,
+    points: Array.from({ length: steps }, (_, step) => ({
+      time: start.getTime() + step * 300_000,
+      price: Math.round(position.price * (1 + (0.006 * Math.sin(step / 9 + index) - 0.004) * (1 - step / (steps - 1))) * 100) / 100,
+    })),
+  }));
+}

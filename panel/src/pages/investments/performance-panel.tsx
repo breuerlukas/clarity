@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Panel } from "@/components/panel";
-import { formatMoney, formatPercent } from "@/lib/format";
+import { formatMoney } from "@/lib/format";
 import type { Holding } from "@/lib/investments";
+import { PercentBadge } from "@/pages/investments/gain-text";
 import { cn } from "@/lib/utils";
 
 /**
@@ -15,18 +16,17 @@ export function PerformancePanel({ holdings }: { holdings: Holding[] }) {
   const largest = Math.max(0.01, ...ranked.map((holding) => Math.abs(holding.performance.share)));
   return (
     <Panel title={t("investments.performance")}>
-      <ul className="grid gap-4">
+      <ul className="grid flex-1 content-center gap-6">
         {ranked.map((holding) => {
           const { share, gain } = holding.performance;
           const width = `${(Math.abs(share) / largest) * 50}%`;
           return (
-            <li key={holding.position.id} className="grid gap-1.5">
-              <span className="flex items-baseline justify-between gap-3 text-sm">
-                <span className="truncate">{holding.position.name}</span>
-                <span className={cn("figures shrink-0 font-semibold", share > 0 ? "text-positive" : share < 0 && "text-warning")}>
-                  {share > 0 ? "+" : ""}
-                  {formatPercent(share)}
-                  <span className="ml-2 font-normal text-muted-foreground">{formatMoney(gain, "EUR", { signed: true })}</span>
+            <li key={holding.position.id} className="grid min-w-0 gap-1.5">
+              <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
+                <span className="min-w-0 truncate">{holding.position.name}</span>
+                <span className="flex shrink-0 items-center gap-2">
+                  <span className="figures text-muted-foreground">{formatMoney(gain, "EUR", { signed: true })}</span>
+                  <PercentBadge share={share} />
                 </span>
               </span>
               <span className="relative block h-2 rounded-full bg-raised">
