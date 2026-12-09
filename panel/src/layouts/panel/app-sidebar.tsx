@@ -2,14 +2,14 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import {
   ArrowLeftRight,
-  ChartColumnBig,
+  CalendarSync,
+  ChartCandlestick,
+  ChartPie,
   FileSignature,
   Landmark,
-  LayoutDashboard,
-  PiggyBank,
-  ChartLine,
+  LayoutGrid,
   ReceiptText,
-  Repeat,
+  Target,
 } from "lucide-react";
 import {
   Sidebar,
@@ -32,17 +32,17 @@ function spaceNavigation(
   const pages =
     kind === "BUSINESS"
       ? [
-          { title: t("nav.overview"), url: path(), icon: LayoutDashboard },
+          { title: t("nav.overview"), url: path(), icon: LayoutGrid },
           { title: t("nav.contracts"), url: path("/contracts"), icon: FileSignature },
           { title: t("nav.invoices"), url: path("/invoices"), icon: ReceiptText },
         ]
       : [
-          { title: t("nav.overview"), url: path(), icon: LayoutDashboard },
+          { title: t("nav.overview"), url: path(), icon: LayoutGrid },
           { title: t("nav.transactions"), url: path("/transactions"), icon: ArrowLeftRight },
-          { title: t("nav.subscriptions"), url: path("/subscriptions"), icon: Repeat },
-          { title: t("nav.goals"), url: path("/goals"), icon: PiggyBank },
-          { title: t("nav.investments"), url: path("/investments"), icon: ChartLine },
-          { title: t("nav.statistics"), url: path("/statistics"), icon: ChartColumnBig },
+          { title: t("nav.subscriptions"), url: path("/subscriptions"), icon: CalendarSync },
+          { title: t("nav.goals"), url: path("/goals"), icon: Target },
+          { title: t("nav.investments"), url: path("/investments"), icon: ChartCandlestick },
+          { title: t("nav.statistics"), url: path("/statistics"), icon: ChartPie },
         ];
   return [
     { items: pages },

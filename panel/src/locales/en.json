@@ -156,13 +156,19 @@
     "fixed_empty": "No fixed costs detected yet.",
     "recent": "Recent transactions",
     "empty_title": "No bank connected yet",
-    "empty_text": "Connect your first account to get started.",
+    "empty_text": "Connect your account and Clarity works out here what is free until your next salary.",
     "upcoming": "Due next",
     "total": "Total",
     "account_everyday": "Everyday",
     "account_savings": "Savings",
     "balance_title": "Balance",
-    "in_days": "in {{days}} days"
+    "in_days": "in {{days}} days",
+    "empty_read_only": "Read-only: Clarity cannot move money.",
+    "empty_room": "Free until payday",
+    "empty_balance": "Your balance appears here after the first sync.",
+    "empty_recent": "Your latest transactions show up here.",
+    "empty_accounts": "Your accounts with their current balance.",
+    "empty_upcoming": "Clarity finds fixed costs and subscriptions on its own."
   },
   "transactions": {
     "title": "Transactions",
