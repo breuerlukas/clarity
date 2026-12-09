@@ -40,7 +40,10 @@ export function SidebarNavigation({ groups }: { groups: NavGroup[] }) {
   );
 }
 
-/** Active: a soft green tint, green icon and a short bar at the left edge. */
+/**
+ * Active: a soft green tint, a green icon drawn a little heavier and a
+ * short bar at the left edge; the others keep a lighter line.
+ */
 function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
   const { isMobile, setOpenMobile } = useSidebar();
   const Icon = item.icon;
@@ -56,7 +59,7 @@ function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
           : "text-nav-text hover:bg-panel hover:text-foreground",
       )}
     >
-      <Icon size={18} className={active ? "text-brand" : "text-nav-icon"} aria-hidden />
+      <Icon size={18} strokeWidth={active ? 2.25 : 1.75} className={active ? "text-brand" : "text-nav-icon"} aria-hidden />
       <span className="truncate">{item.title}</span>
     </Link>
   );
