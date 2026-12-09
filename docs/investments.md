@@ -6,11 +6,9 @@ and gain; the overview shows the total next to the accounts.
 ## Why the owner enters positions
 
 PSD2 only covers payment accounts, so Enable Banking returns no securities
-positions. Brokers like Trade Republic offer no public API either; the
-unofficial clients log in with the phone number and PIN and sign the phone
-out, which does not fit a read-only, self-hosted tool. A position is
-therefore entered once (name, optional ISIN, units, average buy price) and
-changed when buying or selling.
+positions. A position is entered once (name, optional ISIN, units, average
+buy price) and changed when buying or selling. A Trade Republic depot can
+instead be linked and is then read every hour; see `trade-republic.md`.
 
 ## Prices
 

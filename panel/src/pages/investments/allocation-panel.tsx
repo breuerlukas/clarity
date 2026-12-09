@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Pie, PieChart, ResponsiveContainer } from "recharts";
 import { Swatch } from "@/components/charts/chart-tooltip";
 import { Panel } from "@/components/panel";
-import { formatMoney, formatPercent } from "@/lib/format";
+import { formatPercent } from "@/lib/format";
 import type { Holding } from "@/lib/investments";
 
 const SLOTS = 5;
@@ -14,7 +14,7 @@ export function AllocationPanel({ holdings }: { holdings: Holding[] }) {
   const slices = holdings.map((holding, index) => ({ name: holding.position.name, value: holding.performance.value, fill: colorOf(index) }));
   return (
     <Panel title={t("investments.allocation")}>
-      <div className="grid items-center gap-x-8 gap-y-5 sm:grid-cols-[168px_minmax(0,1fr)]">
+      <div className="grid items-center gap-x-8 gap-y-5 sm:grid-cols-[168px_minmax(0,1fr)] sm:flex-1">
         <div className="relative mx-auto size-[168px]" role="img" aria-label={t("investments.allocation")}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
@@ -31,10 +31,7 @@ export function AllocationPanel({ holdings }: { holdings: Holding[] }) {
             <li key={holding.position.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 text-sm">
               <Swatch color={colorOf(index)} />
               <span className="truncate">{holding.position.name}</span>
-              <span className="figures text-right">
-                <b className="font-semibold">{formatPercent(holding.share)}</b>{" "}
-                <span className="text-muted-foreground">{formatMoney(holding.performance.value, "EUR", { compact: true })}</span>
-              </span>
+              <b className="figures text-right font-semibold">{formatPercent(holding.share)}</b>
             </li>
           ))}
         </ul>

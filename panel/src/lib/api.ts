@@ -130,6 +130,13 @@ export interface InvestmentPrice {
   price: number;
 }
 
+export interface TradeRepublicLink {
+  status: "PENDING" | "CONNECTED" | "EXPIRED";
+  synced_at: number | null;
+  last_error: string | null;
+  required_action?: string;
+}
+
 export interface InvestmentDraft {
   name: string;
   isin: string;
@@ -569,6 +576,17 @@ export const api = {
   updateInvestment: (id: string, draft: InvestmentDraft) =>
     post<{ position: InvestmentPosition }>("/investments/update/", { id, ...investmentPayload(draft) }),
   deleteInvestment: (id: string) => post("/investments/delete/", { id }),
+  intraday: (space: string) =>
+    get<{ series: { position: string; points: { time: number; price: number }[] }[] }>(`/investments/intraday/?space=${space}`),
+  tradeRepublic: (space: string) =>
+    get<{ link: TradeRepublicLink | null }>(`/investments/trade-republic/?space=${space}`),
+  startTradeRepublicLogin: (space: string, phone: string, pin: string) =>
+    post<{ link: TradeRepublicLink }>("/investments/trade-republic/login/", { space, phone, pin }),
+  confirmTradeRepublic: (space: string, code: string) =>
+    post<{ link: TradeRepublicLink }>("/investments/trade-republic/confirm/", { space, code }),
+  syncTradeRepublic: (space: string) =>
+    post<{ link: TradeRepublicLink | null }>("/investments/trade-republic/sync/", { space }),
+  unlinkTradeRepublic: (space: string) => post("/investments/trade-republic/unlink/", { space }),
   categories: () => get<{ categories: CategoryDetails[] }>("/categories/"),
   createCategory: (draft: CategoryDraft) =>
     post<{ category: CategoryDetails }>("/categories/create/", { ...draft, name: draft.name ?? "" }),

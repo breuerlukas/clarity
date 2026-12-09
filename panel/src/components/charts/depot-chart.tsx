@@ -2,15 +2,26 @@ import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { Area, ComposedChart, CartesianGrid, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { ChartTooltip } from "@/components/charts/chart-tooltip";
-import { formatDate, formatMoney } from "@/lib/format";
+import { formatDate, formatDay, formatMoney, formatWeekday } from "@/lib/format";
 import type { DepotPoint } from "@/lib/investments";
 
 /**
  * The depot's value as a filled line over the money put in, drawn dashed.
  * The gap between them is the gain; the fill turns orange when the depot
- * ends below what went in, so a loss never hides behind brand green.
+ * ends below what went in, so a loss never hides behind brand green. The
+ * axis reads hours for one day, weekdays for one week, dates otherwise;
+ * those two short views leave the invested line out, so the axis follows
+ * the small moves instead of stretching down to the money put in.
  */
-export function DepotChart({ points, height }: { points: DepotPoint[]; height: number }) {
+export type DepotScale = "hour" | "weekday" | "date";
+
+const tickText = (date: string, scale: DepotScale) =>
+  scale === "hour" ? date.slice(11) : scale === "weekday" ? formatWeekday(date) : formatDate(date).replace(/\s?\d{4}$/, "");
+
+const titleText = (date: string, scale: DepotScale) =>
+  scale === "hour" ? `${formatDay(date.slice(0, 10))}, ${date.slice(11)}` : scale === "weekday" ? formatDay(date) : formatDate(date);
+
+export function DepotChart({ points, height, scale = "date" }: { points: DepotPoint[]; height: number; scale?: DepotScale }) {
   const { t } = useTranslation();
   const gradientId = useId();
   const last = points.at(-1);
@@ -30,9 +41,9 @@ export function DepotChart({ points, height }: { points: DepotPoint[]; height: n
             dataKey="date"
             tickLine={false}
             axisLine={false}
-            minTickGap={56}
+            minTickGap={scale === "date" ? 56 : 24}
             tick={{ fill: "var(--text-muted)", fontSize: 12 }}
-            tickFormatter={(date: string) => formatDate(date).replace(/\s?\d{4}$/, "")}
+            tickFormatter={(date: string) => tickText(date, scale)}
           />
           <YAxis
             width={72}
@@ -48,7 +59,7 @@ export function DepotChart({ points, height }: { points: DepotPoint[]; height: n
               const point = payload?.[0]?.payload as DepotPoint | undefined;
               return active && point ? (
                 <ChartTooltip
-                  title={formatDate(point.date)}
+                  title={titleText(point.date, scale)}
                   rows={[
                     { label: t("investments.value"), value: formatMoney(point.value), swatch: color },
                     { label: t("investments.invested_label"), value: formatMoney(point.invested), swatch: "var(--text-muted)" },
@@ -58,7 +69,7 @@ export function DepotChart({ points, height }: { points: DepotPoint[]; height: n
               ) : null;
             }}
           />
-          <Line type="stepAfter" dataKey="invested" stroke="var(--text-muted)" strokeWidth={1.5} strokeDasharray="4 4" dot={false} activeDot={false} isAnimationActive={false} />
+          {scale === "date" && <Line type="stepAfter" dataKey="invested" stroke="var(--text-muted)" strokeWidth={1.5} strokeDasharray="4 4" dot={false} activeDot={false} isAnimationActive={false} />}
           <Area
             type="monotone"
             dataKey="value"

@@ -17,7 +17,7 @@ import {
 import { createCategory, deleteCategory, resetCategory, updateBudget, updateCategory } from "@/demo/demo-categories";
 import { createDemoDatabase, detectedStatus, PERSONAL_SPACE } from "@/demo/demo-data";
 import { createGoal, deleteGoal, depositToGoal, updateGoal } from "@/demo/demo-goals";
-import { createInvestment, deleteInvestment, updateInvestment } from "@/demo/demo-investments";
+import { createInvestment, deleteInvestment, demoIntraday, updateInvestment } from "@/demo/demo-investments";
 import { countCash, createCashEntry, deleteCashEntry, splitTransaction, updateCashEntry, wallet, walletId } from "@/demo/demo-cash";
 import {
   attachReceipt,
@@ -163,6 +163,15 @@ export async function handleDemoRequest(
       return updateInvestment(database.investments, database.investmentPrices, body);
     case "POST /investments/delete/":
       return deleteInvestment(database.investments, database.investmentPrices, body.id);
+    case "GET /investments/intraday/":
+      return ok({ series: demoIntraday(database.investments.filter((position) => position.space === url.searchParams.get("space"))) });
+    case "GET /investments/trade-republic/":
+      return ok({ link: null });
+    case "POST /investments/trade-republic/login/":
+    case "POST /investments/trade-republic/confirm/":
+    case "POST /investments/trade-republic/sync/":
+    case "POST /investments/trade-republic/unlink/":
+      throw new ApiError(400, DEMO_ONLY);
     case "GET /goals/":
       return ok({ goals: database.goals.filter((goal) => goal.space === url.searchParams.get("space")) });
     case "POST /goals/create/":

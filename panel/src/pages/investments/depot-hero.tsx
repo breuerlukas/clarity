@@ -5,7 +5,8 @@ import { Panel } from "@/components/panel";
 import { Segmented } from "@/components/segmented";
 import type { InvestmentPosition, InvestmentPrice } from "@/lib/api";
 import { formatMoney } from "@/lib/format";
-import { depotHistory, depotPerformance, inRange, type DepotRange } from "@/lib/investments";
+import { useIntraday } from "@/hooks/use-investments";
+import { depotHistory, depotPerformance, inRange, intradayHistory, type DepotRange } from "@/lib/investments";
 import { GainText } from "@/pages/investments/gain-text";
 
 /**
@@ -24,7 +25,9 @@ export function DepotHero({
   const { t } = useTranslation();
   const [range, setRange] = useState<DepotRange>("1y");
   const depot = depotPerformance(positions);
-  const points = inRange(depotHistory(positions, prices, today), range);
+  const intraday = useIntraday(range === "1d");
+  const points =
+    range === "1d" ? intradayHistory(positions, intraday.data?.series ?? []) : inRange(depotHistory(positions, prices, today), range);
   return (
     <Panel>
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -41,9 +44,13 @@ export function DepotHero({
           </span>
         </div>
         <Segmented<DepotRange>
+          size="sm"
           label={t("investments.range")}
           value={range}
           options={[
+            { value: "1d", label: t("investments.range_1d") },
+            { value: "1w", label: t("investments.range_1w") },
+            { value: "1m", label: t("investments.range_1m") },
             { value: "3m", label: t("investments.range_3m") },
             { value: "1y", label: t("investments.range_1y") },
             { value: "max", label: t("investments.range_max") },
@@ -52,9 +59,11 @@ export function DepotHero({
         />
       </div>
       {points.length > 1 ? (
-        <DepotChart points={points} height={300} />
+        <DepotChart points={points} height={300} scale={range === "1d" ? "hour" : range === "1w" ? "weekday" : "date"} />
       ) : (
-        <p className="text-muted-foreground">{t("investments.history_empty")}</p>
+        <p className="text-muted-foreground">
+          {range === "1d" && intraday.isPending ? t("common.loading") : t(range === "1d" ? "investments.intraday_empty" : "investments.history_empty")}
+        </p>
       )}
     </Panel>
   );
