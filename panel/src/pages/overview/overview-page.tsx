@@ -1,6 +1,4 @@
-import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/notice";
 import { ChartPanelSkeleton, HeroSkeleton } from "@/components/skeletons";
 import { PageHeader } from "@/components/panel";
@@ -24,6 +22,7 @@ import { ActivityCard } from "@/pages/overview/activity-card";
 import { BalanceCard } from "@/pages/overview/balance-card";
 import { UpcomingPayments } from "@/pages/overview/upcoming-payments";
 import { RecentTransactions } from "@/pages/overview/recent-transactions";
+import { EmptyOverview } from "@/pages/overview/empty-overview";
 
 /**
  * Left: what is free until payday, how the budgets fare, how the balance
@@ -93,21 +92,5 @@ export function OverviewPage() {
         </div>
       </div>
     </>
-  );
-}
-
-function EmptyOverview() {
-  const { t } = useTranslation();
-  const path = useSpacePath();
-  return (
-    <div className="grid max-w-xl gap-4 pt-10">
-      <h1 className="text-[30px] leading-tight font-extrabold tracking-[-0.02em]">
-        {t("overview.empty_title")}
-      </h1>
-      <p className="text-muted-foreground">{t("overview.empty_text")}</p>
-      <Button asChild size="lg" className="mt-2 justify-self-start">
-        <Link to={path("/accounts")}>{t("accounts.connect")}</Link>
-      </Button>
-    </div>
   );
 }

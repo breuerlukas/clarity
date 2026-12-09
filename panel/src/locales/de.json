@@ -146,13 +146,19 @@
     "fixed_empty": "Noch keine Fixkosten erkannt.",
     "recent": "Letzte Transaktionen",
     "empty_title": "Noch keine Bank verbunden",
-    "empty_text": "Verbinde dein erstes Konto, um loszulegen.",
+    "empty_text": "Verbinde dein Konto, dann rechnet Clarity hier aus, was bis zum nächsten Gehalt frei ist.",
     "upcoming": "Als Nächstes fällig",
     "total": "Gesamt",
     "account_everyday": "Alltag",
     "account_savings": "Sparen",
     "balance_title": "Kontostand",
-    "in_days": "in {{days}} Tagen"
+    "in_days": "in {{days}} Tagen",
+    "empty_read_only": "Nur lesend: Clarity kann kein Geld bewegen.",
+    "empty_room": "Frei bis zum Gehalt",
+    "empty_balance": "Dein Kontostand erscheint hier nach dem ersten Abruf.",
+    "empty_recent": "Hier stehen deine letzten Umsätze.",
+    "empty_accounts": "Deine Konten mit ihrem aktuellen Stand.",
+    "empty_upcoming": "Fixkosten und Abos erkennt Clarity selbst."
   },
   "transactions": {
     "title": "Transaktionen",
