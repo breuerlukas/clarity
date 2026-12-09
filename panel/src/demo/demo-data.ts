@@ -1,4 +1,6 @@
 import type {
+  InvestmentPosition,
+  InvestmentPrice,
   Account,
   BusinessTransaction,
   CashWallet,
@@ -17,6 +19,7 @@ import type {
 } from "@/lib/api";
 import { demoCategories, type DemoBudget } from "@/demo/demo-categories";
 import { isoDate } from "@/lib/dates";
+import { demoInvestments, demoPrices } from "@/demo/demo-investments";
 import {
   BUSINESS_SPACE,
   demoBusinessConnections,
@@ -211,9 +214,12 @@ export interface DemoDatabase {
   receipts: Receipt[];
   budgets: DemoBudget[];
   goals: SavingsGoal[];
+  investments: InvestmentPosition[];
+  investmentPrices: InvestmentPrice[];
 }
 
 export function createDemoDatabase(today = TODAY()): DemoDatabase {
+  const investments = demoInvestments(PERSONAL_SPACE, today);
   const next = random(20261012);
   const between = (low: number, high: number) => low + next() * (high - low);
   const chance = (probability: number) => next() < probability;
@@ -387,6 +393,8 @@ export function createDemoDatabase(today = TODAY()): DemoDatabase {
       { id: "goal-buffer", space: PERSONAL_SPACE, name: "Notgroschen", icon: "shield-check", target: 15000, target_date: null, account: "savings", saved: 0, created_at: today.getTime() - 86_400_000 * 200 },
       { id: "goal-laptop", space: PERSONAL_SPACE, name: "Neuer Laptop", icon: "smartphone", target: 1400, target_date: null, account: null, saved: 320, created_at: today.getTime() - 86_400_000 * 30 },
     ],
+    investments,
+    investmentPrices: demoPrices(investments, today),
     budgets: [
       { space: PERSONAL_SPACE, category: "GROCERIES", limit: 450 },
       { space: PERSONAL_SPACE, category: "DINING", limit: 120 },

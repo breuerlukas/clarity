@@ -7,6 +7,7 @@ import {
   Landmark,
   LayoutDashboard,
   PiggyBank,
+  ChartLine,
   ReceiptText,
   Repeat,
 } from "lucide-react";
@@ -40,6 +41,7 @@ function spaceNavigation(
           { title: t("nav.transactions"), url: path("/transactions"), icon: ArrowLeftRight },
           { title: t("nav.subscriptions"), url: path("/subscriptions"), icon: Repeat },
           { title: t("nav.goals"), url: path("/goals"), icon: PiggyBank },
+          { title: t("nav.investments"), url: path("/investments"), icon: ChartLine },
           { title: t("nav.statistics"), url: path("/statistics"), icon: ChartColumnBig },
         ];
   return [

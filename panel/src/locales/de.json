@@ -14,7 +14,8 @@
     "invoices": "Rechnungen",
     "goals": "Sparziele",
     "hide_amounts": "Beträge ausblenden",
-    "show_amounts": "Beträge anzeigen"
+    "show_amounts": "Beträge anzeigen",
+    "investments": "Depot"
   },
   "common": {
     "cancel": "Abbrechen",
@@ -798,5 +799,42 @@
     "irreversible": "Das lässt sich nicht rückgängig machen.",
     "type": "Tippe <strong>{{name}}</strong> zur Bestätigung",
     "confirm": "Endgültig löschen"
+  },
+  "investments": {
+    "title": "Depot",
+    "create": "Position hinzufügen",
+    "edit": "Position bearbeiten",
+    "name": "Name",
+    "name_placeholder": "z. B. MSCI World",
+    "isin": "ISIN",
+    "isin_hint": "Optional, um sie später wiederzufinden.",
+    "quantity": "Stück",
+    "buy_price": "Ø Kaufkurs",
+    "price": "Aktueller Kurs",
+    "empty": "Trag deine ETFs und Aktien ein, dann siehst du hier dein Depot.",
+    "positions": "Positionen",
+    "value": "Gesamtwert",
+    "invested": "{{amount}} investiert",
+    "row_detail": "{{quantity}} Stück zu {{price}}, Kurs vom {{date}}",
+    "up": "im Plus",
+    "down": "im Minus",
+    "delete": "Position löschen",
+    "delete_consequence": "Die Position verschwindet aus deinem Depot.",
+    "errors": {
+      "8300": "Diese Position gibt es nicht mehr.",
+      "8301": "Prüf Name, ISIN, Stückzahl und Kurse."
+    },
+    "chart_label": "Depotwert im Verlauf",
+    "invested_label": "Investiert",
+    "gain": "Gewinn",
+    "range": "Zeitraum",
+    "range_3m": "3 Monate",
+    "range_1y": "1 Jahr",
+    "range_max": "Alles",
+    "history_empty": "Die Kurve füllt sich, sobald du Kurse aktualisierst.",
+    "allocation": "Aufteilung",
+    "positions_count_one": "Position",
+    "positions_count_other": "Positionen",
+    "performance": "Performance"
   }
 }

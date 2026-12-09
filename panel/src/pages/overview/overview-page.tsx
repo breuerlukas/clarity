@@ -9,6 +9,7 @@ import { useCashWallet } from "@/hooks/use-cash";
 import { useBudgets } from "@/hooks/use-categories";
 import { useConnections, useHistory, useRecurringPayments } from "@/hooks/use-finances";
 import { useGoals } from "@/hooks/use-goals";
+import { useInvestments } from "@/hooks/use-investments";
 import { useSpace, useSpacePath } from "@/hooks/use-space";
 import { budgetUsage, cashAccount, monthlyBudget, spendingRoom } from "@/lib/budget";
 import { isoDate } from "@/lib/dates";
@@ -17,6 +18,7 @@ import { cancellationReminders } from "@/lib/overview";
 import { CancelReminder } from "@/pages/overview/cancel-reminder";
 import { SpendingRoomCard } from "@/pages/overview/spending-room-card";
 import { BudgetsCard } from "@/pages/overview/budgets-card";
+import { InvestmentsCard } from "@/pages/overview/investments-card";
 import { AccountsCard } from "@/pages/overview/accounts-card";
 import { ActivityCard } from "@/pages/overview/activity-card";
 import { BalanceCard } from "@/pages/overview/balance-card";
@@ -36,6 +38,7 @@ export function OverviewPage() {
   const cash = useCashWallet();
   const budgets = useBudgets();
   const goals = useGoals();
+  const investments = useInvestments();
   const path = useSpacePath();
   const space = useSpace();
   if (connections.data?.length === 0) {
@@ -82,6 +85,9 @@ export function OverviewPage() {
         </div>
         <div className="flex min-w-0 flex-col gap-6">
           <AccountsCard connections={connections.data} cash={cash.data} viewAll={path("/accounts")} />
+          {investments.data && investments.data.positions.length > 0 && (
+            <InvestmentsCard positions={investments.data.positions} viewAll={path("/investments")} />
+          )}
           <ActivityCard transactions={history.data} />
           <UpcomingPayments payments={recurring.data} payday={room?.payday} className="flex-1" />
         </div>

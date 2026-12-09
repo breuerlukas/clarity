@@ -17,6 +17,7 @@ import {
 import { createCategory, deleteCategory, resetCategory, updateBudget, updateCategory } from "@/demo/demo-categories";
 import { createDemoDatabase, detectedStatus, PERSONAL_SPACE } from "@/demo/demo-data";
 import { createGoal, deleteGoal, depositToGoal, updateGoal } from "@/demo/demo-goals";
+import { createInvestment, deleteInvestment, updateInvestment } from "@/demo/demo-investments";
 import { countCash, createCashEntry, deleteCashEntry, splitTransaction, updateCashEntry, wallet, walletId } from "@/demo/demo-cash";
 import {
   attachReceipt,
@@ -150,6 +151,18 @@ export async function handleDemoRequest(
       return attachReceipt(database, body);
     case "POST /receipts/cash/":
       return bookReceiptAsCash(database, body);
+    case "GET /investments/":
+      {
+      const positions = database.investments.filter((position) => position.space === url.searchParams.get("space"));
+      const held = new Set(positions.map((position) => position.id));
+      return ok({ positions, prices: database.investmentPrices.filter((price) => held.has(price.position)) });
+    }
+    case "POST /investments/create/":
+      return createInvestment(database.investments, database.investmentPrices, body);
+    case "POST /investments/update/":
+      return updateInvestment(database.investments, database.investmentPrices, body);
+    case "POST /investments/delete/":
+      return deleteInvestment(database.investments, database.investmentPrices, body.id);
     case "GET /goals/":
       return ok({ goals: database.goals.filter((goal) => goal.space === url.searchParams.get("space")) });
     case "POST /goals/create/":
@@ -321,6 +334,7 @@ function deleteSpace(id: string) {
     database.contracts.some((contract) => contract.space === id) ||
     database.receipts.some((receipt) => receipt.space === id) ||
     database.goals.some((goal) => goal.space === id) ||
+    database.investments.some((position) => position.space === id) ||
     database.transactions.some((transaction) => transaction.account === walletId(id))
   ) {
     throw new ApiError(400, 5002);
