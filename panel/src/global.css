@@ -284,3 +284,39 @@
     0 4px 6px -1px rgb(0 0 0 / 0.1),
     0 2px 4px -2px rgb(0 0 0 / 0.1);
 }
+
+/*
+ * What floats above the page is frosted rather than clear glass: dialogs and
+ * menus sit over charts and text, which would show through a half-strength
+ * pane and fight with its own content. More surface, a heavier blur and a
+ * brighter edge keep them glassy but readable.
+ */
+[data-slot="dialog-content"].bg-card {
+  background-color: color-mix(in oklab, var(--panel) 86%, transparent);
+  backdrop-filter: blur(32px) saturate(1.6);
+}
+
+[data-slot="dialog-content"].bg-card.border {
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    0 24px 64px -16px rgb(0 0 0 / 0.35),
+    0 8px 24px -12px rgb(0 0 0 / 0.2);
+}
+
+[data-slot="dialog-overlay"] {
+  background-color: rgb(8 10 14 / 0.38);
+  backdrop-filter: blur(3px);
+}
+
+[data-slot="dropdown-menu-content"] {
+  background-color: color-mix(in oklab, var(--popover) 84%, transparent);
+  backdrop-filter: blur(24px) saturate(1.6);
+}
+
+/*
+ * Fields keep a visible outline on the frosted dialog, where the ground
+ * colour of an input is close to the pane around it.
+ */
+[data-slot="dialog-content"] [data-slot="input"]:not(:focus-visible):not([aria-invalid="true"]) {
+  border-color: var(--divider);
+}
