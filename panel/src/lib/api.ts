@@ -482,6 +482,8 @@ const goalPayload = (draft: SavingsGoalDraft) => ({
 
 export const api = {
   setupStatus: () => get<{ setup_required: boolean }>("/setup/status/"),
+  checkSetupCode: (setupCode: string) =>
+    post("/setup/check/", { setup_code: setupCode }),
   setup: (setupCode: string, name: string, password: string) =>
     post<SetupAnswer>("/setup/", { setup_code: setupCode, name, password }),
   confirmSetup: (setupCode: string, code: string) =>
