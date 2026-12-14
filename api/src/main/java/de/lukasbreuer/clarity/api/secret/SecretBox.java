@@ -49,7 +49,7 @@ public final class SecretBox {
         new GCMParameterSpec(TAG_BITS, nonce))
         .doFinal(secret.getBytes(StandardCharsets.UTF_8));
       return Base64.getEncoder().encodeToString(ByteBuffer
-        .allocate(nonce.length + ciphertext.length)
+        .allocate(Math.addExact(nonce.length, ciphertext.length))
         .put(nonce).put(ciphertext).array());
     } catch (GeneralSecurityException exception) {
       throw new IllegalStateException(exception);
