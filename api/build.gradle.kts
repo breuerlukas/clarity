@@ -34,7 +34,7 @@ dependencies {
   testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
   testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
   testImplementation("org.springframework:spring-test:7.1.0")
-  testImplementation("com.icegreen:greenmail:2.1.15")
+  testImplementation("com.icegreen:greenmail:2.1.17")
 
   implementation("com.google.guava:guava:33.8.0-jre")
 
@@ -49,7 +49,7 @@ dependencies {
   implementation("commons-beanutils:commons-beanutils:1.11.0")
 
   implementation("org.postgresql:postgresql:42.7.15")
-  implementation("org.hibernate.orm:hibernate-core:7.4.17.Final")
+  implementation("org.hibernate.orm:hibernate-core:7.4.18.Final")
 
   implementation("org.springframework.boot:spring-boot-starter-web:4.2.0")
   implementation("org.springframework.boot:spring-boot-starter-data-jpa:4.2.0")
