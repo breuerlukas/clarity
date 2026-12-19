@@ -85,9 +85,9 @@ dependencies {
      * GHSA-9xv2-5v5q-p794, GHSA-h3x4-894j-xpx5). Drop these once Spring
      * Boot brings 11.0.25 or later on its own.
      */
-    implementation("org.apache.tomcat.embed:tomcat-embed-core:11.0.29")
-    implementation("org.apache.tomcat.embed:tomcat-embed-el:11.0.29")
-    implementation("org.apache.tomcat.embed:tomcat-embed-websocket:11.0.29")
+    implementation("org.apache.tomcat.embed:tomcat-embed-core:11.0.30")
+    implementation("org.apache.tomcat.embed:tomcat-embed-el:11.0.30")
+    implementation("org.apache.tomcat.embed:tomcat-embed-websocket:11.0.30")
   }
 }
 
