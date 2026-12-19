@@ -6,11 +6,13 @@ import type { Connection, RecurringPayment, Transaction } from "@/lib/api";
 import type { MonthKey } from "@/lib/dates";
 import { total } from "@/lib/overview";
 import { balanceHistory, monthlyStatistics } from "@/lib/statistics";
+import { BudgetsCard } from "@/pages/statistics/budgets-card";
 import { KeyFigures } from "@/pages/statistics/key-figures";
 
 /**
  * The key figures, then money in and out per month next to the balance
- * over the period, as two cards of the same height.
+ * over the period, as two cards of the same height, and beneath them the
+ * budgets of the running pay cycle.
  */
 export function OverviewTab({
   transactions,
@@ -54,6 +56,7 @@ export function OverviewTab({
           )}
         </Panel>
       </div>
+      <BudgetsCard />
     </div>
   );
 }

@@ -171,7 +171,12 @@
     "empty_upcoming": "Fixkosten und Abos erkennt Clarity selbst.",
     "due_soon": "Demnächst fällig",
     "all_accounts": "Alle Konten",
-    "worth": "Vermögen"
+    "worth": "Vermögen",
+    "spent_in": "Ausgaben im {{month}}",
+    "pace_less": "{{amount}} weniger als am {{day}}",
+    "pace_more": "{{amount}} mehr als am {{day}}",
+    "month_total": "{{month}} gesamt",
+    "pace_label": "Ausgaben dieses Monats Tag für Tag gegen den Vormonat"
   },
   "transactions": {
     "title": "Transaktionen",
