@@ -17,6 +17,7 @@ import { useSpace } from "@/hooks/use-space";
 import { api, ApiError, type BillingInterval, type Contract, type ContractDraft } from "@/lib/api";
 import { INTERVAL_MONTHS } from "@/lib/business";
 import { isoDate } from "@/lib/dates";
+import { SelectMenu } from "@/components/select-menu";
 
 const INTERVALS = Object.keys(INTERVAL_MONTHS) as BillingInterval[];
 
@@ -156,18 +157,12 @@ function ContractForm({
           />
           <div className="grid content-start gap-2">
             <Label htmlFor={intervalId}>{t("business.interval")}</Label>
-            <select
+            <SelectMenu
               id={intervalId}
               value={form.interval}
-              onChange={(event) => set("interval")(event.target.value)}
-              className="h-12 rounded-2xl border-[1.5px] border-transparent bg-ground px-4 text-sm text-foreground outline-none focus-visible:border-primary"
-            >
-              {INTERVALS.map((interval) => (
-                <option key={interval} value={interval}>
-                  {t(`interval.${interval}`)}
-                </option>
-              ))}
-            </select>
+              options={INTERVALS.map((interval) => ({ value: interval, label: t(`interval.${interval}`) }))}
+              onChange={set("interval")}
+            />
           </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-3">

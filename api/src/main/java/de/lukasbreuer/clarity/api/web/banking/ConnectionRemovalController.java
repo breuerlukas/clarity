@@ -70,9 +70,13 @@ public final class ConnectionRemovalController {
 
   /**
    * A session that already expired at the bank cannot be revoked anymore,
-   * which is fine: the local data goes either way.
+   * which is fine: the local data goes either way. A manual connection has
+   * no session to revoke.
    */
   private CompletableFuture<Void> revoke(BankConnection connection) {
+    if (connection.isManual()) {
+      return CompletableFuture.completedFuture(null);
+    }
     return client.delete("/sessions/" + connection.sessionId())
       .handle((_, _) -> null);
   }

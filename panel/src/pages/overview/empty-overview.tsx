@@ -17,12 +17,13 @@ import { InvestmentsCard } from "@/pages/overview/investments-card";
 export function EmptyOverview() {
   const { t } = useTranslation();
   const path = useSpacePath();
-  const positions = useInvestments().data?.positions ?? [];
+  const investments = useInvestments().data;
+  const positions = investments?.positions ?? [];
   return (
     <>
       <PageHeader title={t("nav.overview")} />
-      <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col gap-6">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div className="flex min-w-0 flex-col gap-4">
           <RoomPlaceholder />
           <Panel title={t("overview.balance_title")}>
             <CurvePlaceholder />
@@ -33,7 +34,7 @@ export function EmptyOverview() {
             <Caption>{t("overview.empty_recent")}</Caption>
           </Panel>
         </div>
-        <div className="flex min-w-0 flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-4">
           <Panel title={t("nav.accounts")} viewAll={path("/accounts")}>
             <div className="grid gap-1">
               <span className="text-sm text-muted-foreground">{t("overview.total")}</span>
@@ -42,8 +43,8 @@ export function EmptyOverview() {
             <RowsPlaceholder count={2} compact />
             <Caption>{t("overview.empty_accounts")}</Caption>
           </Panel>
-          {positions.length > 0 && <InvestmentsCard positions={positions} viewAll={path("/investments")} />}
-          <Panel title={t("overview.upcoming")}>
+          {positions.length > 0 && <InvestmentsCard positions={positions} prices={investments?.prices ?? []} viewAll={path("/investments")} />}
+          <Panel title={t("overview.due_soon")}>
             <RowsPlaceholder count={3} />
             <Caption>{t("overview.empty_upcoming")}</Caption>
           </Panel>
@@ -58,17 +59,17 @@ function RoomPlaceholder() {
   const { t } = useTranslation();
   const path = useSpacePath();
   return (
-    <section className="grid gap-6 rounded-3xl border bg-card p-6 sm:p-8">
+    <section className="grid gap-5 rounded-[22px] border bg-card px-6 py-[22px]">
       <div className="grid gap-2">
         <span className="text-sm font-semibold text-muted-foreground">{t("overview.empty_room")}</span>
-        <span className="figures text-[56px] leading-none font-extrabold tracking-[-0.03em] text-muted-foreground/30">– €</span>
+        <span className="figures text-[52px] leading-none font-extrabold tracking-[-0.045em] text-muted-foreground/30">– €</span>
       </div>
       <div className="grid max-w-lg gap-2">
         <h2 className="text-xl font-extrabold">{t("overview.empty_title")}</h2>
         <p className="text-muted-foreground">{t("overview.empty_text")}</p>
       </div>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <Button asChild size="lg">
+        <Button asChild>
           <Link to={path("/accounts")}>{t("accounts.connect")}</Link>
         </Button>
         <span className="flex items-center gap-2 text-sm text-muted-foreground">

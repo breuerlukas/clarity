@@ -123,7 +123,7 @@ export function InvoicesPage() {
           </div>
         </div>
       ) : (
-        <div className="h-96 rounded-3xl border bg-card" aria-busy="true" />
+        <div className="h-96 rounded-[22px] border bg-card" aria-busy="true" />
       )}
       <InvoiceDialog invoice={open} onClose={() => setSelected(null)} />
     </>
@@ -148,7 +148,7 @@ function OpenFigures({ summary }: { summary: OpenSummary }) {
     { label: t("invoices.to_review"), value: String(summary.reviewCount), note: null },
   ];
   return (
-    <section className="overflow-hidden rounded-3xl border bg-card">
+    <section className="overflow-hidden rounded-[22px] border bg-card">
       <dl className="-mr-px -mb-px grid grid-cols-2 lg:grid-cols-4">
         {figures.map((figure) => (
           <div key={figure.label} className="grid content-start gap-1 border-r border-b border-divider p-5 sm:p-6">

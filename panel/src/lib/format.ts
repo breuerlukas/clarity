@@ -4,10 +4,13 @@ import { amountsHidden, maskAmount } from "@/lib/privacy";
 const locale = () => i18n.resolvedLanguage ?? "de";
 
 /** Every amount goes through here, so hiding them needs no other place. */
+/** A real minus sign instead of the hyphen Intl writes, as figures need. */
+const withMinus = (text: string) => text.replace("-", "\u2212");
+
 export function formatMoney(
   amount: number,
   currency = "EUR",
-  options: { signed?: boolean; compact?: boolean } = {},
+  options: { signed?: boolean; compact?: boolean; whole?: boolean } = {},
 ): string {
   const format = new Intl.NumberFormat(locale(), {
     style: "currency",
@@ -17,15 +20,18 @@ export function formatMoney(
     ...(options.compact
       ? { notation: "compact", maximumFractionDigits: Math.abs(amount) < 1000 ? 1 : 0 }
       : {}),
+    ...(options.whole ? { maximumFractionDigits: 0 } : {}),
   });
-  return amountsHidden() ? maskAmount(format.formatToParts(amount)) : format.format(amount);
+  return withMinus(amountsHidden() ? maskAmount(format.formatToParts(amount)) : format.format(amount));
 }
 
 export function formatPercent(share: number): string {
-  return new Intl.NumberFormat(locale(), {
-    style: "percent",
-    maximumFractionDigits: 0,
-  }).format(share);
+  return withMinus(
+    new Intl.NumberFormat(locale(), {
+      style: "percent",
+      maximumFractionDigits: 0,
+    }).format(share),
+  );
 }
 
 /** "Okt." for chart axes. */
@@ -50,6 +56,25 @@ export function formatDay(date: string): string {
     day: "numeric",
     month: "short",
   }).format(new Date(`${date}T12:00:00`));
+}
+
+/** "heute", "gestern" or "7. Dez." for the latest bookings. */
+export function formatRecentDay(date: string): string {
+  const day = new Date(`${date}T12:00:00`);
+  const age = Math.round((new Date().setHours(12, 0, 0, 0) - day.getTime()) / 86_400_000);
+  return age === 0 || age === 1
+    ? new Intl.RelativeTimeFormat(locale(), { numeric: "auto" }).format(-age, "day")
+    : new Intl.DateTimeFormat(locale(), { day: "numeric", month: "short" }).format(day);
+}
+
+/** "10.12." for a date column in a list. */
+export function formatShortDate(date: string): string {
+  return new Intl.DateTimeFormat(locale(), { day: "2-digit", month: "2-digit" }).format(new Date(`${date}T12:00:00`));
+}
+
+/** "Mittwoch, 9. Dezember" above a page title. */
+export function formatLongDay(date: string): string {
+  return new Intl.DateTimeFormat(locale(), { weekday: "long", day: "numeric", month: "long" }).format(new Date(`${date}T12:00:00`));
 }
 
 export function formatWeekday(date: string): string {

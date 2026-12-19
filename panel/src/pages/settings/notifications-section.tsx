@@ -10,6 +10,7 @@ import { LedgerSkeleton } from "@/components/ledger";
 import { Notice } from "@/components/notice";
 import { api, ApiError, type MailSecurity, type NotificationDraft, type NotificationSettings } from "@/lib/api";
 import { SettingRow, SettingsSection } from "@/pages/settings/settings-card";
+import { SelectMenu } from "@/components/select-menu";
 
 const DEFAULT_PORT: Record<MailSecurity, number> = { SSL: 465, STARTTLS: 587 };
 const EVENTS = ["consent_events", "sync_events", "price_events"] as const;
@@ -86,15 +87,15 @@ function NotificationsForm({ stored }: { stored: NotificationSettings | null }) 
           <Field label={t("notifications.port")} type="number" min={1} max={65535} value={draft.port} onChange={(event) => set("port")(Number(event.target.value))} required />
           <div className="grid content-start gap-2">
             <Label htmlFor={securityId}>{t("notifications.security")}</Label>
-            <select
+            <SelectMenu<MailSecurity>
               id={securityId}
               value={draft.security}
-              onChange={(event) => setSecurity(event.target.value as MailSecurity)}
-              className="h-12 rounded-2xl border-[1.5px] border-transparent bg-ground px-4 text-sm text-foreground outline-none focus-visible:border-primary"
-            >
-              <option value="SSL">SSL/TLS</option>
-              <option value="STARTTLS">STARTTLS</option>
-            </select>
+              options={[
+                { value: "SSL", label: "SSL/TLS" },
+                { value: "STARTTLS", label: "STARTTLS" },
+              ]}
+              onChange={setSecurity}
+            />
           </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">

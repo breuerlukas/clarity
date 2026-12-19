@@ -1,54 +1,37 @@
 import { useTranslation } from "react-i18next";
-import { Panel } from "@/components/panel";
-import { CategoryIcon } from "@/components/category-icon";
-import { useCategoryLook } from "@/hooks/use-categories";
 import { Amount } from "@/components/amount";
-import type { RecurringPayment, Transaction } from "@/lib/api";
+import { Panel } from "@/components/panel";
+import { useCategoryLook } from "@/hooks/use-categories";
+import type { Category, Transaction } from "@/lib/api";
 import { formatDate } from "@/lib/format";
-import { largestExpenses } from "@/lib/statistics";
-
-const LIMIT = 8;
+import { cn } from "@/lib/utils";
 
 /**
- * The biggest one-off payments. Fixed costs are left out: rent would
- * otherwise fill the whole list every month.
+ * The biggest one-off payments on the same grid of rows as the card
+ * beside it: rank, who and when, the category with its colour, the amount.
  */
-export function LargestExpenses({
-  transactions,
-  payments,
-}: {
-  transactions: Transaction[];
-  payments?: RecurringPayment[];
-}) {
+export function LargestExpenses({ expenses, colorOf }: { expenses: Transaction[]; colorOf: (category: Category) => string }) {
   const { t } = useTranslation();
   const look = useCategoryLook();
-  const fixed = new Set(payments?.map((payment) => payment.counterparty));
-  const expenses = largestExpenses(
-    transactions.filter((transaction) => !fixed.has(transaction.counterparty)),
-    LIMIT,
-  );
   return (
-    <Panel title={t("statistics.largest")} aside={t("statistics.largest_note")}>
-      {expenses.length === 0 && <p className="text-muted-foreground">{t("overview.categories_empty")}</p>}
-      <ul className="zebra -mx-2">
-        {expenses.map((transaction) => (
-          <li
-            key={transaction.id}
-            className="zebra-row grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-md px-2 py-2"
-          >
-            <CategoryIcon category={transaction.category} />
-            <span className="grid min-w-0 gap-0.5">
-              <span className="truncate font-medium">
-                {transaction.counterparty || t("transactions.no_counterparty")}
-              </span>
-              <span className="truncate text-sm text-muted-foreground">
-                {formatDate(transaction.date)}, {look(transaction.category).label}
-              </span>
+    <Panel title={t("statistics.largest")} aside={t("statistics.largest_note")} className="gap-1.5">
+      {expenses.length === 0 && <p className="text-sm text-muted-foreground">{t("overview.categories_empty")}</p>}
+      <ol>
+        {expenses.map((transaction, index) => (
+          <li key={transaction.id} className={cn("flex h-14 items-center gap-4", index > 0 && "border-t border-divider")}>
+            <span className="figures w-4 shrink-0 text-xs font-bold text-faint">{index + 1}</span>
+            <span className="grid min-w-0 flex-1 gap-px">
+              <span className="truncate text-sm font-bold">{transaction.counterparty || t("transactions.no_counterparty")}</span>
+              <span className="figures truncate text-xs text-muted-foreground">{formatDate(transaction.date)}</span>
             </span>
-            <Amount value={transaction.amount} currency={transaction.currency} className="font-medium" />
+            <span className="hidden max-w-[150px] shrink-0 items-center gap-1.5 text-xs font-bold text-muted-foreground sm:flex">
+              <span className="size-2 shrink-0 rounded-[2px]" style={{ backgroundColor: colorOf(transaction.category) }} aria-hidden="true" />
+              <span className="truncate">{look(transaction.category).label}</span>
+            </span>
+            <Amount value={transaction.amount} currency={transaction.currency} className="w-[104px] shrink-0 text-right text-sm font-extrabold" />
           </li>
         ))}
-      </ul>
+      </ol>
     </Panel>
   );
 }

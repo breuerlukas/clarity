@@ -4,6 +4,7 @@ import de.lukasbreuer.clarity.api.space.SpaceRepository;
 import de.lukasbreuer.clarity.api.space.investment.traderepublic.TradeRepublicLink;
 import de.lukasbreuer.clarity.api.space.investment.traderepublic.TradeRepublicLinkRepository;
 import de.lukasbreuer.clarity.api.space.investment.traderepublic.TradeRepublicLogin;
+import de.lukasbreuer.clarity.api.space.investment.traderepublic.TradeRepublicQrLogin;
 import de.lukasbreuer.clarity.api.space.investment.traderepublic.TradeRepublicSync;
 import de.lukasbreuer.clarity.api.web.request.ApiRequestBody;
 import de.lukasbreuer.clarity.api.web.request.UuidParameter;
@@ -24,10 +25,11 @@ import java.util.concurrent.CompletableFuture;
 import java.util.regex.Pattern;
 
 /**
- * Links a space's depot to Trade Republic: start the login, confirm it,
- * read the depot now and unlink. Error codes: 5001 unknown space, 8310 no
- * link or login, 8311 invalid phone or PIN; failures of Trade Republic
- * itself map through {@link TradeRepublicErrors}.
+ * Links a space's depot to Trade Republic: start the login with a QR code
+ * or with phone and PIN, confirm it, read the depot now and unlink. Error
+ * codes: 5001 unknown space, 8310 no link or login, 8311 invalid phone or
+ * PIN; failures of Trade Republic itself map through
+ * {@link TradeRepublicErrors}.
  */
 @RestController
 @RequiredArgsConstructor
@@ -37,6 +39,7 @@ public final class TradeRepublicController {
   private final SpaceRepository spaceRepository;
   private final TradeRepublicLinkRepository linkRepository;
   private final TradeRepublicLogin login;
+  private final TradeRepublicQrLogin qrLogin;
   private final TradeRepublicSync sync;
   private final TradeRepublicErrors errors;
 
@@ -69,6 +72,18 @@ public final class TradeRepublicController {
       ApiResponse.error(5001).future());
   }
 
+  @RequestMapping(path = "/investments/trade-republic/qr/",
+    method = RequestMethod.POST)
+  public CompletableFuture<ApiResponse> startQrLogin(
+    @RequestBody String payload, HttpServletResponse response
+  ) {
+    var spaceId = ApiRequestBody.of(payload, response).getUUID("space");
+    return spaceRepository.existsById(spaceId).thenCompose(exists -> exists ?
+      errors.guard(() -> ApiResponse.success(Map.of("qr_payload",
+        qrLogin.start(spaceId)))) :
+      ApiResponse.error(5001).future());
+  }
+
   @RequestMapping(path = "/investments/trade-republic/confirm/",
     method = RequestMethod.POST)
   public CompletableFuture<ApiResponse> confirm(
@@ -77,18 +92,24 @@ public final class TradeRepublicController {
     var body = ApiRequestBody.of(payload, response);
     var code = body.getString("code", 8).trim();
     return linkRepository.findById(body.getUUID("space"))
-      .thenCompose(link -> link.filter(found -> found.processId() != null)
+      .thenCompose(link -> link.filter(TradeRepublicLink::isLoggingIn)
         .map(found -> errors.guard(() -> confirmed(found, code)))
         .orElse(ApiResponse.error(8310).future()));
   }
 
+  /**
+   * While the QR code is unscanned the answer carries the action QR_SCAN
+   * and, when Trade Republic renewed it, what the code has to encode.
+   */
   private ApiResponse confirmed(TradeRepublicLink link, String code) {
-    var action = login.advance(link, code);
+    var qrPayload = link.awaitsScan() ? qrLogin.poll(link) : "";
+    var action = link.awaitsScan() ? "QR_SCAN" : login.advance(link, code);
     if (action.isEmpty()) {
       CompletableFuture.runAsync(() -> sync.syncNow(link.spaceId()));
     }
     var data = new HashMap<String, Object>(link.information());
     data.put("required_action", action);
+    data.put("qr_payload", qrPayload);
     return ApiResponse.success(Map.of("link", data));
   }
 

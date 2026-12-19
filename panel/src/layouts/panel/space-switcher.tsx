@@ -30,6 +30,7 @@ export function SpaceSwitcher() {
   const current = useSpace();
   const nameOf = useSpaceName();
   const [dialog, setDialog] = useState<{ space: Space | null } | null>(null);
+  const [hovered, setHovered] = useState(false);
   const open = (space: Space) => {
     setOpenMobile(false);
     navigate(spacePath(space));
@@ -39,17 +40,18 @@ export function SpaceSwitcher() {
       <DropdownMenu>
         <DropdownMenuTrigger
           aria-label={t("spaces.switch")}
-          className="flex w-full items-center gap-2.5 rounded-[10px] px-1.5 py-1.5 text-left transition-colors hover:bg-panel data-[state=open]:bg-panel"
+          onPointerEnter={() => setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          className="flex w-full items-center gap-2.5 rounded-[12px] px-1.5 text-left"
         >
-          <Mark className="size-8" />
-          <span className="grid min-w-0 flex-1 leading-tight">
-            <b className="truncate text-base tracking-tight text-foreground">Clarity</b>
-            <span className="flex min-w-0 items-center gap-1 text-xs font-bold text-label">
-              <SpaceIcon icon={current.icon} className="size-3 shrink-0" />
-              <span className="truncate">{nameOf(current)}</span>
-            </span>
+          <Mark playing={hovered} className="size-9 rounded-[11px] [&>svg]:size-5" />
+          <span className="grid min-w-0 flex-1 leading-[1.2]">
+            <b className="truncate text-[17px] font-extrabold tracking-[-0.02em] text-foreground">Clarity</b>
+            <span className="truncate text-xs text-muted-foreground">{nameOf(current)}</span>
           </span>
-          <ChevronsUpDown size={16} className="mr-1 shrink-0 text-nav-icon" aria-hidden />
+          <span className="grid size-8 shrink-0 place-items-center rounded-[9px] text-muted-foreground">
+            <ChevronsUpDown size={14} aria-hidden />
+          </span>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           className="w-(--radix-dropdown-menu-trigger-width) min-w-64 rounded-2xl"

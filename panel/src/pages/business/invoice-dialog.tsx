@@ -25,6 +25,7 @@ import {
 import { formatDate, formatMoney } from "@/lib/format";
 import { counterpartyOf, invoiceError, isOpen } from "@/lib/invoices";
 import { InvoiceStatusBadge, ReviewBadge } from "@/pages/business/invoice-status";
+import { SelectMenu } from "@/components/select-menu";
 
 const DIRECTIONS: InvoiceDirection[] = ["OUTGOING", "INCOMING"];
 
@@ -332,18 +333,12 @@ function InvoiceForm({ invoice, onSaved }: { invoice: Invoice; onSaved: () => Pr
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid content-start gap-2">
           <Label htmlFor={directionId}>{t("invoices.direction")}</Label>
-          <select
+          <SelectMenu
             id={directionId}
             value={form.direction}
-            onChange={(event) => set("direction")(event.target.value)}
-            className="h-12 rounded-2xl border-[1.5px] border-transparent bg-ground px-4 text-sm text-foreground outline-none focus-visible:border-primary"
-          >
-            {DIRECTIONS.map((direction) => (
-              <option key={direction} value={direction}>
-                {t(`invoices.direction_${direction}`)}
-              </option>
-            ))}
-          </select>
+            options={DIRECTIONS.map((direction) => ({ value: direction, label: t(`invoices.direction_${direction}`) }))}
+            onChange={set("direction")}
+          />
         </div>
         <Field
           label={t("invoices.number")}

@@ -15,7 +15,8 @@
     "goals": "Sparziele",
     "hide_amounts": "Beträge ausblenden",
     "show_amounts": "Beträge anzeigen",
-    "investments": "Depot"
+    "investments": "Depot",
+    "finances": "Finanzen"
   },
   "common": {
     "cancel": "Abbrechen",
@@ -23,12 +24,12 @@
     "loading": "Lädt …",
     "error": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal.",
     "save": "Speichern",
-    "view_all": "Alle ansehen",
+    "view_all": "Alle",
     "close": "Schließen",
     "demo_only": "In der Demo nicht möglich.",
-    "demo": "Demo",
     "copy": "Kopieren",
-    "copied": "Kopiert"
+    "copied": "Kopiert",
+    "demo_mode": "Demomodus"
   },
   "category": {
     "SALARY": "Gehalt",
@@ -157,7 +158,6 @@
     "recent": "Letzte Transaktionen",
     "empty_title": "Noch keine Bank verbunden",
     "empty_text": "Verbinde dein Konto, dann rechnet Clarity hier aus, was bis zum nächsten Gehalt frei ist.",
-    "upcoming": "Als Nächstes fällig",
     "total": "Gesamt",
     "account_everyday": "Alltag",
     "account_savings": "Sparen",
@@ -168,7 +168,10 @@
     "empty_balance": "Dein Kontostand erscheint hier nach dem ersten Abruf.",
     "empty_recent": "Hier stehen deine letzten Umsätze.",
     "empty_accounts": "Deine Konten mit ihrem aktuellen Stand.",
-    "empty_upcoming": "Fixkosten und Abos erkennt Clarity selbst."
+    "empty_upcoming": "Fixkosten und Abos erkennt Clarity selbst.",
+    "due_soon": "Demnächst fällig",
+    "all_accounts": "Alle Konten",
+    "worth": "Vermögen"
   },
   "transactions": {
     "title": "Transaktionen",
@@ -181,7 +184,6 @@
     "remember": "Für alle Transaktionen von {{counterparty}} übernehmen",
     "save": "Speichern",
     "no_counterparty": "Unbekannt",
-    "period_summary": "Zusammenfassung",
     "reference": "Verwendungszweck",
     "date": "Datum",
     "account": "Konto",
@@ -197,19 +199,28 @@
     "export_purpose": "Verwendungszweck",
     "export_amount": "Betrag",
     "export_currency": "Währung",
-    "export_category": "Kategorie"
+    "export_category": "Kategorie",
+    "spending_month": "Ausgaben im {{period}}",
+    "spending_period": "Ausgaben, {{period}}",
+    "income_label": "Eingänge",
+    "transfer_between": "{{from}} an {{to}}",
+    "category_filter": "Kategorie",
+    "this_week": "Diese Woche",
+    "view": "Ansicht",
+    "view_weeks": "Wochen",
+    "view_all": "Alle auf einmal"
   },
   "accounts": {
     "title": "Konten",
-    "sync": "Jetzt aktualisieren",
+    "sync": "Aktualisieren",
     "syncing": "Aktualisiert …",
     "sync_busy": "Wird bereits aktualisiert.",
     "connect": "Bank verbinden",
     "valid_until": "Zugriff bis {{date}}",
-    "expiring_one": "Läuft morgen ab",
-    "expiring_other": "Läuft in {{count}} Tagen ab",
+    "expiring_one": "läuft morgen ab",
+    "expiring_other": "läuft in {{count}} Tagen ab",
     "expired": "Abgelaufen",
-    "last_synced": "Aktualisiert {{time}}",
+    "last_synced": "{{time}} aktualisiert",
     "never_synced": "Noch nicht aktualisiert",
     "failure_consent": "Zugriff abgelaufen. Bitte neu verbinden.",
     "failure_other": "Aktualisierung fehlgeschlagen ({{reason}}).",
@@ -221,13 +232,34 @@
     "empty_text": "Verbinde deine Bank, um Konten und Transaktionen zu sehen. Clarity bekommt nur Lesezugriff.",
     "not_configured": "Enable Banking ist noch nicht eingerichtet (siehe docs/enable-banking.md).",
     "spending": "Kontoart",
-    "spending_hint": "Alltagskonten zählen zum Geld, das bis zum nächsten Gehalt übrig ist. Spar- und Tagesgeldkonten bleiben außen vor.",
     "move": "Verschieben",
     "move_title": "{{account}} verschieben",
     "move_hint": "Buchungen, Fixkosten und Statistiken ziehen mit um. Die Bankverbindung bleibt, wo sie ist.",
     "hide": "Ausblenden",
     "show": "Einblenden",
-    "hidden": "Ausgeblendet"
+    "hidden": "Ausgeblendet",
+    "valid_short": "bis {{date}}",
+    "actions": "Aktionen für {{account}}",
+    "manual": "manuell",
+    "manual_create": "Konto anlegen",
+    "manual_title": "Konto von Hand anlegen",
+    "manual_hint": "Für Geld, das keine Bankverbindung liest. Den Kontostand trägst du selbst nach.",
+    "manual_bank": "Bank oder Anbieter",
+    "manual_bank_placeholder": "z. B. Bausparkasse",
+    "manual_name": "Kontoname",
+    "manual_name_placeholder": "z. B. Bausparvertrag",
+    "manual_balance": "Kontostand",
+    "manual_balance_title": "Kontostand von {{account}}",
+    "manual_change": "Kontostand ändern",
+    "manual_remove": "Konto entfernen",
+    "manual_remove_text": "Das Konto verschwindet aus Clarity.",
+    "errors": {
+      "2002": "Diese Verbindung gibt es nicht mehr.",
+      "2004": "Dieses Konto gibt es nicht mehr.",
+      "2005": "Prüf Namen und Kontostand.",
+      "5001": "Diesen Bereich gibt es nicht mehr.",
+      "9000": "In der Demo nicht verfügbar."
+    }
   },
   "connect": {
     "title": "Bank verbinden",
@@ -245,8 +277,6 @@
     "hint_business": "Du meldest dich bei deiner Bank als Unternehmen an. Die Konten erscheinen nur unter Business."
   },
   "statistics": {
-    "split": "Aufteilung",
-    "share_rest": "Übrige",
     "range": "Zeitraum",
     "months_one": "{{count}} Monat",
     "months_other": "{{count}} Monate",
@@ -257,13 +287,7 @@
     "money_out": "Ausgaben",
     "net": "Differenz",
     "savings_rate": "Sparquote",
-    "average_in": "Ø Eingänge pro Monat",
-    "average_out": "Ø Ausgaben pro Monat",
     "average_savings": "Ø Sparquote",
-    "fixed_costs": "Fixkosten pro Monat",
-    "fixed_share": "{{share}} der Ausgaben",
-    "averages_note_one": "Durchschnitt des letzten vollständigen Monats, ohne Umbuchungen.",
-    "averages_note_other": "Durchschnitt der letzten {{count}} vollständigen Monate, ohne Umbuchungen.",
     "categories": "Ausgaben nach Kategorie",
     "category": "Kategorie",
     "average": "Ø",
@@ -275,9 +299,6 @@
     "tab_overview": "Überblick",
     "tab_categories": "Kategorien",
     "tab_counterparties": "Empfänger",
-    "per_month": "Ø {{amount}} pro Monat",
-    "category_summary": "{{total}}, Ø {{average}} pro Monat",
-    "top_in_category": "Top-Empfänger",
     "fixed_yearly": "Fixkosten pro Jahr",
     "fixed_monthly": "Fixkosten pro Monat",
     "subscriptions_yearly": "Abos pro Jahr",
@@ -286,10 +307,23 @@
     "per_year": "{{amount}} im Jahr",
     "price_up": "{{amount}} teurer",
     "price_down": "{{amount}} günstiger",
-    "activity": "Aktivität",
     "activity_in": "Mehr eingenommen",
     "activity_out": "Mehr ausgegeben",
-    "activity_none": "Keine Transaktionen"
+    "activity_none": "Keine Transaktionen",
+    "average_in_short": "Ø Eingänge",
+    "average_out_short": "Ø Ausgaben",
+    "fixed_short": "Fixkosten",
+    "all_accounts": "alle Konten",
+    "cashflow_label": "Eingänge und Ausgaben pro Monat mit Überschuss",
+    "activity": "Aktivität",
+    "share_of_spending": "{{share}} der Ausgaben",
+    "average_month": "Ø pro Monat",
+    "payments_label": "Zahlungen",
+    "highest_month": "Höchster Monat",
+    "largest_counterparty": "Größter Empfänger",
+    "most_frequent": "Häufigster Empfänger",
+    "largest_single": "Größte Einzelausgabe",
+    "by_sum": "nach Summe"
   },
   "auth": {
     "step": "Schritt {{current}} von {{total}}"
@@ -381,23 +415,16 @@
     "to": "Bis"
   },
   "room": {
-    "title_salary": "Frei bis {{date}}",
-    "per_day_one": "<strong>{{amount}}</strong> für heute",
-    "per_day_other": "<strong>{{amount}}</strong> pro Tag",
-    "progress": "Tag {{day}} von {{days}}",
+    "title_salary": "Frei bis zum Gehalt am {{date}}",
     "fixed_until_payday_one": "Fixkosten bis dahin",
     "fixed_until_payday_other": "Fixkosten bis dahin ({{count}})",
     "everyday": "Kontostand",
     "set_aside": "Für Sparziele",
     "title_month": "Frei diesen Monat",
     "edit_budget": "Monatsbudget ändern",
-    "of_budget": "von {{limit}}",
-    "of_suggested": "von {{limit}}",
     "over": "{{amount}} drüber",
     "set_budget": "Monatsbudget festlegen",
-    "on_accounts": "Danach übrig",
     "uncovered": "Auf den Konten sind nur {{amount}}.",
-    "spent": "{{amount}} ausgegeben",
     "budget_title": "Monatsbudget",
     "budget_hint": "Was du pro Gehaltszeitraum zusätzlich zu den Fixkosten ausgeben willst: Einkaufen, Essen gehen, Shopping. Fixkosten zählen nicht dagegen.",
     "budget_amount": "Budget pro Gehaltszeitraum",
@@ -406,19 +433,24 @@
       "5001": "Diesen Bereich gibt es nicht mehr.",
       "5004": "Gib einen Betrag über null ein."
     },
-    "today_marker": "Heute"
+    "today_marker": "heute",
+    "days_left_one": "noch {{count}} Tag",
+    "days_left_other": "noch {{count}} Tage",
+    "chip_per_day": "{{amount}} pro Tag",
+    "spent_share": "{{percent}} ausgegeben",
+    "budget_limit": "{{limit}} Budget"
   },
   "budgets": {
     "title": "Budgets",
     "manage": "Ändern",
-    "of_limit": "{{spent}} von {{limit}}",
     "left": "noch {{amount}}",
-    "over": "{{amount}} drüber"
+    "over": "{{amount}} drüber",
+    "per_day": "{{amount}}/Tag"
   },
   "subscriptions": {
     "filter": "Filter",
     "per_month": "{{amount}} im Monat",
-    "group_home": "Wohnen & Nebenkosten",
+    "group_home": "Wohnen und Nebenkosten",
     "group_subscriptions": "Abos",
     "group_insurance": "Versicherungen",
     "group_other": "Weitere Verträge",
@@ -433,7 +465,7 @@
     "cancelled": "Gekündigt",
     "ends_on": "Endet {{date}}",
     "cancel_by": "Kündigen bis {{date}}",
-    "last_paid": "zuletzt bezahlt {{date}}",
+    "last_paid": "zuletzt bezahlt am {{date}}",
     "cancelled_on": "Endet am",
     "cancelled_on_hint": "Leer lassen, solange es läuft.",
     "notice_days": "Kündigungsfrist in Tagen",
@@ -449,10 +481,17 @@
     "no_bookings": "Keine Buchung in den letzten 13 Monaten.",
     "name": "Name",
     "name_hint": "Leer lassen für den Namen aus den Buchungen.",
-    "reminder_title": "{{counterparty}} kündigen",
-    "reminder_renewal": "Verlängert sich am {{renewal}} für {{amount}}",
     "reminder_days_one": "noch {{count}} Tag",
-    "reminder_days_other": "noch {{count}} Tage"
+    "reminder_days_other": "noch {{count}} Tage",
+    "reminder_line": "{{counterparty}} bis {{date}} kündigen",
+    "monthly": "Pro Monat",
+    "yearly": "Pro Jahr",
+    "next_30_days": "Nächste 30 Tage",
+    "next_due": "Als Nächstes fällig",
+    "deadline": "{{date}} Frist",
+    "cancel_name": "{{name}} kündigen",
+    "due_since": "fällig seit {{date}}",
+    "per_year": "{{amount}}/Jahr"
   },
   "goals": {
     "title": "Sparziele",
@@ -460,12 +499,10 @@
     "edit": "Ziel bearbeiten",
     "empty": "Noch keine Ziele. Worauf sparst du?",
     "until": "bis {{date}}",
-    "no_date": "Kein Zieldatum",
+    "no_date": "kein Zieldatum",
     "of": "von {{target}}",
     "reached": "Erreicht",
-    "per_month": "{{amount}} im Monat, um es zu schaffen",
     "left": "noch {{amount}}",
-    "linked": "Kontostand von {{account}}",
     "deposit": "Zurücklegen",
     "withdraw": "Entnehmen",
     "deposit_hint": "Bisher zurückgelegt: {{saved}}. Das Geld bleibt auf deinen Alltagskonten, ist aber nicht mehr frei verfügbar.",
@@ -488,7 +525,17 @@
       "8202": "Wähl ein Konto dieses Bereichs.",
       "8203": "Du kannst nicht mehr entnehmen, als zurückgelegt ist."
     },
-    "delete_consequence": "Das Sparziel wird gelöscht. Zurückgelegtes Geld zählt wieder als frei."
+    "delete_consequence": "Das Sparziel wird gelöscht. Zurückgelegtes Geld zählt wieder als frei.",
+    "summary_monthly": "{{saved}} von {{target}}, {{amount}} pro Monat",
+    "summary_left": "{{saved}} von {{target}}, noch {{left}}",
+    "summary_no_date": "{{saved}} von {{target}}, kein Zieldatum",
+    "saved": "Gespart",
+    "saved_of": "{{saved}} von {{target}}",
+    "reserved": "Auf dem Girokonto reserviert",
+    "monthly_needed": "Pro Monat nötig",
+    "from_account": "aus {{account}}",
+    "automatic": "automatisch",
+    "per_month_short": "{{amount}} pro Monat"
   },
   "interval": {
     "MONTHLY": "monatlich",
@@ -739,7 +786,7 @@
     "note": "Notiz",
     "delete": "Buchung löschen",
     "correction": "Kassensturz",
-    "count": "Bargeld zählen",
+    "count": "Zählen",
     "counted": "Bargeld in der Hand",
     "count_hint": "Die Differenz wird als Korrektur gebucht.",
     "errors": {
@@ -784,7 +831,6 @@
     "category": "Kategorie",
     "split": "Nach Positionen auf Kategorien aufteilen",
     "split_invalid": "Die Positionen ergeben mehr als die Summe, oder alle haben dieselbe Kategorie.",
-    "open_title": "Offene Belege",
     "unknown_merchant": "Unbekanntes Geschäft",
     "attached": "Mit Beleg",
     "errors": {
@@ -797,7 +843,11 @@
       "8103": "Diese Zahlung gibt es nicht mehr.",
       "8104": "Der Beleg braucht ein Datum und eine Summe."
     },
-    "discard_consequence": "Der Beleg und sein Foto werden gelöscht."
+    "discard_consequence": "Der Beleg und sein Foto werden gelöscht.",
+    "open_one": "Offener Beleg",
+    "open_other": "Offene Belege",
+    "assign_action": "Zuordnen",
+    "badge": "Beleg"
   },
   "delete": {
     "word": "LÖSCHEN",
@@ -817,10 +867,7 @@
     "buy_price": "Ø Kaufkurs",
     "price": "Aktueller Kurs",
     "empty": "Trag deine ETFs und Aktien ein, dann siehst du hier dein Depot.",
-    "positions": "Positionen",
     "value": "Gesamtwert",
-    "invested": "{{amount}} investiert",
-    "row_detail": "{{quantity}} Stück zu {{price}}, Kurs vom {{date}}",
     "up": "im Plus",
     "down": "im Minus",
     "delete": "Position löschen",
@@ -837,10 +884,6 @@
     "range_1y": "1J",
     "range_max": "Max",
     "history_empty": "Die Kurve füllt sich, sobald du Kurse aktualisierst.",
-    "allocation": "Aufteilung",
-    "positions_count_one": "Position",
-    "positions_count_other": "Positionen",
-    "performance": "Performance",
     "trade_republic": {
       "title": "Trade Republic",
       "link": "Trade Republic verbinden",
@@ -874,11 +917,24 @@
         "BLOCKED": "Von Trade Republic blockiert",
         "CONNECTION": "Nicht erreichbar"
       },
-      "waiting_hint": "Öffne Trade Republic auf deinem Handy. Dieses Fenster geht weiter, sobald du bestätigt hast."
+      "waiting_hint": "Öffne Trade Republic auf deinem Handy. Dieses Fenster geht weiter, sobald du bestätigt hast.",
+      "scan": "Scanne den Code mit der Handykamera",
+      "use_pin": "Mit Handynummer und PIN anmelden",
+      "scan_confirm": "Bestätige in der Trade-Republic-App",
+      "scan_wait": "Dieses Fenster geht von selbst weiter.",
+      "use_qr": "Mit QR-Code anmelden",
+      "renew": "Neuen Code anzeigen"
     },
     "range_1d": "1T",
     "range_1w": "1W",
     "range_1m": "1M",
-    "intraday_empty": "Für heute liegt noch kein Kursverlauf vor. Er kommt von Trade Republic."
+    "intraday_empty": "Für heute liegt noch kein Kursverlauf vor. Er kommt von Trade Republic.",
+    "to_depot": "Zum Depot",
+    "card_detail": "{{quantity}} Stück zu {{price}}",
+    "legend_value": "Wert",
+    "span": "{{from}} bis {{to}}",
+    "depot_share": "Anteil am Depot",
+    "price_from": "Kurs vom {{date}}",
+    "today": "Heute"
   }
 }

@@ -2,8 +2,8 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import {
   ArrowLeftRight,
-  CalendarSync,
-  ChartCandlestick,
+  Calendar,
+  ChartLine,
   ChartPie,
   FileSignature,
   Landmark,
@@ -39,13 +39,13 @@ function spaceNavigation(
       : [
           { title: t("nav.overview"), url: path(), icon: LayoutGrid },
           { title: t("nav.transactions"), url: path("/transactions"), icon: ArrowLeftRight },
-          { title: t("nav.subscriptions"), url: path("/subscriptions"), icon: CalendarSync },
+          { title: t("nav.subscriptions"), url: path("/subscriptions"), icon: Calendar },
           { title: t("nav.goals"), url: path("/goals"), icon: Target },
-          { title: t("nav.investments"), url: path("/investments"), icon: ChartCandlestick },
+          { title: t("nav.investments"), url: path("/investments"), icon: ChartLine },
           { title: t("nav.statistics"), url: path("/statistics"), icon: ChartPie },
         ];
   return [
-    { items: pages },
+    { label: t("nav.finances"), items: pages },
     {
       label: t("nav.banking"),
       items: [{ title: t("nav.accounts"), url: path("/accounts"), icon: Landmark }],
@@ -54,8 +54,8 @@ function spaceNavigation(
 }
 
 /**
- * The light sidebar: the space switcher behind the mark, the open space's
- * pages, and the owner at the foot.
+ * The sidebar: the space switcher behind the mark, the open space's pages
+ * in labelled groups, and the owner at the foot behind a hairline.
  */
 export function AppSidebar() {
   const { t } = useTranslation();
@@ -63,13 +63,13 @@ export function AppSidebar() {
   const path = useSpacePath();
   return (
     <Sidebar collapsible="offcanvas" className="z-40">
-      <SidebarHeader className="px-3 pt-2.5 pb-2.5">
+      <SidebarHeader className="px-3.5 pt-[22px] pb-0">
         <SpaceSwitcher />
       </SidebarHeader>
-      <SidebarContent className="px-3">
+      <SidebarContent className="px-3.5 pt-[26px]">
         <SidebarNavigation groups={spaceNavigation(t, space.kind, path)} />
       </SidebarContent>
-      <SidebarFooter className="gap-0 px-3 pt-0 pb-2">
+      <SidebarFooter className="gap-0 px-3.5 pt-0 pb-[22px]">
         <SidebarUser />
       </SidebarFooter>
     </Sidebar>

@@ -21,7 +21,8 @@ import java.util.UUID;
  * The Trade Republic depot linked to a space. The PIN is never stored: once
  * the session ends, the owner logs in again and confirms in the app. Status
  * is PENDING during the login, CONNECTED while the session lives and
- * EXPIRED once Trade Republic ends it.
+ * EXPIRED once Trade Republic ends it. A QR login waits on a challenge
+ * until the code is scanned, which turns it into a login process.
  */
 @Entity
 @Table(name = "trade_republic_link")
@@ -30,6 +31,11 @@ import java.util.UUID;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(staticName = "create")
 public final class TradeRepublicLink {
+  public static TradeRepublicLink pending(UUID spaceId) {
+    return create(spaceId, UUID.randomUUID().toString(), "PENDING", null,
+      null, null, null, null);
+  }
+
   @Id
   @Column(name = "space_id", nullable = false, updatable = false)
   private UUID spaceId;
@@ -39,6 +45,8 @@ public final class TradeRepublicLink {
   private String status;
   @Column(name = "process_id")
   private String processId;
+  @Column(name = "challenge_id")
+  private String challengeId;
   @Column(name = "encrypted_cookies", length = 20000)
   private String encryptedCookies;
   @Column(name = "synced_at")
@@ -49,13 +57,33 @@ public final class TradeRepublicLink {
   public void startLogin(String processId, String encryptedCookies) {
     this.status = "PENDING";
     this.processId = processId;
+    this.challengeId = null;
     this.encryptedCookies = encryptedCookies;
     this.lastError = null;
+  }
+
+  public void startQrLogin(String challengeId, String encryptedCookies) {
+    startLogin(null, encryptedCookies);
+    this.challengeId = challengeId;
+  }
+
+  public void scanned(String processId) {
+    this.processId = processId;
+    this.challengeId = null;
+  }
+
+  public boolean awaitsScan() {
+    return challengeId != null;
+  }
+
+  public boolean isLoggingIn() {
+    return processId != null || challengeId != null;
   }
 
   public void connect(String encryptedCookies) {
     this.status = "CONNECTED";
     this.processId = null;
+    this.challengeId = null;
     this.encryptedCookies = encryptedCookies;
   }
 

@@ -8,7 +8,10 @@ import { total } from "@/lib/overview";
 import { balanceHistory, monthlyStatistics } from "@/lib/statistics";
 import { KeyFigures } from "@/pages/statistics/key-figures";
 
-/** Averages, money in and out per month, and the balance over the period. */
+/**
+ * The key figures, then money in and out per month next to the balance
+ * over the period, as two cards of the same height.
+ */
 export function OverviewTab({
   transactions,
   untilToday,
@@ -35,17 +38,19 @@ export function OverviewTab({
     (point) => point.date >= from && point.date <= to,
   );
   return (
-    <div className="grid gap-6">
+    <div className="flex flex-col gap-4">
       <KeyFigures statistics={statistics} payments={payments} />
-      <div className="grid gap-6 xl:grid-cols-2">
-        <Panel title={t("statistics.cashflow")} aside={<CashflowLegend />}>
-          <CashflowChart statistics={statistics} height={300} legend={false} />
+      <div className="flex flex-wrap gap-4">
+        <Panel title={t("statistics.cashflow")} aside={<CashflowLegend />} className="flex-[1_1_480px] gap-1.5">
+          <CashflowChart statistics={statistics} />
         </Panel>
-        <Panel title={t("statistics.balance")}>
+        <Panel title={t("statistics.balance")} aside={t("statistics.all_accounts")} className="flex-[1_1_400px] gap-1.5">
           {curve.length > 1 ? (
-            <BalanceChart data={curve} height={300} label={t("statistics.balance")} />
+            <div className="mt-auto pt-2">
+              <BalanceChart data={curve} height={212} grid label={t("statistics.balance")} />
+            </div>
           ) : (
-            <p className="text-muted-foreground">{t("statistics.not_enough")}</p>
+            <p className="text-sm text-muted-foreground">{t("statistics.not_enough")}</p>
           )}
         </Panel>
       </div>

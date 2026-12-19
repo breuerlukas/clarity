@@ -38,12 +38,12 @@ export function ActivityHeatmap({
     <div className="grid gap-3">
       <div className="-mx-1 overflow-x-auto px-1 pb-1">
         <div
-          className="grid gap-[3px]"
+          className="grid gap-1"
           style={{ gridTemplateColumns: `repeat(${weeks.length}, minmax(8px, 1fr))` }}
           onMouseLeave={() => setHovered(null)}
         >
           {weeks.map((week, column) => (
-            <div key={column} className="grid content-start gap-[3px]">
+            <div key={column} className="grid content-start gap-1">
               <span className="relative h-4">
                 {week.label && (
                   <span className="absolute left-0 text-[11px] whitespace-nowrap text-muted-foreground">
@@ -61,7 +61,7 @@ export function ActivityHeatmap({
                     onFocus={() => setHovered(day)}
                     onBlur={() => setHovered(null)}
                     className={cn(
-                      "aspect-square w-full rounded-[3px] outline-none transition-shadow duration-150",
+                      "aspect-square w-full rounded-[5px] outline-none transition-shadow duration-150",
                       hovered?.date === day.date && "ring-2 ring-foreground/70 ring-offset-1 ring-offset-card",
                     )}
                     style={{ backgroundColor: color(day, maximum) }}

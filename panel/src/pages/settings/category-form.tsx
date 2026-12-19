@@ -14,6 +14,7 @@ import { useSpace } from "@/hooks/use-space";
 import { api, ApiError, type Category, type CategoryDetails, type CategoryKind } from "@/lib/api";
 import { CATEGORY_COLORS, CATEGORY_ICONS, categoryColorStyle } from "@/lib/category-icons";
 import { cn } from "@/lib/utils";
+import { SelectMenu } from "@/components/select-menu";
 
 /** Never counted as spending, so a budget on them would stay empty. */
 const UNBUDGETED = new Set(["CASH", "TRANSFER"]);
@@ -186,22 +187,15 @@ export function CategoryForm({ category, onDone }: { category: CategoryDetails |
         </label>
       )}
       {category && !category.built_in && target !== null && (
-        <label className="grid gap-2 rounded-2xl bg-raised p-4 text-sm">
+        <div className="grid gap-2 rounded-2xl bg-raised p-4 text-sm">
           <span className="font-bold">{t("categories.delete_target")}</span>
-          <select
+          <SelectMenu
             value={target}
-            onChange={(event) => setTarget(event.target.value)}
-            className="h-12 rounded-2xl border-[1.5px] border-transparent bg-ground px-4 text-sm text-foreground outline-none focus-visible:border-primary"
-          >
-            {categories.data
-              ?.filter((option) => option.key !== category.key)
-              .map((option) => (
-                <option key={option.key} value={option.key}>
-                  {look(option.key).label}
-                </option>
-              ))}
-          </select>
-        </label>
+            label={t("categories.delete_target")}
+            options={(categories.data ?? []).filter((option) => option.key !== category.key).map((option) => ({ value: option.key, label: look(option.key).label }))}
+            onChange={setTarget}
+          />
+        </div>
       )}
       {error && <Notice>{t(`categories.errors.${errorCode}`, { defaultValue: t("common.error") })}</Notice>}
       <div className="flex flex-wrap items-center justify-end gap-2">

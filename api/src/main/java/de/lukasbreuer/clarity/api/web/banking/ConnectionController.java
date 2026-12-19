@@ -66,6 +66,7 @@ public final class ConnectionController {
     information.put("bank_name", connection.bankName());
     information.put("bank_country", connection.bankCountry());
     information.put("valid_until", connection.validUntil());
+    information.put("manual", connection.isManual());
     information.put("accounts", accounts.stream()
       .filter(account -> account.connectionId().equals(connection.id()))
       .map(account -> information(account, connection))

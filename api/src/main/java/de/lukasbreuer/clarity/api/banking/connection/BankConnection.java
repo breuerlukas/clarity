@@ -15,7 +15,9 @@ import java.util.UUID;
 /**
  * One consent given at one bank: the Enable Banking session and how long the
  * bank lets it read. A connection can cover several accounts and belongs to
- * one space, the only place its accounts show up.
+ * one space, the only place its accounts show up. A manual one holds an
+ * account the owner keeps by hand: it has no session and its consent never
+ * was valid, so it is neither synced nor announced as expiring.
  */
 @Entity
 @Table(name = "bank_connection")
@@ -24,6 +26,13 @@ import java.util.UUID;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @AllArgsConstructor(staticName = "create")
 public final class BankConnection {
+  private static final String MANUAL_SESSION = "manual";
+
+  public static BankConnection manual(UUID spaceId, String bankName) {
+    return create(UUID.randomUUID(), MANUAL_SESSION, bankName, "", 0,
+      System.currentTimeMillis(), spaceId);
+  }
+
   @Id
   @Column(name = "id", nullable = false, updatable = false)
   private UUID id;
@@ -39,6 +48,10 @@ public final class BankConnection {
   private long createdAt;
   @Column(name = "space_id")
   private UUID spaceId;
+
+  public boolean isManual() {
+    return MANUAL_SESSION.equals(sessionId);
+  }
 
   public boolean isValid() {
     return validUntil > System.currentTimeMillis();

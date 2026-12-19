@@ -117,6 +117,12 @@ export async function handleDemoRequest(
       });
     case "POST /accounts/spending/":
       return markSpending(String(body.id), Boolean(body.spending));
+    case "POST /accounts/manual/create/":
+      return createManualAccount(body);
+    case "POST /accounts/manual/balance/":
+      return changeAccount(String(body.id), (account) => {
+        account.balance = Number(body.balance);
+      });
     case "POST /connections/sync/":
       return ok({ started: true });
     case "POST /connections/delete/":
@@ -168,6 +174,7 @@ export async function handleDemoRequest(
     case "GET /investments/trade-republic/":
       return ok({ link: null });
     case "POST /investments/trade-republic/login/":
+    case "POST /investments/trade-republic/qr/":
     case "POST /investments/trade-republic/confirm/":
     case "POST /investments/trade-republic/sync/":
     case "POST /investments/trade-republic/unlink/":
@@ -406,6 +413,24 @@ function categorize(id: string, category: Category, remember: boolean) {
     entry.category = category;
   });
   return ok({ updated: others.length });
+}
+
+function createManualAccount(body: Record<string, unknown>) {
+  const balance = Number(body.balance);
+  if (!String(body.bank ?? "").trim() || !String(body.name ?? "").trim() || !Number.isFinite(balance)) {
+    throw new ApiError(400, 2005);
+  }
+  const id = `manual-${Date.now()}`;
+  database.connections.push({
+    id,
+    space: String(body.space),
+    bank_name: String(body.bank).trim(),
+    bank_country: "",
+    valid_until: 0,
+    manual: true,
+    accounts: [{ ...database.connections[0].accounts[0], id: `${id}-account`, space: String(body.space), name: String(body.name).trim(), iban: null, balance, spending: Boolean(body.spending), hidden: false, last_synced_at: 0, sync_failure: null }],
+  });
+  return ok();
 }
 
 function removeConnection(id: string) {

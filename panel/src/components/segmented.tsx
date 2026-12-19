@@ -3,8 +3,8 @@ import { PILL_CLASS, useSlidingPill } from "@/hooks/use-sliding-pill";
 import { cn } from "@/lib/utils";
 
 /**
- * A row of mutually exclusive choices as pill buttons, the way the theme and
- * language are picked.
+ * A row of mutually exclusive choices in one bordered container, 44 px
+ * high so it lines up with the buttons of a page header.
  */
 export function Segmented<T extends string>({
   label,
@@ -22,8 +22,8 @@ export function Segmented<T extends string>({
 }) {
   const { container, pill } = useSlidingPill<HTMLDivElement>('[aria-checked="true"]');
   return (
-    <div ref={container} role="radiogroup" aria-label={label} className={cn("relative flex w-fit max-w-full flex-wrap gap-1 rounded-full bg-ground", size === "sm" ? "p-0.5" : "p-1")}>
-      <span ref={pill} aria-hidden="true" className={cn(PILL_CLASS, "bg-card shadow-sm ring-1 ring-divider")} />
+    <div ref={container} role="radiogroup" aria-label={label} className={cn("relative flex w-fit max-w-full flex-wrap gap-0.5 rounded-[12px] border bg-card", size === "sm" ? "p-0.5" : "p-[3px]")}>
+      <span ref={pill} aria-hidden="true" className={cn(PILL_CLASS, "rounded-[9px] bg-raised-strong")} />
       {options.map((option) => (
         <button
           key={option.value}
@@ -32,8 +32,8 @@ export function Segmented<T extends string>({
           aria-checked={value === option.value}
           onClick={() => onChange(option.value)}
           className={cn(
-            "relative inline-flex items-center rounded-full font-bold transition-colors duration-300",
-            size === "sm" ? "h-7 gap-1.5 px-3 text-xs" : "h-9 gap-2 px-4 text-sm",
+            "relative inline-flex items-center rounded-[9px] font-bold transition-colors duration-300",
+            size === "sm" ? "h-7 gap-1.5 px-3 text-xs" : "h-9 gap-2 px-3 text-[13px]",
             value === option.value ? "text-foreground" : "text-muted-foreground hover:text-foreground",
           )}
         >
