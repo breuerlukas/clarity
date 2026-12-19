@@ -9,23 +9,23 @@ const Slot = SlotPrimitive.Slot;
 
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-bold transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 aria-invalid:border-destructive",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[12px] text-sm font-bold transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 aria-invalid:border-destructive",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.28),0_6px_16px_-8px_var(--color-primary)] hover:brightness-110",
+        default: "bg-primary font-extrabold text-primary-foreground hover:brightness-110",
         destructive: "bg-destructive text-on-brand hover:brightness-110",
-        outline: "bg-white/60 text-foreground shadow-[inset_0_1px_0_var(--glass-edge),0_1px_2px_rgb(0_0_0/0.06),0_6px_16px_-8px_rgb(0_0_0/0.18)] ring-1 ring-black/6 backdrop-blur-xl hover:bg-white/80 dark:bg-white/8 dark:ring-white/10 dark:hover:bg-white/14",
-        secondary: "bg-white/60 text-foreground shadow-[inset_0_1px_0_var(--glass-edge),0_1px_2px_rgb(0_0_0/0.06),0_6px_16px_-8px_rgb(0_0_0/0.18)] ring-1 ring-black/6 backdrop-blur-xl hover:bg-white/80 dark:bg-white/8 dark:ring-white/10 dark:hover:bg-white/14",
+        outline: "border border-control bg-panel text-foreground hover:bg-raised",
+        secondary: "border border-control bg-panel text-foreground hover:bg-raised",
         ghost: "hover:bg-secondary hover:text-foreground",
         link: "text-brand-text underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-11 px-5 has-[>svg]:px-4",
-        sm: "h-8 gap-1.5 px-3 text-[13px] has-[>svg]:px-3",
+        default: "h-11 px-4",
+        sm: "h-9 gap-1.5 rounded-[10px] px-3 text-[13px]",
         lg: "h-14 px-7 text-base has-[>svg]:px-6",
-        icon: "size-10",
-        "icon-sm": "size-8",
+        icon: "size-11",
+        "icon-sm": "size-9 rounded-[10px]",
         "icon-lg": "size-12",
       },
     },

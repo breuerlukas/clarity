@@ -16,6 +16,7 @@ import { Notice } from "@/components/notice";
 import { useSpace } from "@/hooks/use-space";
 import { api, ApiError, type Bank } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { SelectMenu } from "@/components/select-menu";
 
 /** The EU/EEA countries Enable Banking covers. */
 const COUNTRIES = ["AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI",
@@ -70,21 +71,15 @@ export function ConnectBankDialog({
         <div className="grid gap-3 sm:grid-cols-[12rem_1fr]">
           <div className="grid gap-2">
             <Label htmlFor="connect-country">{t("connect.country")}</Label>
-            <select
+            <SelectMenu
               id="connect-country"
               value={country}
-              onChange={(event) => {
-                setCountry(event.target.value);
+              options={COUNTRIES.map((code) => ({ value: code, label: countryNames.of(code) ?? code }))}
+              onChange={(code) => {
+                setCountry(code);
                 setBank(null);
               }}
-              className="h-12 rounded-2xl border-[1.5px] border-transparent bg-ground px-4 text-sm text-foreground outline-none focus-visible:border-primary"
-            >
-              {COUNTRIES.map((code) => (
-                <option key={code} value={code}>
-                  {countryNames.of(code)}
-                </option>
-              ))}
-            </select>
+            />
           </div>
           <div className="grid gap-2">
             <Label htmlFor="connect-search">{t("connect.search")}</Label>

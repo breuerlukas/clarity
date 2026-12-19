@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { useMutation } from "@tanstack/react-query";
-import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Field } from "@/components/field";
@@ -14,8 +13,9 @@ import { api } from "@/lib/api";
 import { formatDate, formatMoney } from "@/lib/format";
 
 /**
- * The cash wallet beside the bank accounts: what should be in it, a quick
- * cash entry, and counting it to correct the balance.
+ * The cash wallet as a card beside the banks, shaped like one of their
+ * accounts: what should be in it, and in the footer a quick cash entry and
+ * counting it to correct the balance. Cash is always everyday money.
  */
 export function CashCard() {
   const { t } = useTranslation();
@@ -36,34 +36,31 @@ export function CashCard() {
     count.mutate();
   };
   return (
-    <Panel title={t("cash.title")}>
-      <div className="grid gap-1">
-        {wallet.data ? (
-          <>
-            <span className="figures text-3xl font-extrabold tracking-[-0.02em]">
-              {formatMoney(wallet.data.balance, wallet.data.currency)}
-            </span>
-            <span className="text-sm text-muted-foreground">
-              {t("cash.since", { date: formatDate(wallet.data.started_on) })}
-            </span>
-          </>
-        ) : (
-          <Skeleton className="h-9 w-44" />
-        )}
-      </div>
+    <Panel title={t("cash.title")} className="flex-[1_1_300px] gap-1.5">
+      {wallet.data ? (
+        <div className="flex items-center gap-2 py-2.5">
+          <span className="grid min-w-0 flex-1">
+            <span className="truncate text-sm font-bold">{t("cash.wallet")}</span>
+            <span className="figures truncate text-xs text-muted-foreground">{t("cash.since", { date: formatDate(wallet.data.started_on) })}</span>
+          </span>
+          <span className="px-1.5 text-xs font-bold text-positive">{t("overview.account_everyday")}</span>
+          <span className="figures w-[100px] shrink-0 text-right text-sm font-extrabold">{formatMoney(wallet.data.balance, wallet.data.currency)}</span>
+        </div>
+      ) : (
+        <Skeleton className="my-2.5 h-9 w-full" />
+      )}
       {wallet.isError && <Notice>{t("common.error")}</Notice>}
       {counted === null ? (
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => setAdding(true)}>
-            <Plus />
-            {t("cash.add_entry")}
-          </Button>
-          <Button variant="outline" disabled={!wallet.data} onClick={() => setCounted("")}>
+        <div className="mt-auto flex flex-wrap justify-end gap-2 border-t border-divider pt-3">
+          <Button size="sm" variant="outline" disabled={!wallet.data} onClick={() => setCounted("")}>
             {t("cash.count")}
+          </Button>
+          <Button size="sm" onClick={() => setAdding(true)}>
+            {t("cash.add_entry")}
           </Button>
         </div>
       ) : (
-        <form onSubmit={submit} className="grid gap-3">
+        <form onSubmit={submit} className="mt-auto grid gap-3 border-t border-divider pt-3">
           <Field
             label={t("cash.counted")}
             hint={t("cash.count_hint")}
@@ -76,10 +73,10 @@ export function CashCard() {
           />
           {count.isError && <Notice>{t("common.error")}</Notice>}
           <div className="flex justify-end gap-2">
-            <Button type="button" variant="outline" onClick={() => setCounted(null)}>
+            <Button type="button" size="sm" variant="outline" onClick={() => setCounted(null)}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" loading={count.isPending}>
+            <Button type="submit" size="sm" loading={count.isPending}>
               {t("common.save")}
             </Button>
           </div>

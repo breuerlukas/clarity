@@ -1,154 +1,130 @@
 import { useTranslation } from "react-i18next";
-import { BellRing, CircleAlert, CircleOff, TrendingDown, TrendingUp } from "lucide-react";
-import { Panel } from "@/components/panel";
-import { AmountBadge } from "@/components/amount-badge";
-import { CategoryIcon } from "@/components/category-icon";
+import { StatRow, StatTile } from "@/components/panel";
 import type { RecurringPayment } from "@/lib/api";
-import { formatDate, formatMoney } from "@/lib/format";
+import { dueWithin } from "@/lib/fixed-costs";
+import { formatDate, formatMoney, formatShortDate } from "@/lib/format";
 import { paymentName, total, yearly } from "@/lib/overview";
+import { cn } from "@/lib/utils";
+
+const DAYS_AHEAD = 30;
 
 /**
- * Yearly and monthly totals, subscriptions alone, and price changes. Savings
- * plans are money put aside, not a cost, so they stay out of the totals.
+ * What the fixed costs take a month, a year and in the next 30 days.
+ * Savings plans are money put aside, not a cost, so they stay out.
  */
-export function FixedCostFigures({ payments }: { payments: RecurringPayment[] }) {
+export function FixedCostFigures({ payments, today }: { payments: RecurringPayment[]; today: string }) {
   const { t } = useTranslation();
-  const costs = payments.filter((payment) => payment.category !== "SAVINGS");
-  const perYear = total(costs.map(yearly));
-  const subscriptions = payments.filter((payment) => payment.category === "SUBSCRIPTIONS");
-  const changed = payments.filter((payment) => Math.abs(payment.amount - payment.previous_amount) >= 0.01);
-  const figures = [
-    { label: t("statistics.fixed_yearly"), value: formatMoney(perYear) },
-    { label: t("statistics.fixed_monthly"), value: formatMoney(perYear / 12) },
-    { label: t("statistics.subscriptions_yearly"), value: formatMoney(total(subscriptions.map(yearly))) },
-    { label: t("statistics.price_changes"), value: String(changed.length) },
-  ];
+  const perYear = total(payments.filter((payment) => payment.category !== "SAVINGS").map(yearly));
   return (
-    <section className="overflow-hidden rounded-3xl border bg-card">
-      <dl className="-mr-px -mb-px grid grid-cols-2 lg:grid-cols-4">
-        {figures.map((figure) => (
-          <div key={figure.label} className="grid content-start gap-1 border-r border-b border-divider p-5 sm:p-6">
-            <dt className="text-sm text-muted-foreground">{figure.label}</dt>
-            <dd className="figures text-[clamp(1.25rem,4.5vw,1.75rem)] leading-tight font-extrabold">{figure.value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <StatRow>
+      <StatTile label={t("subscriptions.monthly")}>{formatMoney(perYear / 12)}</StatTile>
+      <StatTile label={t("subscriptions.yearly")}>{formatMoney(perYear)}</StatTile>
+      <StatTile label={t("subscriptions.next_30_days")}>{formatMoney(dueWithin(payments, today, DAYS_AHEAD))}</StatTile>
+    </StatRow>
   );
 }
 
 /**
- * One group of what leaves the account on its own, largest first, with what
- * each costs a year, which got more expensive lately and which stopped.
- * Choosing one opens what the owner can tell about it.
+ * One group of what leaves the account on its own, largest first, as rows
+ * split by hairlines: the name with what changed about it, its rhythm,
+ * next booking and last day to cancel, the amount and what that makes a
+ * year. Choosing one opens
+ * what the owner can tell about it. `dimmed` is for the ended ones.
  */
 export function FixedCostsList({
   payments,
   title,
   aside,
+  dimmed = false,
   onSelect,
 }: {
   payments: RecurringPayment[];
   title: string;
   aside?: string;
+  dimmed?: boolean;
   onSelect: (payment: RecurringPayment) => void;
 }) {
   const { t } = useTranslation();
   return (
-    <Panel title={title} aside={aside}>
-      {payments.length === 0 && <p className="text-muted-foreground">{t("overview.fixed_empty")}</p>}
-      <ul className="zebra -mx-2">
+    <section className={cn("flex min-w-0 flex-[1_1_440px] flex-col rounded-[24px] border bg-card px-5 pt-[18px] pb-2", dimmed && "opacity-70")}>
+      <div className="flex items-baseline justify-between gap-3 pb-2.5">
+        <h2 className="text-base font-bold">{title}</h2>
+        {aside && <span className="figures text-[13px] font-semibold text-muted-foreground">{aside}</span>}
+      </div>
+      {payments.length === 0 && <p className="pb-3 text-sm text-muted-foreground">{t("overview.fixed_empty")}</p>}
+      <ul>
         {[...payments].sort((first, second) => yearly(second) - yearly(first)).map((payment) => (
-          <li key={payment.key} className="zebra-row rounded-xl">
+          <li key={payment.key} className="border-t border-divider">
             <button
               type="button"
               onClick={() => onSelect(payment)}
-              className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl px-2 py-2.5 text-left transition-colors hover:bg-raised"
+              className="-mx-2 flex w-[calc(100%+1rem)] items-center gap-3 rounded-[10px] px-2 py-[9px] text-left transition-colors hover:bg-raised"
             >
-              <CategoryIcon category={payment.category} />
-              <span className="grid min-w-0 gap-1">
-                <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="max-w-full truncate font-medium">{paymentName(payment)}</span>
+              <span className="grid min-w-0 flex-1 gap-[3px]">
+                <span className="flex min-w-0 flex-wrap items-center gap-2 text-sm font-bold">
+                  <span className="max-w-full truncate">{paymentName(payment)}</span>
                   <PriceChange payment={payment} />
                   <StatusBadge payment={payment} />
                 </span>
-                <span className="text-sm text-muted-foreground">
-                  {t(`cycle.${payment.cycle}`)},{" "}
-                  {payment.status === "ENDED"
-                    ? t("subscriptions.last_paid", { date: formatDate(payment.last_date) })
-                    : t("overview.fixed_next", { date: formatDate(payment.next_date) })}
+                <span className="figures truncate text-xs text-muted-foreground">
+                  {t(`cycle.${payment.cycle}`)}, <NextBooking payment={payment} />
+                  {payment.status === "ACTIVE" && !payment.cancelled_on && payment.cancel_by && ` · ${t("subscriptions.cancel_by", { date: formatShortDate(payment.cancel_by) })}`}
                 </span>
               </span>
-              <span className="grid justify-items-end gap-1">
-                <AmountBadge value={-payment.amount} currency={payment.currency} />
-                <span className="text-xs whitespace-nowrap text-muted-foreground">
-                  {t("statistics.per_year", { amount: formatMoney(yearly(payment)) })}
+              <span className="grid shrink-0 justify-items-end gap-[3px]">
+                <span className="figures text-[15px] font-extrabold whitespace-nowrap">{formatMoney(-payment.amount, payment.currency)}</span>
+                <span className="figures text-xs whitespace-nowrap text-muted-foreground">
+                  {t("subscriptions.per_year", { amount: formatMoney(yearly(payment), payment.currency) })}
                 </span>
               </span>
             </button>
           </li>
         ))}
       </ul>
-    </Panel>
+    </section>
   );
 }
 
-const BADGE = "inline-flex items-center gap-1 rounded-full px-2 py-px text-xs font-bold";
+/** When it is booked next, since when it is overdue, or when it was last paid. */
+function NextBooking({ payment }: { payment: RecurringPayment }) {
+  const { t } = useTranslation();
+  if (payment.status === "ENDED") {
+    return t("subscriptions.last_paid", { date: formatDate(payment.last_date) });
+  }
+  if (payment.status === "MISSING") {
+    return t("subscriptions.due_since", { date: formatDate(payment.next_date) });
+  }
+  return formatDate(payment.next_date);
+}
 
-/** Missing, cancelled or ended, and when to cancel with a notice period. */
+const BADGE = "figures rounded-full px-2 py-[3px] text-[11px] leading-none font-extrabold whitespace-nowrap";
+const QUIET_BADGE = `${BADGE} bg-raised-strong text-icon-ink`;
+
+/** Missing, cancelled or ended; the day to cancel by sits in the line beneath. */
 function StatusBadge({ payment }: { payment: RecurringPayment }) {
   const { t } = useTranslation();
   if (payment.status === "ENDED") {
-    return (
-      <span className={`${BADGE} bg-raised text-muted-foreground ring-1 ring-divider`}>
-        <CircleOff className="size-3.5" aria-hidden />
-        {t(payment.cancelled_on ? "subscriptions.cancelled" : "subscriptions.status_ENDED")}
-      </span>
-    );
+    return <span className={QUIET_BADGE}>{t(payment.cancelled_on ? "subscriptions.cancelled" : "subscriptions.status_ENDED")}</span>;
   }
   if (payment.cancelled_on) {
-    return (
-      <span className={`${BADGE} bg-raised text-muted-foreground ring-1 ring-divider`}>
-        <CircleOff className="size-3.5" aria-hidden />
-        {t("subscriptions.ends_on", { date: formatDate(payment.cancelled_on) })}
-      </span>
-    );
+    return <span className={QUIET_BADGE}>{t("subscriptions.ends_on", { date: formatDate(payment.cancelled_on) })}</span>;
   }
-  if (payment.status === "MISSING") {
-    return (
-      <span className={`${BADGE} bg-warning/12 text-warning`}>
-        <CircleAlert className="size-3.5" aria-hidden />
-        {t("subscriptions.status_MISSING")}
-      </span>
-    );
-  }
-  return payment.cancel_by ? (
-    <span className={`${BADGE} bg-raised text-muted-foreground ring-1 ring-divider`}>
-      <BellRing className="size-3.5" aria-hidden />
-      {t("subscriptions.cancel_by", { date: formatDate(payment.cancel_by) })}
-    </span>
-  ) : null;
+  return payment.status === "MISSING" ? <span className={`${BADGE} bg-negative text-on-brand`}>{t("subscriptions.status_MISSING")}</span> : null;
 }
 
+/**
+ * How much the last booking differed from the one before: orange when it
+ * got more expensive, green when cheaper. Whole euros drop their cents.
+ */
 function PriceChange({ payment }: { payment: RecurringPayment }) {
-  const { t } = useTranslation();
   const difference = payment.amount - payment.previous_amount;
   if (Math.abs(difference) < 0.01) {
     return null;
   }
-  const higher = difference > 0;
+  const whole = Math.abs(difference - Math.round(difference)) < 0.005;
   return (
-    <span
-      className={
-        higher
-          ? "inline-flex items-center gap-1 rounded-full bg-warning/12 px-2 py-px text-xs font-bold text-warning"
-          : "inline-flex items-center gap-1 rounded-full bg-positive/12 px-2 py-px text-xs font-bold text-positive"
-      }
-    >
-      {higher ? <TrendingUp className="size-3.5" aria-hidden /> : <TrendingDown className="size-3.5" aria-hidden />}
-      {t(higher ? "statistics.price_up" : "statistics.price_down", {
-        amount: formatMoney(Math.abs(difference), payment.currency),
-      })}
+    <span className={cn(BADGE, difference > 0 ? "bg-warning text-on-brand" : "bg-tint text-brand-text")}>
+      {formatMoney(difference, payment.currency, { signed: true, whole })}
     </span>
   );
 }

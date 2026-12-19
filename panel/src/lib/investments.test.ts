@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { InvestmentPosition, InvestmentPrice } from "@/lib/api";
-import { depotHistory, depotPerformance, holdings, inRange, intradayHistory, positionPerformance } from "@/lib/investments";
+import { depotChange, depotHistory, depotPerformance, holdings, inRange, intradayHistory, positionPerformance } from "@/lib/investments";
 
 const position = (quantity: number, buy_price: number, price: number) =>
   ({ quantity, buy_price, price }) as InvestmentPosition;
@@ -69,4 +69,13 @@ describe("intradayHistory", () => {
   it("is empty without any course", () => {
     expect(intradayHistory([world], [])).toEqual([]);
   });
+});
+
+it("counts the change of value without the money put in meanwhile", () => {
+  const points = [
+    { date: "2026-01-01", value: 1000, invested: 900 },
+    { date: "2026-01-02", value: 1600, invested: 1400 },
+  ];
+  expect(depotChange(points)).toEqual({ amount: 100, share: 0.1 });
+  expect(depotChange([])).toEqual({ amount: 0, share: 0 });
 });

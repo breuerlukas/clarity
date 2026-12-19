@@ -1,11 +1,16 @@
 import { useTranslation } from "react-i18next";
-import { ReceiptText } from "lucide-react";
-import { Panel } from "@/components/panel";
 import { useReceipts } from "@/hooks/use-cash";
 import type { Receipt } from "@/lib/api";
-import { formatDate, formatMoney } from "@/lib/format";
+import { formatMoney, formatShortDate } from "@/lib/format";
+import { isoDate } from "@/lib/dates";
+import { cn } from "@/lib/utils";
 
-/** Receipts that were scanned but not yet assigned; hidden while there are none. */
+const dayOf = (receipt: Receipt) => receipt.date ?? isoDate(new Date(receipt.created_at));
+
+/**
+ * Receipts that were scanned but not yet assigned, as one small card with
+ * the way to assign each; hidden while there are none.
+ */
 export function OpenReceipts({ onOpen }: { onOpen: (receipt: Receipt) => void }) {
   const { t } = useTranslation();
   const receipts = useReceipts();
@@ -14,25 +19,25 @@ export function OpenReceipts({ onOpen }: { onOpen: (receipt: Receipt) => void })
     return null;
   }
   return (
-    <Panel title={t("receipts.open_title")}>
-      <ul className="grid gap-1">
-        {open.map((receipt) => (
-          <li key={receipt.id}>
-            <button
-              type="button"
-              onClick={() => onOpen(receipt)}
-              className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 rounded-xl px-2 py-2 text-left hover:bg-raised"
-            >
-              <ReceiptText className="size-5 text-muted-foreground" aria-hidden />
-              <span className="grid min-w-0">
-                <span className="truncate font-bold">{receipt.merchant || t("receipts.unknown_merchant")}</span>
-                <span className="text-sm text-muted-foreground">{formatDate(receipt.date ?? receipt.created_at)}</span>
-              </span>
-              <span className="figures text-sm font-bold">{receipt.total === null ? "–" : formatMoney(receipt.total)}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </Panel>
+    <section className="grid rounded-[22px] border bg-card px-[22px] py-4">
+      <h2 className="text-xs font-bold text-warning">{t("receipts.open", { count: open.length })}</h2>
+      {open.map((receipt, index) => (
+        <button
+          key={receipt.id}
+          type="button"
+          onClick={() => onOpen(receipt)}
+          className={cn("flex items-center gap-3 pt-0.5 text-left", index > 0 && "mt-2.5 border-t border-divider pt-2.5")}
+        >
+          <span className="grid min-w-0 flex-1 gap-0.5">
+            <span className="truncate text-sm font-bold">{receipt.merchant || t("receipts.unknown_merchant")}</span>
+            <span className="figures text-xs text-muted-foreground">
+              {formatShortDate(dayOf(receipt))}
+              {receipt.total !== null && `, ${formatMoney(receipt.total)}`}
+            </span>
+          </span>
+          <span className="shrink-0 text-[13px] font-extrabold text-brand-text">{t("receipts.assign_action")}</span>
+        </button>
+      ))}
+    </section>
   );
 }

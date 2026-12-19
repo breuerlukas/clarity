@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  */
 export function FiguresSkeleton({ count = 4 }: { count?: number }) {
   return (
-    <section className="overflow-hidden rounded-3xl border bg-card" aria-busy="true">
+    <section className="overflow-hidden rounded-[22px] border bg-card" aria-busy="true">
       <div className="-mr-px -mb-px grid grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: count }, (_, index) => (
           <div key={index} className="grid content-start gap-2.5 border-r border-b border-divider p-5 sm:p-6">
@@ -30,7 +30,7 @@ export function HeroSkeleton({ chartHeight, className }: { chartHeight: number; 
         <Skeleton className="h-4 w-40" />
         <Skeleton className="h-12 w-64 max-w-full" />
         <Skeleton className="h-4 w-56 max-w-full" />
-        <Skeleton className="mt-3 rounded-2xl" style={{ height: chartHeight }} />
+        <Skeleton className="mt-3 rounded-[14px]" style={{ height: chartHeight }} />
       </div>
     </Panel>
   );
@@ -46,7 +46,7 @@ export function ChartPanelSkeleton({ height, className }: { height: number; clas
     <Panel className={className}>
       <div className="grid gap-5" aria-busy="true">
         <TitleSkeleton />
-        <Skeleton className="rounded-2xl" style={{ height }} />
+        <Skeleton className="rounded-[14px]" style={{ height }} />
       </div>
     </Panel>
   );
@@ -67,7 +67,7 @@ export function ListPanelSkeleton({ rows, className }: { rows: number; className
 /** One savings goal card: icon and name, amounts, the progress bar. */
 export function GoalCardSkeleton() {
   return (
-    <section className="grid gap-5 rounded-3xl border bg-card p-6" aria-busy="true">
+    <section className="grid gap-5 rounded-[22px] border bg-card p-6" aria-busy="true">
       <div className="flex items-center gap-3">
         <Skeleton className="size-11 rounded-full" />
         <span className="grid flex-1 gap-1.5">

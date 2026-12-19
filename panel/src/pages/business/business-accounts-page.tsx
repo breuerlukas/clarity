@@ -62,7 +62,7 @@ export function BusinessAccountsPage() {
       ) : (
         <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
           <div className="flex min-w-0 flex-col gap-6">
-            <section className="grid gap-1 rounded-3xl border bg-card p-6">
+            <section className="grid gap-1 rounded-[22px] border bg-card p-6">
               <span className="text-sm text-muted-foreground">{t("business.balance")}</span>
               <span className="figures text-3xl font-extrabold tracking-[-0.02em]">
                 {formatMoney(total(accounts.map((account) => account.balance ?? 0)))}

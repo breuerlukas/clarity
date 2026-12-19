@@ -1,13 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/manrope";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --animate-stripe: stripe 1.2s ease-in-out infinite;
   --animate-caret-blink: caret-blink 1s ease-out infinite;
-  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -60,6 +60,18 @@
   --color-negative: var(--negative);
   --color-series-in: var(--series-in);
   --color-series-out: var(--series-out);
+  --color-control: var(--control-border);
+  --color-track: var(--track);
+  --color-tint: var(--tint);
+  --color-nav-active: var(--nav-active);
+  --color-icon-tile: var(--icon-tile);
+  --color-avatar: var(--avatar);
+  --color-icon-ink: var(--icon-ink);
+  --color-violet: var(--violet);
+  --color-faint: var(--text-label);
+  --color-warn-surface: var(--warn-surface);
+  --color-warn-border: var(--warn-border);
+  --color-warn-text: var(--warn-text);
 }
 
 /*
@@ -96,6 +108,18 @@
   --negative: #a8443b;
   --series-in: #1f7a4d;
   --series-out: #3e63a8;
+  --sidebar-line: #dde1e6;
+  --control-border: #d3d8de;
+  --track: #e4e7eb;
+  --tint: rgba(31, 122, 77, 0.12);
+  --nav-active: rgba(31, 122, 77, 0.1);
+  --icon-tile: #f1f3f5;
+  --icon-ink: #555f6b;
+  --avatar: #dde1e6;
+  --violet: #7254c4;
+  --warn-surface: #fdf4e7;
+  --warn-border: #f0d6b0;
+  --warn-text: #7a4a12;
   /* Category shares: five validated categorical slots, the rest in gray. */
   --series-1: #2a78d6;
   --series-2: #eb6834;
@@ -115,45 +139,57 @@
 }
 
 .dark {
-  --ground: #0f1115;
-  --panel: #171a20;
-  --raised: #1c2027;
-  --raised-strong: #22262e;
-  --line: rgba(236, 238, 241, 0.06);
-  --divider: #2a2f38;
-  --text: #eceef1;
-  --text-muted: #9ba2ac;
-  --text-label: #6c737d;
-  --nav-icon: #858c96;
-  --placeholder: #5a6470;
-  --nav-text: #b6bbc2;
-  --nav-active-text: #d8f3e4;
-  --sidebar-ground: #0a0b0e;
-  --glass-edge: rgba(255, 255, 255, 0.07);
-  --glass-glow-1: rgba(99, 192, 139, 0.1);
-  --glass-glow-2: rgba(101, 137, 208, 0.1);
-  --brand: #63c08b;
-  --brand-text: #8fd9ae;
-  --on-brand: #0f1115;
-  --positive: #63c08b;
-  --warning: #e39a5b;
-  --negative: #ee9a91;
-  --series-in: #4fa874;
-  --series-out: #6589d0;
-  --series-1: #3987e5;
-  --series-2: #d95926;
-  --series-3: #199e70;
-  --series-4: #c98500;
-  --series-5: #d55181;
-  --series-rest: #4a515c;
-  --category-blue: #7aa7f0;
-  --category-teal: #4fc7bd;
-  --category-green: #73c87f;
-  --category-amber: #e2b04a;
-  --category-orange: #ef9363;
-  --category-red: #ef8a8a;
+  --ground: #0b0d10;
+  --panel: #13171c;
+  --raised: #191e25;
+  --raised-strong: #232932;
+  --line: #20262e;
+  --divider: #1e242c;
+  --text: #f2f4f7;
+  --text-muted: #98a2ae;
+  --text-label: #7d8794;
+  --nav-icon: #98a2ae;
+  --placeholder: #7d8794;
+  --nav-text: #98a2ae;
+  --nav-active-text: #f2f4f7;
+  --sidebar-ground: #0f1216;
+  --glass-edge: transparent;
+  --glass-glow-1: transparent;
+  --glass-glow-2: transparent;
+  --brand: #5ccb8f;
+  --brand-text: #5ccb8f;
+  --on-brand: #0b0d10;
+  --positive: #5ccb8f;
+  --warning: #ffb86b;
+  --negative: #ff9f7a;
+  --series-in: #5ccb8f;
+  --series-out: #8fa8ff;
+  --sidebar-line: #1e232b;
+  --control-border: #262d36;
+  --track: #222831;
+  --tint: #15281f;
+  --nav-active: #14231c;
+  --icon-tile: #1c2128;
+  --icon-ink: #c7ced6;
+  --avatar: #2a3140;
+  --violet: #b9a6ff;
+  --warn-surface: #1a1712;
+  --warn-border: #3a2e1c;
+  --warn-text: #ffd9a8;
+  --series-1: #8fa8ff;
+  --series-2: #ffb86b;
+  --series-3: #5ccb8f;
+  --series-4: #e7c873;
+  --series-5: #b9a6ff;
+  --series-rest: #c7ced6;
+  --category-blue: #8fa8ff;
+  --category-teal: #6fb7d9;
+  --category-green: #5ccb8f;
+  --category-amber: #e7c873;
+  --category-orange: #ffb86b;
+  --category-red: #ff9f7a;
   --category-pink: #ee8fbf;
-  --category-violet: #ad97f0;
+  --category-violet: #b9a6ff;
 }
 
 :root,
@@ -183,7 +219,7 @@
   --sidebar-primary-foreground: var(--on-brand);
   --sidebar-accent: var(--panel);
   --sidebar-accent-foreground: var(--text);
-  --sidebar-border: var(--divider);
+  --sidebar-border: var(--sidebar-line);
   --sidebar-ring: var(--brand);
 }
 
@@ -234,13 +270,20 @@
 
 @utility figures {
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
-/* Every second list row gets a faint wash. */
-@utility zebra {
-  & > :nth-child(even of .zebra-row) {
-    background-color: var(--raised);
-  }
+/*
+ * List rows are separated by a hairline instead of alternating washes, so
+ * long lists stay calm. Unlayered, so the square corners win over the
+ * rounded utilities on the rows; hover still rounds the inner button.
+ */
+.zebra > .zebra-row {
+  border-radius: 0;
+}
+
+.zebra > .zebra-row + .zebra-row {
+  border-top: 1px solid var(--divider);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -257,32 +300,54 @@
   20%, 50% { opacity: 0; }
 }
 
+/*
+ * The logo's stripes while the pointer is over it: like the stripes of
+ * the loading screen, but each round starts and ends at rest, so a stripe
+ * can begin from standing still and stop there again.
+ */
+@keyframes mark-stripe {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.35); opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark-line-run {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: mark-stripe 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
 @keyframes stripe {
   0%, 100% { transform: scaleX(0.35); opacity: 0.5; }
   40% { transform: scaleX(1); opacity: 1; }
 }
 
 /*
- * Panes look like the space switcher's menu: the surface at half strength
- * over a blur of what lies behind, a thin border and a soft shadow; only
- * bordered panes get the shadow, not sticky headers inside them. Kept
- * outside the layers so it wins over the bg-card and bg-sidebar utilities.
+ * The sidebar is a solid pane a shade off the page. Kept outside the
+ * layers so it wins over the bg-sidebar utility.
  */
-.bg-card,
 .bg-sidebar {
-  background-color: color-mix(in oklab, var(--panel) 50%, transparent);
-  backdrop-filter: blur(12px) saturate(1.5);
+  background-color: var(--sidebar-ground);
 }
 
-.bg-sidebar {
-  background-color: color-mix(in oklab, var(--sidebar-ground) 55%, transparent);
+/*
+ * Cards are solid: blurring the page glow through them drew a light band
+ * along their top edge in dark mode, and sticky day headers inside showed
+ * as stripes of another shade.
+ */
+.bg-card {
+  background-color: var(--panel);
 }
 
 .bg-card.border {
   box-shadow:
-    inset 0 1px 0 var(--glass-edge),
-    0 4px 6px -1px rgb(0 0 0 / 0.1),
-    0 2px 4px -2px rgb(0 0 0 / 0.1);
+    0 4px 6px -1px rgb(0 0 0 / 0.06),
+    0 2px 4px -2px rgb(0 0 0 / 0.06);
+}
+
+.dark .bg-card.border {
+  box-shadow: none;
 }
 
 /*

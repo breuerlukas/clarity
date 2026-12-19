@@ -5,20 +5,22 @@ import { ActivityHeatmap } from "@/components/charts/activity-heatmap";
 import type { Transaction } from "@/lib/api";
 import { isoDate } from "@/lib/dates";
 
-const WEEKS = 26;
-
-/** The last half year, one square per day. */
-export function ActivityCard({ transactions }: { transactions?: Transaction[] }) {
+/**
+ * One square per day for the last weeks: half a year when it shares the
+ * row evenly with the budgets, a whole year when it has the row to itself,
+ * so the squares stay small.
+ */
+export function ActivityCard({ transactions, weeks }: { transactions?: Transaction[]; weeks: number }) {
   const { t } = useTranslation();
   const today = new Date();
   const from = new Date(today);
-  from.setDate(from.getDate() - WEEKS * 7 + 1);
+  from.setDate(from.getDate() - weeks * 7 + 1);
   return (
-    <Panel title={t("statistics.activity")}>
+    <Panel title={t("statistics.activity")} className="flex-[1_1_360px]">
       {transactions ? (
         <ActivityHeatmap transactions={transactions} from={isoDate(from)} to={isoDate(today)} />
       ) : (
-        <Skeleton className="h-48 rounded-2xl" aria-busy="true" />
+        <Skeleton className="h-40 rounded-[14px]" aria-busy="true" />
       )}
     </Panel>
   );

@@ -15,7 +15,8 @@
     "goals": "Savings goals",
     "hide_amounts": "Hide amounts",
     "show_amounts": "Show amounts",
-    "investments": "Depot"
+    "investments": "Depot",
+    "finances": "Finances"
   },
   "common": {
     "cancel": "Cancel",
@@ -23,12 +24,12 @@
     "loading": "Loading …",
     "error": "Something went wrong. Please try again.",
     "save": "Save",
-    "view_all": "View all",
+    "view_all": "All",
     "close": "Close",
     "demo_only": "Not available in the demo.",
-    "demo": "Demo",
     "copy": "Copy",
-    "copied": "Copied"
+    "copied": "Copied",
+    "demo_mode": "Demo mode"
   },
   "category": {
     "SALARY": "Salary",
@@ -157,7 +158,6 @@
     "recent": "Recent transactions",
     "empty_title": "No bank connected yet",
     "empty_text": "Connect your account and Clarity works out here what is free until your next salary.",
-    "upcoming": "Due next",
     "total": "Total",
     "account_everyday": "Everyday",
     "account_savings": "Savings",
@@ -168,7 +168,10 @@
     "empty_balance": "Your balance appears here after the first sync.",
     "empty_recent": "Your latest transactions show up here.",
     "empty_accounts": "Your accounts with their current balance.",
-    "empty_upcoming": "Clarity finds fixed costs and subscriptions on its own."
+    "empty_upcoming": "Clarity finds fixed costs and subscriptions on its own.",
+    "due_soon": "Due soon",
+    "all_accounts": "All accounts",
+    "worth": "Net worth"
   },
   "transactions": {
     "title": "Transactions",
@@ -181,7 +184,6 @@
     "remember": "Apply to all transactions from {{counterparty}}",
     "save": "Save",
     "no_counterparty": "Unknown",
-    "period_summary": "Summary",
     "reference": "Reference",
     "date": "Date",
     "account": "Account",
@@ -197,11 +199,20 @@
     "export_purpose": "Purpose",
     "export_amount": "Amount",
     "export_currency": "Currency",
-    "export_category": "Category"
+    "export_category": "Category",
+    "spending_month": "Spending in {{period}}",
+    "spending_period": "Spending, {{period}}",
+    "income_label": "income",
+    "transfer_between": "{{from}} to {{to}}",
+    "category_filter": "Category",
+    "this_week": "This week",
+    "view": "View",
+    "view_weeks": "Weeks",
+    "view_all": "All at once"
   },
   "accounts": {
     "title": "Accounts",
-    "sync": "Update now",
+    "sync": "Refresh",
     "syncing": "Updating …",
     "sync_busy": "Already updating.",
     "connect": "Connect a bank",
@@ -209,7 +220,7 @@
     "expiring_one": "Expires tomorrow",
     "expiring_other": "Expires in {{count}} days",
     "expired": "Expired",
-    "last_synced": "Updated {{time}}",
+    "last_synced": "refreshed {{time}}",
     "never_synced": "Not updated yet",
     "failure_consent": "Access expired. Please reconnect.",
     "failure_other": "Update failed ({{reason}}).",
@@ -221,13 +232,34 @@
     "empty_text": "Connect your bank to see accounts and transactions. Clarity only gets read access.",
     "not_configured": "Enable Banking isn't set up yet (see docs/enable-banking.md).",
     "spending": "Account type",
-    "spending_hint": "Everyday accounts count towards the money left until your next salary. Savings accounts stay out of it.",
     "move": "Move",
     "move_title": "Move {{account}}",
     "move_hint": "Its transactions, fixed costs and statistics move along. The bank connection stays where it is.",
     "hide": "Hide",
     "show": "Show",
-    "hidden": "Hidden"
+    "hidden": "Hidden",
+    "valid_short": "until {{date}}",
+    "actions": "Actions for {{account}}",
+    "manual": "manual",
+    "manual_create": "Add account",
+    "manual_title": "Add an account by hand",
+    "manual_hint": "For money no bank connection reads. You keep its balance up to date yourself.",
+    "manual_bank": "Bank or provider",
+    "manual_bank_placeholder": "e.g. building society",
+    "manual_name": "Account name",
+    "manual_name_placeholder": "e.g. Savings contract",
+    "manual_balance": "Balance",
+    "manual_balance_title": "Balance of {{account}}",
+    "manual_change": "Change balance",
+    "manual_remove": "Remove account",
+    "manual_remove_text": "The account disappears from Clarity.",
+    "errors": {
+      "2002": "This connection no longer exists.",
+      "2004": "This account no longer exists.",
+      "2005": "Check the names and the balance.",
+      "5001": "This space no longer exists.",
+      "9000": "Not available in the demo."
+    }
   },
   "connect": {
     "title": "Connect a bank",
@@ -245,8 +277,6 @@
     "hint_business": "You sign in at your bank as a company. The accounts only show up under Business."
   },
   "statistics": {
-    "split": "Split",
-    "share_rest": "Everything else",
     "range": "Period",
     "months_one": "{{count}} month",
     "months_other": "{{count}} months",
@@ -257,13 +287,7 @@
     "money_out": "Money out",
     "net": "Difference",
     "savings_rate": "Savings rate",
-    "average_in": "Avg. money in per month",
-    "average_out": "Avg. money out per month",
     "average_savings": "Avg. savings rate",
-    "fixed_costs": "Fixed costs per month",
-    "fixed_share": "{{share}} of spending",
-    "averages_note_one": "Average of the last complete month, excluding transfers.",
-    "averages_note_other": "Average of the last {{count}} complete months, excluding transfers.",
     "categories": "Spending by category",
     "category": "Category",
     "average": "Avg.",
@@ -275,9 +299,6 @@
     "tab_overview": "Overview",
     "tab_categories": "Categories",
     "tab_counterparties": "Payees",
-    "per_month": "avg. {{amount}} a month",
-    "category_summary": "{{total}}, avg. {{average}} a month",
-    "top_in_category": "Top payees",
     "fixed_yearly": "Fixed costs per year",
     "fixed_monthly": "Fixed costs per month",
     "subscriptions_yearly": "Subscriptions per year",
@@ -286,10 +307,23 @@
     "per_year": "{{amount}} a year",
     "price_up": "{{amount}} more",
     "price_down": "{{amount}} less",
-    "activity": "Activity",
     "activity_in": "More in",
     "activity_out": "More out",
-    "activity_none": "No transactions"
+    "activity_none": "No transactions",
+    "average_in_short": "Ø income",
+    "average_out_short": "Ø spending",
+    "fixed_short": "Fixed costs",
+    "all_accounts": "all accounts",
+    "cashflow_label": "Income and spending per month with the surplus",
+    "activity": "Activity",
+    "share_of_spending": "{{share}} of spending",
+    "average_month": "Avg. per month",
+    "payments_label": "Payments",
+    "highest_month": "Highest month",
+    "largest_counterparty": "Largest recipient",
+    "most_frequent": "Most frequent recipient",
+    "largest_single": "Largest single expense",
+    "by_sum": "by sum"
   },
   "auth": {
     "step": "Step {{current}} of {{total}}"
@@ -381,23 +415,16 @@
     "to": "To"
   },
   "room": {
-    "title_salary": "Free until {{date}}",
-    "per_day_one": "<strong>{{amount}}</strong> for today",
-    "per_day_other": "<strong>{{amount}}</strong> a day",
-    "progress": "Day {{day}} of {{days}}",
+    "title_salary": "Free until payday on {{date}}",
     "fixed_until_payday_one": "Fixed costs until then",
     "fixed_until_payday_other": "Fixed costs until then ({{count}})",
     "everyday": "Balance",
     "set_aside": "For savings goals",
     "title_month": "Free this month",
     "edit_budget": "Change monthly budget",
-    "of_budget": "of {{limit}}",
-    "of_suggested": "of {{limit}}",
     "over": "{{amount}} over",
     "set_budget": "Set a monthly budget",
-    "on_accounts": "Left after that",
     "uncovered": "Your accounts only hold {{amount}}.",
-    "spent": "{{amount}} spent",
     "budget_title": "Monthly budget",
     "budget_hint": "What you want to spend per pay cycle on top of your fixed costs: groceries, going out, shopping. Fixed costs don't count against it.",
     "budget_amount": "Budget per pay cycle",
@@ -406,14 +433,19 @@
       "5001": "This space no longer exists.",
       "5004": "Enter an amount above zero."
     },
-    "today_marker": "Today"
+    "today_marker": "today",
+    "days_left_one": "{{count}} day left",
+    "days_left_other": "{{count}} days left",
+    "chip_per_day": "{{amount}} a day",
+    "spent_share": "{{percent}} spent",
+    "budget_limit": "{{limit}} budget"
   },
   "budgets": {
     "title": "Budgets",
     "manage": "Change",
-    "of_limit": "{{spent}} of {{limit}}",
     "left": "{{amount}} left",
-    "over": "{{amount}} over"
+    "over": "{{amount}} over",
+    "per_day": "{{amount}}/day"
   },
   "subscriptions": {
     "filter": "Filter",
@@ -433,7 +465,7 @@
     "cancelled": "Cancelled",
     "ends_on": "Ends {{date}}",
     "cancel_by": "Cancel by {{date}}",
-    "last_paid": "last paid {{date}}",
+    "last_paid": "last paid on {{date}}",
     "cancelled_on": "Ends on",
     "cancelled_on_hint": "Leave empty while it runs.",
     "notice_days": "Notice period in days",
@@ -449,10 +481,17 @@
     "no_bookings": "No booking in the last 13 months.",
     "name": "Name",
     "name_hint": "Leave empty for the name from the bookings.",
-    "reminder_title": "Cancel {{counterparty}}",
-    "reminder_renewal": "Renews on {{renewal}} for {{amount}}",
     "reminder_days_one": "{{count}} day left",
-    "reminder_days_other": "{{count}} days left"
+    "reminder_days_other": "{{count}} days left",
+    "reminder_line": "Cancel {{counterparty}} by {{date}}",
+    "monthly": "Per month",
+    "yearly": "Per year",
+    "next_30_days": "Next 30 days",
+    "next_due": "Due next",
+    "deadline": "{{date}} deadline",
+    "cancel_name": "Cancel {{name}}",
+    "due_since": "due since {{date}}",
+    "per_year": "{{amount}}/year"
   },
   "goals": {
     "title": "Savings goals",
@@ -460,12 +499,10 @@
     "edit": "Edit goal",
     "empty": "No goals yet. What are you saving for?",
     "until": "by {{date}}",
-    "no_date": "No target date",
+    "no_date": "no target date",
     "of": "of {{target}}",
     "reached": "Reached",
-    "per_month": "{{amount}} a month to make it",
     "left": "{{amount}} to go",
-    "linked": "Balance of {{account}}",
     "deposit": "Set aside",
     "withdraw": "Take out",
     "deposit_hint": "Set aside so far: {{saved}}. This money stays on your everyday accounts and is no longer free to spend.",
@@ -488,7 +525,17 @@
       "8202": "Choose an account of this space.",
       "8203": "You can't take out more than was set aside."
     },
-    "delete_consequence": "The savings goal is deleted. Money set aside counts as free again."
+    "delete_consequence": "The savings goal is deleted. Money set aside counts as free again.",
+    "summary_monthly": "{{saved}} of {{target}}, {{amount}} a month",
+    "summary_left": "{{saved}} of {{target}}, {{left}} to go",
+    "summary_no_date": "{{saved}} of {{target}}, no target date",
+    "saved": "Saved",
+    "saved_of": "{{saved}} of {{target}}",
+    "reserved": "Reserved on everyday accounts",
+    "monthly_needed": "Needed per month",
+    "from_account": "from {{account}}",
+    "automatic": "automatic",
+    "per_month_short": "{{amount}} a month"
   },
   "interval": {
     "MONTHLY": "monthly",
@@ -739,7 +786,7 @@
     "note": "Note",
     "delete": "Delete entry",
     "correction": "Cash counted",
-    "count": "Count cash",
+    "count": "Count",
     "counted": "Cash on hand",
     "count_hint": "The difference is booked as a correction.",
     "errors": {
@@ -784,7 +831,6 @@
     "category": "Category",
     "split": "Split into categories by item",
     "split_invalid": "The items add up to more than the total, or all share one category.",
-    "open_title": "Open receipts",
     "unknown_merchant": "Unknown shop",
     "attached": "With receipt",
     "errors": {
@@ -797,7 +843,11 @@
       "8103": "This payment no longer exists.",
       "8104": "The receipt needs a date and a total."
     },
-    "discard_consequence": "The receipt and its photo are deleted."
+    "discard_consequence": "The receipt and its photo are deleted.",
+    "open_one": "Open receipt",
+    "open_other": "Open receipts",
+    "assign_action": "Assign",
+    "badge": "Receipt"
   },
   "delete": {
     "word": "DELETE",
@@ -817,10 +867,7 @@
     "buy_price": "Avg. buy price",
     "price": "Current price",
     "empty": "Add your ETFs and shares to see your depot here.",
-    "positions": "Positions",
     "value": "Total value",
-    "invested": "{{amount}} invested",
-    "row_detail": "{{quantity}} units at {{price}}, price from {{date}}",
     "up": "up",
     "down": "down",
     "delete": "Delete position",
@@ -837,10 +884,6 @@
     "range_1y": "1Y",
     "range_max": "Max",
     "history_empty": "The curve fills in as you update prices.",
-    "allocation": "Allocation",
-    "positions_count_one": "position",
-    "positions_count_other": "positions",
-    "performance": "Performance",
     "trade_republic": {
       "title": "Trade Republic",
       "link": "Link Trade Republic",
@@ -874,11 +917,24 @@
         "BLOCKED": "Blocked by Trade Republic",
         "CONNECTION": "Not reachable"
       },
-      "waiting_hint": "Open Trade Republic on your phone. This window moves on once you confirm."
+      "waiting_hint": "Open Trade Republic on your phone. This window moves on once you confirm.",
+      "scan": "Scan the code with your phone's camera",
+      "use_pin": "Log in with phone number and PIN",
+      "scan_confirm": "Confirm in the Trade Republic app",
+      "scan_wait": "This window continues on its own.",
+      "use_qr": "Log in with a QR code",
+      "renew": "Show a new code"
     },
     "range_1d": "1D",
     "range_1w": "1W",
     "range_1m": "1M",
-    "intraday_empty": "No course for today yet. It comes from Trade Republic."
+    "intraday_empty": "No course for today yet. It comes from Trade Republic.",
+    "to_depot": "To the depot",
+    "card_detail": "{{quantity}} units at {{price}}",
+    "legend_value": "Value",
+    "span": "{{from}} to {{to}}",
+    "depot_share": "Share of depot",
+    "price_from": "Price from {{date}}",
+    "today": "Today"
   }
 }

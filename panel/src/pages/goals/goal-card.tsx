@@ -1,17 +1,17 @@
-import { createElement } from "react";
 import { useTranslation } from "react-i18next";
-import { Landmark, Pencil, PiggyBank } from "lucide-react";
+import { Pencil } from "lucide-react";
+import { ProgressBar } from "@/components/panel";
 import { Button } from "@/components/ui/button";
 import type { Account, SavingsGoal } from "@/lib/api";
-import { categoryIcon } from "@/lib/category-icons";
 import { isoDate } from "@/lib/dates";
-import { formatDate, formatMoney } from "@/lib/format";
+import { formatDate, formatMoney, formatPercent } from "@/lib/format";
 import { goalProgress } from "@/lib/goals";
 
 /**
- * One goal: how much is saved of the target and, with a target date, what
- * it takes per month. A goal fed by an account follows its balance, so only
- * one saved by hand offers to set money aside.
+ * One goal, all of them equal: the name and its target date, what is
+ * saved of the target with the share, a bar, and one short note on what
+ * is still needed. A goal fed by an account follows its balance and has a
+ * blue bar, so only one saved by hand offers to set money aside.
  */
 export function GoalCard({
   goal,
@@ -28,48 +28,42 @@ export function GoalCard({
   const progress = goalProgress(goal, accounts, isoDate(new Date()));
   const account = accounts.find((entry) => entry.id === goal.account);
   return (
-    <section className="grid gap-5 rounded-3xl border bg-card p-6">
-      <div className="flex items-start gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand/12 text-brand">
-          {createElement(categoryIcon(goal.icon), { className: "size-5", "aria-hidden": true })}
+    <section className="flex min-w-0 flex-[1_1_300px] flex-col gap-3.5 rounded-[22px] border bg-card px-[22px] py-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="flex min-w-0 items-center gap-1 text-[15px] font-bold">
+          <span className="truncate">{goal.name}</span>
+          <Button variant="ghost" size="icon" className="size-6 shrink-0 rounded-md text-muted-foreground" onClick={onEdit} aria-label={t("goals.edit")}>
+            <Pencil className="size-3" />
+          </Button>
+        </h2>
+        <span className="figures shrink-0 text-xs text-muted-foreground">
+          {account ? t("goals.from_account", { account: account.name }) : goal.target_date ? t("goals.until", { date: formatDate(goal.target_date) }) : t("goals.no_date")}
         </span>
-        <span className="grid min-w-0 flex-1 gap-0.5">
-          <h2 className="truncate text-lg font-extrabold">{goal.name}</h2>
-          <span className="text-sm text-muted-foreground">
-            {goal.target_date ? t("goals.until", { date: formatDate(goal.target_date) }) : t("goals.no_date")}
-          </span>
-        </span>
-        <Button variant="ghost" size="icon" onClick={onEdit} aria-label={t("goals.edit")}>
-          <Pencil />
-        </Button>
       </div>
-      <div className="grid gap-2">
-        <div className="flex items-baseline justify-between gap-3">
-          <span className="figures text-2xl font-extrabold">{formatMoney(progress.saved)}</span>
-          <span className="figures text-sm text-muted-foreground">{t("goals.of", { target: formatMoney(goal.target) })}</span>
-        </div>
-        <div className="h-2 overflow-hidden rounded-full bg-raised">
-          <div className="h-full rounded-full bg-primary" style={{ width: `${progress.share * 100}%` }} />
-        </div>
-        <span className="text-sm text-muted-foreground">
+      <div className="flex items-baseline justify-between gap-3">
+        <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+          <span className="figures text-[26px] leading-none font-extrabold tracking-[-0.03em]">{formatMoney(progress.saved, "EUR", { whole: true })}</span>
+          <span className="figures text-[13px] text-muted-foreground">{t("goals.of", { target: formatMoney(goal.target, "EUR", { whole: true }) })}</span>
+        </span>
+        <span className="figures text-[13px] font-extrabold">{formatPercent(progress.share)}</span>
+      </div>
+      <ProgressBar share={progress.share} color={account ? "var(--series-out)" : undefined} />
+      <div className="mt-auto flex min-h-9 items-center justify-between gap-3">
+        <span className="figures text-xs text-muted-foreground">
           {progress.left === 0
             ? t("goals.reached")
             : progress.perMonth !== null
-              ? t("goals.per_month", { amount: formatMoney(progress.perMonth) })
-              : t("goals.left", { amount: formatMoney(progress.left) })}
+              ? t("goals.per_month_short", { amount: formatMoney(progress.perMonth, "EUR", { whole: true }) })
+              : t("goals.left", { amount: formatMoney(progress.left, "EUR", { whole: true }) })}
         </span>
+        {account ? (
+          <span className="text-xs font-bold text-muted-foreground">{t("goals.automatic")}</span>
+        ) : (
+          <Button variant="outline" size="sm" onClick={onDeposit}>
+            {t("goals.deposit")}
+          </Button>
+        )}
       </div>
-      {account ? (
-        <span className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Landmark className="size-4" aria-hidden />
-          {t("goals.linked", { account: account.name })}
-        </span>
-      ) : (
-        <Button variant="outline" className="justify-self-start" onClick={onDeposit}>
-          <PiggyBank />
-          {t("goals.deposit")}
-        </Button>
-      )}
     </section>
   );
 }

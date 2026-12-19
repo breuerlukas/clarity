@@ -135,6 +135,7 @@ export interface TradeRepublicLink {
   synced_at: number | null;
   last_error: string | null;
   required_action?: string;
+  qr_payload?: string;
 }
 
 export interface InvestmentDraft {
@@ -226,6 +227,8 @@ export interface Connection {
   bank_name: string;
   bank_country: string;
   valid_until: number;
+  /** Kept by hand: no bank feeds it, so it has no consent and no sync. */
+  manual?: boolean;
   accounts: Account[];
 }
 
@@ -582,6 +585,8 @@ export const api = {
     get<{ link: TradeRepublicLink | null }>(`/investments/trade-republic/?space=${space}`),
   startTradeRepublicLogin: (space: string, phone: string, pin: string) =>
     post<{ link: TradeRepublicLink }>("/investments/trade-republic/login/", { space, phone, pin }),
+  startTradeRepublicQr: (space: string) =>
+    post<{ qr_payload: string }>("/investments/trade-republic/qr/", { space }),
   confirmTradeRepublic: (space: string, code: string) =>
     post<{ link: TradeRepublicLink }>("/investments/trade-republic/confirm/", { space, code }),
   syncTradeRepublic: (space: string) =>
@@ -609,6 +614,10 @@ export const api = {
   hideAccount: (id: string, hidden: boolean) => post("/accounts/hidden/", { id, hidden }),
   markSpending: (id: string, spending: boolean) =>
     post("/accounts/spending/", { id, spending }),
+  createManualAccount: (space: string, draft: { bank: string; name: string; balance: number; spending: boolean }) =>
+    post("/accounts/manual/create/", { space, ...draft, balance: String(draft.balance) }),
+  changeManualBalance: (id: string, balance: number) =>
+    post("/accounts/manual/balance/", { id, balance: String(balance) }),
   synchronize: () => post<{ started: boolean }>("/connections/sync/"),
   removeConnection: (id: string) => post("/connections/delete/", { id }),
   banks: (country: string) =>

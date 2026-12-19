@@ -25,9 +25,9 @@ export function SidebarNavigation({ groups }: { groups: NavGroup[] }) {
   return (
     <nav className="flex flex-col">
       {groups.map((group, index) => (
-        <div key={group.label ?? index} className="flex flex-col gap-px">
+        <div key={group.label ?? index} className="flex flex-col gap-0.5">
           {group.label && (
-            <span className="mx-2.5 mt-3.5 mb-1 text-xs font-bold text-label">
+            <span className={cn("px-3 pb-2 text-[11px] leading-[15px] font-bold tracking-[0.08em] text-label uppercase", index > 0 && "pt-[22px]")}>
               {group.label}
             </span>
           )}
@@ -41,8 +41,8 @@ export function SidebarNavigation({ groups }: { groups: NavGroup[] }) {
 }
 
 /**
- * Active: a soft green tint, a green icon drawn a little heavier and a
- * short bar at the left edge; the others keep a lighter line.
+ * Active: a dark green tint, white text, a green icon and a 3 px bar at
+ * the sidebar's left edge; the others stay muted.
  */
 function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
   const { isMobile, setOpenMobile } = useSidebar();
@@ -53,13 +53,13 @@ function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
       aria-current={active ? "page" : undefined}
       onClick={() => isMobile && setOpenMobile(false)}
       className={cn(
-        "relative flex h-[38px] items-center gap-[11px] rounded-[10px] px-2.5 text-sm transition-colors",
+        "relative flex items-center gap-3 rounded-[12px] px-3 py-[11px] text-sm leading-[19px] font-semibold transition-colors",
         active
-          ? "bg-brand/12 font-extrabold text-nav-active-text before:absolute before:inset-y-1.5 before:-left-3 before:w-1 before:rounded-r-full before:bg-brand"
+          ? "bg-nav-active text-nav-active-text before:absolute before:inset-y-[9px] before:-left-3.5 before:w-[3px] before:rounded-r-[3px] before:bg-brand"
           : "text-nav-text hover:bg-panel hover:text-foreground",
       )}
     >
-      <Icon size={18} strokeWidth={active ? 2.25 : 1.75} className={active ? "text-brand" : "text-nav-icon"} aria-hidden />
+      <Icon size={18} strokeWidth={1.8} className={active ? "text-brand" : undefined} aria-hidden />
       <span className="truncate">{item.title}</span>
     </Link>
   );

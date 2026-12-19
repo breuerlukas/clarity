@@ -89,7 +89,6 @@ export function demoInvestments(space: string, today: Date): InvestmentPosition[
   return [
     { id: "position-world", space, name: "iShares Core MSCI World", isin: "IE00B4L5Y983", quantity: 84.316, buy_price: 82.17, price: 104.52, price_date: day(0), created_at: created(540) },
     { id: "position-em", space, name: "Xtrackers MSCI Emerging Markets", isin: "IE00BTJRMP35", quantity: 61.2, buy_price: 49.8, price: 47.35, price_date: day(0), created_at: created(300) },
-    { id: "position-sap", space, name: "SAP", isin: "DE0007164600", quantity: 6, buy_price: 171.4, price: 236.9, price_date: day(0), created_at: created(150) },
   ];
 }
 

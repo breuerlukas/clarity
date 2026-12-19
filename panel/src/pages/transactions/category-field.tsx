@@ -4,8 +4,9 @@ import { Label } from "@/components/ui/label";
 import { pickableCategories } from "@/lib/categories";
 import type { Category, CategoryKind } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { SelectMenu } from "@/components/select-menu";
 
-/** A category picked from the native select, the fitting kind first. */
+/** A category picked from a list, the fitting kind first. */
 export function CategoryField({
   label,
   value,
@@ -26,18 +27,12 @@ export function CategoryField({
   return (
     <div className={cn("grid content-start gap-2", className)}>
       <Label htmlFor={id}>{label}</Label>
-      <select
+      <SelectMenu
         id={id}
         value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="h-12 rounded-2xl border-[1.5px] border-transparent bg-ground px-4 text-sm text-foreground outline-none focus-visible:border-primary"
-      >
-        {pickableCategories(categories.data ?? [], value, kind).map((category) => (
-          <option key={category.key} value={category.key}>
-            {look(category.key).label}
-          </option>
-        ))}
-      </select>
+        options={pickableCategories(categories.data ?? [], value, kind).map((category) => ({ value: category.key, label: look(category.key).label }))}
+        onChange={onChange}
+      />
     </div>
   );
 }

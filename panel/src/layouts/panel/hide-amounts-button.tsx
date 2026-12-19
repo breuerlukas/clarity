@@ -32,9 +32,9 @@ export function HideAmountsButton() {
       aria-label={label}
       aria-pressed={hidden}
       title={`${label} (Shift+H)`}
-      className="grid size-9 shrink-0 place-items-center rounded-[10px] text-muted-foreground transition-colors hover:bg-panel hover:text-foreground"
+      className="grid size-8 shrink-0 place-items-center rounded-[9px] text-muted-foreground transition-colors hover:bg-panel hover:text-foreground"
     >
-      {hidden ? <EyeOff size={18} aria-hidden /> : <Eye size={18} aria-hidden />}
+      {hidden ? <EyeOff size={18} strokeWidth={1.8} aria-hidden /> : <Eye size={18} strokeWidth={1.8} aria-hidden />}
     </button>
   );
 }

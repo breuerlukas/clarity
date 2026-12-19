@@ -109,10 +109,31 @@ function hourKey(time: number): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:00`;
 }
 
+export interface DepotChange {
+  amount: number;
+  /** Relative to the value at the start, 0 when there was none. */
+  share: number;
+}
+
+/**
+ * What the depot gained or lost between the first and the last point:
+ * the change of its value without the money put in meanwhile, so a
+ * purchase does not read as a gain.
+ */
+export function depotChange(points: DepotPoint[]): DepotChange {
+  const first = points[0];
+  const last = points.at(-1);
+  if (!first || !last) {
+    return { amount: 0, share: 0 };
+  }
+  const amount = cents(last.value - last.invested - (first.value - first.invested));
+  return { amount, share: first.value > 0 ? amount / first.value : 0 };
+}
+
 export type DepotRange = "1d" | "1w" | "1m" | "3m" | "1y" | "max";
 
 /** The points within the chosen range, counted back from the last one. */
-export function inRange(points: DepotPoint[], range: DepotRange): DepotPoint[] {
+export function inRange<Point extends { date: string }>(points: Point[], range: DepotRange): Point[] {
   const last = points.at(-1);
   if (!last || range === "max") {
     return points;

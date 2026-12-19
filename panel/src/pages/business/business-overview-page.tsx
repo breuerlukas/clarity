@@ -100,7 +100,7 @@ function RevenueFigures({ history }: { history: RevenuePoint[] }) {
     },
   ];
   return (
-    <section className="overflow-hidden rounded-3xl border bg-card">
+    <section className="overflow-hidden rounded-[22px] border bg-card">
       <dl className="-mr-px -mb-px grid grid-cols-2 lg:grid-cols-4">
         {figures.map((figure) => (
           <div key={figure.label} className="grid content-start gap-1 border-r border-b border-divider p-5 sm:p-6">

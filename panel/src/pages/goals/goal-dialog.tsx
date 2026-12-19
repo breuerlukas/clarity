@@ -13,6 +13,7 @@ import { api, ApiError, type Account, type SavingsGoal, type SavingsGoalDraft } 
 import { CATEGORY_ICONS } from "@/lib/category-icons";
 import { accountLabel } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { SelectMenu } from "@/components/select-menu";
 
 type Source = "manual" | "account";
 type GoalAccount = Account & { bank: string };
@@ -119,18 +120,12 @@ function GoalForm({ goal, accounts, onClose }: { goal: SavingsGoal | null; accou
       {source === "account" && (
         <div className="grid gap-2">
           <Label htmlFor={accountId}>{t("goals.account")}</Label>
-          <select
+          <SelectMenu
             id={accountId}
             value={account}
-            onChange={(event) => setAccount(event.target.value)}
-            className="h-12 rounded-2xl border-[1.5px] border-transparent bg-ground px-4 text-sm text-foreground outline-none focus-visible:border-primary"
-          >
-            {accounts.map((option) => (
-              <option key={option.id} value={option.id}>
-                {accountLabel(option.bank, option)}
-              </option>
-            ))}
-          </select>
+            options={accounts.map((option) => ({ value: option.id, label: accountLabel(option.bank, option) }))}
+            onChange={setAccount}
+          />
         </div>
       )}
       {error && <Notice>{t(`goals.errors.${error instanceof ApiError ? error.code : ""}`, { defaultValue: t("common.error") })}</Notice>}

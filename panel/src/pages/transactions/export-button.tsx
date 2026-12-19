@@ -10,8 +10,9 @@ import { transactionsCsv } from "@/lib/csv";
 const COLUMNS = ["date", "account", "counterparty", "purpose", "amount", "currency", "category"];
 
 /**
- * Downloads what the list shows as CSV. Built in the browser from the loaded
- * period, so it works in the demo and sends nothing anywhere.
+ * Downloads what the list shows as CSV, as an icon button in the page
+ * header. Built in the browser from the loaded period, so it works in the
+ * demo and sends nothing anywhere.
  */
 export function ExportButton({
   transactions,
@@ -45,9 +46,8 @@ export function ExportButton({
     URL.revokeObjectURL(link.href);
   };
   return (
-    <Button variant="outline" onClick={download} disabled={transactions.length === 0}>
+    <Button variant="outline" size="icon" onClick={download} disabled={transactions.length === 0} aria-label={t("transactions.export")} title={t("transactions.export")}>
       <Download />
-      {t("transactions.export")}
     </Button>
   );
 }

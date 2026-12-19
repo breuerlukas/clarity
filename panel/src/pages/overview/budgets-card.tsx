@@ -1,82 +1,56 @@
 import { useTranslation } from "react-i18next";
-import { Panel } from "@/components/panel";
-import { CategoryIcon } from "@/components/category-icon";
+import { Pencil } from "lucide-react";
+import { ProgressBar } from "@/components/panel";
+import { Button } from "@/components/ui/button";
 import { useCategoryLook } from "@/hooks/use-categories";
 import { useOpenSettings } from "@/layouts/settings/settings-dialog-context";
 import type { BudgetUsage } from "@/lib/budget";
 import { formatMoney } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
+const STATE_COLOR = { fine: "var(--brand)", close: "var(--warning)", over: "var(--negative)" };
+
 /**
- * Spent against the limit of every budgeted category in this pay cycle, as
- * a ring around the category's icon: a different shape from the one bar of
- * the spending room above, so that bar stays the thing to read first. What
- * is left leads; rings turn amber close to the limit and red beyond it.
+ * Spent against the limit of every budgeted category in this pay cycle,
+ * each as a thin bar with a tick where today lies in the cycle: a bar left
+ * of the tick is on track. What is left leads, with what that allows per
+ * day; bars turn orange close to the limit and fill red beyond it.
  */
-export function BudgetsCard({ usage }: { usage: BudgetUsage[] }) {
+export function BudgetsCard({ usage, progress, daysLeft }: { usage: BudgetUsage[]; progress: number; daysLeft: number }) {
   const { t } = useTranslation();
   const look = useCategoryLook();
   const openSettings = useOpenSettings();
   return (
-    <Panel
-      title={t("budgets.title")}
-      aside={
-        <button
-          type="button"
-          onClick={() => openSettings("categories")}
-          className="text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-        >
-          {t("budgets.manage")}
-        </button>
-      }
-    >
-      <ul className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
-        {usage.map((budget) => (
-          <li key={budget.category} className="flex items-center gap-3">
-            <BudgetRing usage={budget} />
-            <span className="grid min-w-0 gap-0.5">
-              <span className="truncate text-sm text-muted-foreground">{look(budget.category).label}</span>
-              <span className={cn("figures font-bold", budget.state === "over" && "text-negative")}>
-                {budget.state === "over"
-                  ? t("budgets.over", { amount: formatMoney(budget.spent - budget.limit) })
-                  : t("budgets.left", { amount: formatMoney(budget.limit - budget.spent) })}
+    <section className="flex min-w-0 flex-[1_1_360px] flex-col justify-between gap-3.5 rounded-[22px] border bg-card px-[22px] py-5">
+      <div className="flex items-baseline justify-between gap-3">
+        <h2 className="flex items-center gap-1 text-[15px] font-bold">
+          {t("budgets.title")}
+          <Button variant="ghost" size="icon" className="size-6 rounded-md text-muted-foreground" onClick={() => openSettings("categories")} aria-label={t("budgets.manage")}>
+            <Pencil className="size-3" />
+          </Button>
+        </h2>
+        <span className="flex items-center gap-1.5 text-[11px] text-faint">
+          <span className="h-2.5 w-0.5 bg-foreground" aria-hidden="true" />
+          {t("room.today_marker")}
+        </span>
+      </div>
+      {usage.map((budget) => {
+        const left = budget.limit - budget.spent;
+        return (
+          <div key={budget.category} className="grid gap-1.5">
+            <div className="flex justify-between gap-3 text-[13px] font-bold">
+              <span className="truncate">{look(budget.category).label}</span>
+              <span className={cn("figures shrink-0", budget.state === "over" && "text-negative", budget.state === "close" && "text-warning")}>
+                {budget.state === "over" ? t("budgets.over", { amount: formatMoney(-left, "EUR", { whole: true }) }) : t("budgets.left", { amount: formatMoney(left, "EUR", { whole: true }) })}
+                {budget.state !== "over" && daysLeft > 0 && left / daysLeft >= 1 && (
+                  <span className="font-semibold text-muted-foreground"> · {t("budgets.per_day", { amount: formatMoney(left / daysLeft, "EUR", { whole: true }) })}</span>
+                )}
               </span>
-              <span className="figures text-xs text-muted-foreground">
-                {t("budgets.of_limit", { spent: formatMoney(budget.spent), limit: formatMoney(budget.limit) })}
-              </span>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </Panel>
-  );
-}
-
-const RING_RADIUS = 20;
-const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
-
-function BudgetRing({ usage }: { usage: BudgetUsage }) {
-  const filled = Math.min(1, usage.share) * RING_LENGTH;
-  return (
-    <span className="relative grid size-12 shrink-0 place-items-center" aria-hidden="true">
-      <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90">
-        <circle cx="24" cy="24" r={RING_RADIUS} fill="none" strokeWidth="4" className="stroke-raised-strong" />
-        <circle
-          cx="24"
-          cy="24"
-          r={RING_RADIUS}
-          fill="none"
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeDasharray={`${filled} ${RING_LENGTH}`}
-          className={cn(
-            "stroke-primary transition-[stroke-dasharray] duration-500 motion-reduce:transition-none",
-            usage.state === "close" && "stroke-warning",
-            usage.state === "over" && "stroke-negative",
-          )}
-        />
-      </svg>
-      <CategoryIcon category={usage.category} className="size-8 ring-0" />
-    </span>
+            </div>
+            <ProgressBar share={budget.share} marker={progress} color={STATE_COLOR[budget.state]} full={budget.state === "over"} />
+          </div>
+        );
+      })}
+    </section>
   );
 }

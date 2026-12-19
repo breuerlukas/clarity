@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
-import { ChartColumnBig, Shapes, Store } from "lucide-react";
+import { ChartColumn, ChartPie, Store } from "lucide-react";
 import { ChartPanelSkeleton, FiguresSkeleton } from "@/components/skeletons";
 import { PageHeader } from "@/components/panel";
 import { PeriodPicker } from "@/components/period-picker";
@@ -19,7 +19,8 @@ type Tab = (typeof TABS)[number];
 
 /**
  * The longer view, split into tabs so each question gets its own page:
- * how money flows, where it goes by category, and to whom.
+ * how money flows, where it goes by category, and to whom. The period is
+ * picked in the page header and holds for every tab.
  */
 export function StatisticsPage() {
   const { t } = useTranslation();
@@ -47,17 +48,18 @@ export function StatisticsPage() {
       { replace: true },
     );
   return (
-    <>
-      <PageHeader title={t("nav.statistics")} />
-      {fromStartToToday.isError && <Notice className="mb-6">{t("common.error")}</Notice>}
+    <div className="flex flex-col gap-4">
+      <PageHeader title={t("nav.statistics")} flush>
+        <PeriodPicker period={period} kinds={["quarter", "year", "rolling", "custom", "all"]} onChange={setPeriod} />
+      </PageHeader>
+      {fromStartToToday.isError && <Notice>{t("common.error")}</Notice>}
       <Tabs value={tab} onValueChange={setTab}>
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex">
           <TabsList>
-            <TabsTrigger value="overview"><ChartColumnBig />{t("statistics.tab_overview")}</TabsTrigger>
-            <TabsTrigger value="categories"><Shapes />{t("statistics.tab_categories")}</TabsTrigger>
+            <TabsTrigger value="overview"><ChartColumn />{t("statistics.tab_overview")}</TabsTrigger>
+            <TabsTrigger value="categories"><ChartPie />{t("statistics.tab_categories")}</TabsTrigger>
             <TabsTrigger value="counterparties"><Store />{t("statistics.tab_counterparties")}</TabsTrigger>
           </TabsList>
-          <PeriodPicker period={period} kinds={["quarter", "year", "rolling", "custom", "all"]} onChange={setPeriod} />
         </div>
         {fromStartToToday.data ? (
           <>
@@ -76,19 +78,19 @@ export function StatisticsPage() {
               <CategoriesTab transactions={inPeriod} months={months} />
             </TabsContent>
             <TabsContent value="counterparties">
-              <CounterpartiesTab transactions={inPeriod} payments={recurring.data} />
+              <CounterpartiesTab transactions={inPeriod} months={months} payments={recurring.data} />
             </TabsContent>
           </>
         ) : (
-          <div className="mt-6 grid gap-6">
+          <div className="mt-4 grid gap-4">
             <FiguresSkeleton />
-            <div className="grid gap-6 xl:grid-cols-2">
+            <div className="grid gap-4 xl:grid-cols-2">
               <ChartPanelSkeleton height={300} />
               <ChartPanelSkeleton height={300} />
             </div>
           </div>
         )}
       </Tabs>
-    </>
+    </div>
   );
 }

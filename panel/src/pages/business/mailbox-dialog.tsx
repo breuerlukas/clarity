@@ -17,6 +17,7 @@ import { Notice } from "@/components/notice";
 import { useSpace } from "@/hooks/use-space";
 import { api, type Mailbox, type MailboxDraft, type MailSecurity } from "@/lib/api";
 import { invoiceError } from "@/lib/invoices";
+import { SelectMenu } from "@/components/select-menu";
 
 const DEFAULT_PORT: Record<MailSecurity, number> = { SSL: 993, STARTTLS: 143 };
 
@@ -150,15 +151,15 @@ function MailboxForm({ mailbox, onDone }: { mailbox: Mailbox | null; onDone: () 
           />
           <div className="grid content-start gap-2">
             <Label htmlFor={securityId}>{t("invoices.security")}</Label>
-            <select
+            <SelectMenu<MailSecurity>
               id={securityId}
               value={form.security}
-              onChange={(event) => setSecurity(event.target.value as MailSecurity)}
-              className="h-12 rounded-2xl border-[1.5px] border-transparent bg-ground px-4 text-sm text-foreground outline-none focus-visible:border-primary"
-            >
-              <option value="SSL">SSL/TLS</option>
-              <option value="STARTTLS">STARTTLS</option>
-            </select>
+              options={[
+                { value: "SSL", label: "SSL/TLS" },
+                { value: "STARTTLS", label: "STARTTLS" },
+              ]}
+              onChange={setSecurity}
+            />
           </div>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
