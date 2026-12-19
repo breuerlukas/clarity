@@ -3,7 +3,9 @@
 name: clarity
 services:
   postgres:
-    image: postgres:19
+    # Stays on one major version: a newer one refuses the old data directory
+    # and needs a dump and restore first, see docs/postgres-upgrade.md.
+    image: postgres:18
     restart: unless-stopped
     environment:
       POSTGRES_DB: clarity
