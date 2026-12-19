@@ -1,3 +1,5 @@
+import type { NewPasskey, PasskeySignature } from "@/lib/passkey";
+
 export class ApiError extends Error {
   readonly status: number;
   readonly code?: number;
@@ -458,6 +460,14 @@ export interface Bank {
   maximum_consent_validity: number;
 }
 
+export interface Passkey {
+  id: string;
+  platform: string;
+  browser: string;
+  mobile: boolean;
+  created_at: number;
+}
+
 export interface OwnerSession {
   id: string;
   ip_address: string;
@@ -500,6 +510,12 @@ export const api = {
     post("/setup/confirm/", { setup_code: setupCode, code }),
   login: (name: string, password: string, code: string) =>
     post("/login/", { name, password, code }),
+  passkeyChallenge: () => post<{ challenge: string }>("/login/passkey/challenge/"),
+  loginWithPasskey: (signature: PasskeySignature) => post("/login/passkey/", { ...signature }),
+  passkeys: () => get<{ passkeys: Passkey[] }>("/passkeys/"),
+  createPasskey: (passkey: NewPasskey, password: string) =>
+    post("/passkeys/create/", { ...passkey, password }),
+  deletePasskey: (id: string) => post("/passkeys/delete/", { id }),
   logout: () => post("/logout/"),
   session: () => get<{ name: string }>("/session/"),
   rename: (name: string) => post("/account/name/", { name }),

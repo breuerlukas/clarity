@@ -27,7 +27,9 @@ final class PublicEndpointTest {
     "POST /setup/check/",
     "POST /setup/",
     "POST /setup/confirm/",
-    "POST /login/");
+    "POST /login/",
+    "POST /login/passkey/challenge/",
+    "POST /login/passkey/");
 
   @Test
   void onlySetupAndLoginArePublic() {
