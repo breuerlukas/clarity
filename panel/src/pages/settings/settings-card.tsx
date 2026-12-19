@@ -45,7 +45,7 @@ export function SettingRow({
         <b className="block text-[15px] font-bold">{label}</b>
         {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
       </span>
-      <div className="flex shrink-0 flex-wrap items-center gap-2">{children}</div>
+      <div className="flex shrink-0 flex-wrap items-center gap-2 max-sm:has-[>form]:w-full">{children}</div>
     </div>
   );
 }
