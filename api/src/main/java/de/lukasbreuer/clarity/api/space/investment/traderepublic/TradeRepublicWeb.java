@@ -52,6 +52,26 @@ public final class TradeRepublicWeb {
       cookies);
   }
 
+  /**
+   * @return The challenge with its id and what the QR code has to encode
+   */
+  public JSONObject startQrLogin(
+    String deviceId, TradeRepublicCookies cookies
+  ) {
+    return send(request(LOGIN + "/qr-challenges")
+      .POST(HttpRequest.BodyPublishers.noBody()), deviceId, cookies);
+  }
+
+  /**
+   * @return The challenge, carrying a processId once the code was scanned
+   */
+  public JSONObject qrChallenge(
+    String challengeId, String deviceId, TradeRepublicCookies cookies
+  ) {
+    return send(request(LOGIN + "/qr-challenges/" + challengeId).GET(),
+      deviceId, cookies);
+  }
+
   public void verifyCode(
     String processId, String code, String deviceId,
     TradeRepublicCookies cookies

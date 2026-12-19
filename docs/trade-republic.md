@@ -15,12 +15,31 @@ starts a process, the owner confirms it in the app (or types a code when
 stays logged in. The PIN only passes through and is never stored; the
 session cookies are kept encrypted with `SecretBox`.
 
+The panel offers the QR login first, which needs neither phone nor PIN:
+`POST .../login/qr-challenges` without a body answers `challengeId` and
+`qrCodePayload`, the text the QR code encodes. The owner scans it with the
+phone's camera (the app has no scanner) and approves in the app. Polling
+`GET .../qr-challenges/{id}` returns a renewed `qrCodePayload` while
+waiting and a `processId` once scanned; from then on it is the same
+process as above. A scanned challenge is single-use (409
+`ALREADY_PROCESSED`), a lapsed one answers 404; both mean starting over.
+The QR login ends after the same 24 hours as the one with phone and PIN.
+This flow follows the open-source project Sure and has not been run
+against a real account from Clarity yet.
+
 ## Session
 
 The web session lapses after about five minutes unless refreshed, so the
 api refreshes every link every four minutes (`GET /api/v1/auth/web/session`).
-How long Trade Republic lets a refreshed session live is not documented;
-when it ends, the link turns `EXPIRED` and the owner logs in again.
+Refreshing renews only the short `tr_session` cookie. The `tr_refresh`
+cookie is a JWT that ends 24 hours after the login and is never rotated, so
+the link turns `EXPIRED` about once a day and the owner logs in again. No
+web request is known to extend it; only the app login (device reset) lasts,
+and that logs the phone out.
+
+A 403 with `WAF_TOKEN_REQUIRED` or `MISSING_REQUIRED_HEADER` is the bot
+protection, not an ended session: it counts as `BLOCKED` and keeps the
+cookies, otherwise one blocked call would end the link hours early.
 
 ## Reading the depot
 

@@ -22,8 +22,7 @@ public final class TradeRepublicLogin {
 
   public TradeRepublicLink start(UUID spaceId, String phone, String pin) {
     var link = linkRepository.findById(spaceId).join()
-      .orElseGet(() -> TradeRepublicLink.create(spaceId,
-        UUID.randomUUID().toString(), "PENDING", null, null, null, null));
+      .orElseGet(() -> TradeRepublicLink.pending(spaceId));
     var cookies = TradeRepublicCookies.empty();
     var processId = web.startLogin(phone, pin, link.deviceId(), cookies);
     link.startLogin(processId, sessions.seal(cookies));
