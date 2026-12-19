@@ -50,6 +50,19 @@ export function formatMonth(month: string): string {
   }).format(new Date(year, index - 1, 1));
 }
 
+/** "Dezember" for a month, without its year. */
+export function formatMonthName(month: string): string {
+  const [year, index] = month.split("-").map(Number);
+  return new Intl.DateTimeFormat(locale(), { month: "long" }).format(new Date(year, index - 1, 1));
+}
+
+/** "19. November" for a day of a month; a day the month lacks is its last. */
+export function formatDayOfMonth(month: string, day: number): string {
+  const [year, index] = month.split("-").map(Number);
+  const last = new Date(year, index, 0).getDate();
+  return new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long" }).format(new Date(year, index - 1, Math.min(day, last)));
+}
+
 export function formatDay(date: string): string {
   return new Intl.DateTimeFormat(locale(), {
     weekday: "short",

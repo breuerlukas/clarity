@@ -171,7 +171,12 @@
     "empty_upcoming": "Clarity finds fixed costs and subscriptions on its own.",
     "due_soon": "Due soon",
     "all_accounts": "All accounts",
-    "worth": "Net worth"
+    "worth": "Net worth",
+    "spent_in": "Spent in {{month}}",
+    "pace_less": "{{amount}} less than on {{day}}",
+    "pace_more": "{{amount}} more than on {{day}}",
+    "month_total": "{{month}} in total",
+    "pace_label": "This month's spending day by day against the month before"
   },
   "transactions": {
     "title": "Transactions",

@@ -4,20 +4,19 @@ import { HeroSkeleton } from "@/components/skeletons";
 import { PageHeader } from "@/components/panel";
 import { SyncButton } from "@/components/sync-button";
 import { useCashWallet } from "@/hooks/use-cash";
-import { useBudgets } from "@/hooks/use-categories";
 import { useConnections, useHistory, useRecurringPayments } from "@/hooks/use-finances";
 import { useGoals } from "@/hooks/use-goals";
 import { useInvestments } from "@/hooks/use-investments";
 import { useSpace, useSpacePath } from "@/hooks/use-space";
-import { budgetUsage, cashAccount, monthlyBudget, spendingRoom } from "@/lib/budget";
+import { useSpendingRoom } from "@/hooks/use-spending-room";
+import { monthlyBudget } from "@/lib/budget";
 import { isoDate } from "@/lib/dates";
-import { setAsideForGoals } from "@/lib/goals";
 import { formatLongDay, formatMoney } from "@/lib/format";
 import { depotPerformance } from "@/lib/investments";
 import { cancellationReminders, total } from "@/lib/overview";
 import { CancelReminder } from "@/pages/overview/cancel-reminder";
 import { SpendingRoomCard } from "@/pages/overview/spending-room-card";
-import { BudgetsCard } from "@/pages/overview/budgets-card";
+import { MonthPaceCard } from "@/pages/overview/month-pace-card";
 import { InvestmentsCard } from "@/pages/overview/investments-card";
 import { GoalsStrip } from "@/pages/overview/goals-strip";
 import { ActivityCard } from "@/pages/overview/activity-card";
@@ -30,7 +29,8 @@ import { EmptyOverview } from "@/pages/overview/empty-overview";
  * Top to bottom: what needs acting on; what is free until payday next to
  * the depot as equals; the accounts across the page, their course beside
  * the list of them; the latest bookings next to what is due soon; the
- * budgets next to a small activity map; and the savings goals. The
+ * month's spending against the month before next to a small activity map;
+ * and the savings goals. The
  * header carries the date and everything owned as one small number.
  */
 export function OverviewPage() {
@@ -39,21 +39,15 @@ export function OverviewPage() {
   const recurring = useRecurringPayments();
   const history = useHistory();
   const cash = useCashWallet();
-  const budgets = useBudgets();
   const goals = useGoals();
   const investments = useInvestments();
   const path = useSpacePath();
   const space = useSpace();
+  const { everyday, room } = useSpendingRoom();
   if (connections.data?.length === 0) {
     return <EmptyOverview />;
   }
   const accounts = connections.data?.flatMap((connection) => connection.accounts);
-  const everyday = accounts && cash.data ? [...accounts, cashAccount(cash.data, t("cash.title"))] : null;
-  const room =
-    everyday && recurring.data && history.data && goals.data
-      ? spendingRoom(everyday, recurring.data, history.data, new Date(), setAsideForGoals(goals.data, everyday))
-      : null;
-  const usage = room && history.data && budgets.data?.length ? budgetUsage(budgets.data, history.data, room.cycleStart) : null;
   const today = isoDate(new Date());
   const reminders = cancellationReminders(recurring.data ?? [], today);
   const positions = investments.data?.positions ?? [];
@@ -93,8 +87,8 @@ export function OverviewPage() {
         <UpcomingPayments payments={recurring.data} payday={room?.payday} />
       </div>
       <div className="flex flex-wrap gap-4">
-        {usage && room && <BudgetsCard usage={usage} progress={room.progress} daysLeft={room.daysLeft} />}
-        <ActivityCard transactions={history.data} weeks={usage ? 26 : 52} />
+        <MonthPaceCard transactions={history.data} today={today} />
+        <ActivityCard transactions={history.data} />
       </div>
       {goals.data && everyday && goals.data.length > 0 && <GoalsStrip goals={goals.data} accounts={everyday} today={today} to={path("/goals")} />}
     </div>
