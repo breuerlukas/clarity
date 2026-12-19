@@ -19,7 +19,8 @@ import java.util.UUID;
 /**
  * An ETF or share the owner holds in a space: how many units, what one cost
  * on average and what one is worth now. Brokers offer no read access through
- * PSD2, so the owner keeps the position and its price up to date; the panel
+ * PSD2, so the owner keeps the position up to date, by hand or through
+ * Trade Republic; with an ISIN its price follows public quotes. The panel
  * works out value and gain. The depot is not everyday money and stays out
  * of the spending room.
  */
@@ -66,6 +67,15 @@ public final class InvestmentPosition {
     this.quantity = quantity;
     this.buyPrice = buyPrice;
     this.price = price;
+  }
+
+  /**
+   * A fetched price with the trading day it is from, which may lie before
+   * today on a weekend.
+   */
+  public void quote(BigDecimal price, LocalDate date) {
+    this.price = price;
+    this.priceDate = date;
   }
 
   public Map<String, Object> information() {
