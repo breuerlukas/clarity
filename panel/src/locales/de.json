@@ -147,7 +147,9 @@
     "continue": "Weiter",
     "code_title": "Code eingeben",
     "code_intro": "Anmeldung als {{name}}. Gib die 6 Ziffern aus deiner Authenticator-App ein.",
-    "back": "Zurück"
+    "back": "Zurück",
+    "passkey": "Mit Fingerabdruck anmelden",
+    "passkey_failed": "Anmeldung per Fingerabdruck fehlgeschlagen."
   },
   "overview": {
     "categories": "Wohin das Geld ging",
@@ -339,7 +341,7 @@
     "section_security": "Sicherheit",
     "description_appearance": "Sprache und Darstellung",
     "description_account": "Name und Passwort",
-    "description_security": "Zwei-Faktor und Sitzungen",
+    "description_security": "Zwei-Faktor, Fingerabdruck und Sitzungen",
     "language": "Sprache",
     "language_hint": "Nur in diesem Browser",
     "theme": "Darstellung",
@@ -378,7 +380,22 @@
     "section_categories": "Kategorien",
     "description_categories": "Namen, Symbole und Stichwörter",
     "section_notifications": "Benachrichtigungen",
-    "description_notifications": "Mails zu deinen Konten"
+    "description_notifications": "Mails zu deinen Konten",
+    "passkey": "Fingerabdruck",
+    "passkey_hint": "Ohne Passwort und Code anmelden",
+    "passkey_unsupported": "Braucht HTTPS und ein Gerät mit Sensor",
+    "passkey_add": "Gerät hinzufügen",
+    "passkey_password": "Aktuelles Passwort",
+    "passkey_confirm": "Fingerabdruck einrichten",
+    "passkey_added": "Hinzugefügt {{time}}",
+    "passkey_remove": "Entfernen",
+    "passkey_errors": {
+      "1000": "Das Passwort stimmt nicht.",
+      "1001": "Zu viele Versuche. Warte 15 Minuten.",
+      "1010": "Dieses Gerät liefert keinen passenden Schlüssel.",
+      "1011": "Diesen Fingerabdruck gibt es nicht mehr.",
+      "9000": "In der Demo nicht möglich."
+    }
   },
   "notifications": {
     "enabled": "Benachrichtigungen senden",

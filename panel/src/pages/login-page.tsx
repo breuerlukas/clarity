@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Navigate, useLocation, useNavigate, type Location } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -11,11 +11,14 @@ import { Splash } from "@/components/splash";
 import { Button } from "@/components/ui/button";
 import { useSession, useSetupStatus } from "@/hooks/use-session";
 import { api, ApiError } from "@/lib/api";
+import { hasRememberedPasskey, isCancelled, passkeysSupported, rememberPasskey, signWithPasskey } from "@/lib/passkey";
+import { Fingerprint } from "lucide-react";
 
 /**
  * Sign-in in two steps: name and password first, then the code. The api
  * still checks all three in one request, so a wrong password only shows
- * after the code; that keeps the server free of half-signed-in state.
+ * after the code; that keeps the server free of half-signed-in state. A
+ * device with a passkey can skip all of it with the fingerprint.
  */
 export function LoginPage() {
   const { t } = useTranslation();
@@ -36,6 +39,14 @@ export function LoginPage() {
       navigate(from ? `${from.pathname}${from.search}` : "/", { replace: true });
     },
     onError: () => setCode(""),
+  });
+  const passkey = useMutation({
+    mutationFn: async () => api.loginWithPasskey(await signWithPasskey((await api.passkeyChallenge()).challenge)),
+    onSuccess: async () => {
+      rememberPasskey(true);
+      await queryClient.invalidateQueries({ queryKey: ["session"] });
+      navigate(from ? `${from.pathname}${from.search}` : "/", { replace: true });
+    },
   });
   if (setup.isPending || session.isPending) {
     return <Splash />;
@@ -68,6 +79,9 @@ export function LoginPage() {
           onNameChange={setName}
           onPasswordChange={setPassword}
           onContinue={() => setStep(2)}
+          passkey={passkeysSupported() && (
+            <PasskeyLogin pending={passkey.isPending} error={passkey.error} onStart={() => passkey.mutate()} />
+          )}
         />
       ) : (
         <CodeStep
@@ -90,12 +104,14 @@ function CredentialsStep({
   onNameChange,
   onPasswordChange,
   onContinue,
+  passkey,
 }: {
   name: string;
   password: string;
   onNameChange: (name: string) => void;
   onPasswordChange: (password: string) => void;
   onContinue: () => void;
+  passkey: ReactNode;
 }) {
   const { t } = useTranslation();
   const submit = (event: FormEvent) => {
@@ -105,6 +121,7 @@ function CredentialsStep({
   return (
     <form onSubmit={submit} className="grid gap-6">
       <AuthHeading title={t("login.title")} />
+      {hasRememberedPasskey() && passkey}
       <Field
         label={t("login.name")}
         value={name}
@@ -124,7 +141,29 @@ function CredentialsStep({
       <Button type="submit" size="lg">
         {t("login.continue")}
       </Button>
+      {!hasRememberedPasskey() && passkey}
     </form>
+  );
+}
+
+/**
+ * The fingerprint button, above the fields on a device that already holds
+ * a passkey and below them elsewhere. A wrong passkey answers like a wrong
+ * password; a closed prompt says nothing.
+ */
+function PasskeyLogin({ pending, error, onStart }: { pending: boolean; error: Error | null; onStart: () => void }) {
+  const { t } = useTranslation();
+  const errorCode = error instanceof ApiError ? error.code : undefined;
+  return (
+    <div className="grid gap-3">
+      {error && !isCancelled(error) && (
+        <Notice>{t(`login.errors.${errorCode}`, { defaultValue: t("login.passkey_failed") })}</Notice>
+      )}
+      <Button type="button" size="lg" variant="outline" loading={pending} onClick={onStart}>
+        <Fingerprint />
+        {t("login.passkey")}
+      </Button>
+    </div>
   );
 }
 
