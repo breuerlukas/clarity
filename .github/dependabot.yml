@@ -38,6 +38,11 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    ignore:
+      # A new major Postgres can't start on the data of the old one, so the
+      # bump is made by hand together with docs/postgres-upgrade.md.
+      - dependency-name: postgres
+        update-types: [ "version-update:semver-major" ]
 
   - package-ecosystem: github-actions
     directory: /

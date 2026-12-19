@@ -115,6 +115,7 @@ restart with `docker compose up -d`. On the phone, open the address and choose
 | Back up | `docker compose exec postgres pg_dump -U clarity clarity > clarity.sql` |
 | Restore | `docker compose exec -T postgres psql -U clarity clarity < clarity.sql` |
 | Logs | `docker compose logs -f api` |
+| Newer Postgres | by hand, see [docs/postgres-upgrade.md](docs/postgres-upgrade.md) |
 
 Backups contain all your transactions and invoices. Keep them as safe as your
 bank statements, ideally encrypted. Mailbox passwords are encrypted with the
