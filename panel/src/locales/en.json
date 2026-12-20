@@ -147,7 +147,9 @@
     "continue": "Continue",
     "code_title": "Enter your code",
     "code_intro": "Signing in as {{name}}. Enter the 6 digits from your authenticator app.",
-    "back": "Back"
+    "back": "Back",
+    "passkey": "Sign in with fingerprint",
+    "passkey_failed": "Fingerprint sign-in failed."
   },
   "overview": {
     "categories": "Where the money went",
@@ -339,7 +341,7 @@
     "section_security": "Security",
     "description_appearance": "Language and appearance",
     "description_account": "Name and password",
-    "description_security": "Two-factor and sessions",
+    "description_security": "Two-factor, fingerprint and sessions",
     "language": "Language",
     "language_hint": "This browser only",
     "theme": "Appearance",
@@ -378,7 +380,22 @@
     "section_categories": "Categories",
     "description_categories": "Names, icons and keywords",
     "section_notifications": "Notifications",
-    "description_notifications": "Mails about your accounts"
+    "description_notifications": "Mails about your accounts",
+    "passkey": "Fingerprint",
+    "passkey_hint": "Sign in without password and code",
+    "passkey_unsupported": "Needs HTTPS and a device with a sensor",
+    "passkey_add": "Add device",
+    "passkey_password": "Current password",
+    "passkey_confirm": "Set up fingerprint",
+    "passkey_added": "Added {{time}}",
+    "passkey_remove": "Remove",
+    "passkey_errors": {
+      "1000": "The password is wrong.",
+      "1001": "Too many attempts. Wait 15 minutes.",
+      "1010": "This device offers no usable key.",
+      "1011": "This fingerprint no longer exists.",
+      "9000": "Not available in the demo."
+    }
   },
   "notifications": {
     "enabled": "Send notifications",

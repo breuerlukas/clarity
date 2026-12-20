@@ -86,6 +86,13 @@ export async function handleDemoRequest(
       return ok({ settings: notifications });
     case "POST /notifications/test/":
       throw new ApiError(400, DEMO_ONLY);
+    case "GET /passkeys/":
+      return ok({ passkeys: [] });
+    case "POST /login/passkey/challenge/":
+    case "POST /passkeys/create/":
+      throw new ApiError(400, DEMO_ONLY);
+    case "POST /passkeys/delete/":
+      return ok();
     case "GET /sessions/":
       return ok({ sessions });
     case "POST /sessions/close/":

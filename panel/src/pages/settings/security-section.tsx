@@ -6,9 +6,13 @@ import { Notice } from "@/components/notice";
 import { LedgerSkeleton } from "@/components/ledger";
 import { api, type OwnerSession } from "@/lib/api";
 import { formatRelative } from "@/lib/format";
+import { PasskeyRows } from "@/pages/settings/passkey-rows";
 import { SettingRow, SettingsSection } from "@/pages/settings/settings-card";
 
-/** Every place the owner is signed in, each with its own way out. */
+/**
+ * Two-factor state, the devices that sign in by fingerprint, and every
+ * place the owner is signed in, each with its own way out.
+ */
 export function SecuritySection() {
   const { t } = useTranslation();
   const queryClient = useQueryClient();
@@ -32,6 +36,7 @@ export function SecuritySection() {
           {t("settings.two_factor_active")}
         </span>
       </SettingRow>
+      <PasskeyRows />
       <SettingRow label={t("settings.sessions")} hint={t("settings.sessions_hint")}>
         <Button
           variant="outline"
