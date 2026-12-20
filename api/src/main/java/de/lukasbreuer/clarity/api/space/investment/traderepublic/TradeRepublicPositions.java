@@ -15,10 +15,15 @@ import java.util.stream.Collectors;
 
 /**
  * Writes Trade Republic's holdings into the space's positions, matched by
- * ISIN: known positions get units, buy price and price, new ones are added
- * and every price lands in the history, together with the earlier
- * prices Trade Republic knows. Positions Trade Republic no longer
+ * ISIN: known positions get units and buy price, new ones are added with
+ * Trade Republic's price, together with the earlier prices it knows.
+ * Known positions keep their price, which QuoteSync takes from Lang &
+ * Schwarz with the trading day it is from: Trade Republic's ticker carries
+ * no such day and differs by the spread, so stamping it with today made a
+ * closed weekend look like a loss. Positions Trade Republic no longer
  * reports are left alone, since the owner may keep them by hand.
+ * ponytail: an instrument Lang & Schwarz does not list keeps the price it
+ * was added with; date the ticker's price if such a position shows up.
  */
 @Component
 @RequiredArgsConstructor
@@ -54,7 +59,7 @@ public final class TradeRepublicPositions {
         holding.buyPrice(), holding.price(), LocalDate.now(),
         System.currentTimeMillis()));
     position.edit(position.name(), holding.isin(), holding.quantity(),
-      holding.buyPrice(), holding.price(), LocalDate.now());
+      holding.buyPrice(), position.price(), LocalDate.now());
     return position;
   }
 }
