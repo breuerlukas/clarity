@@ -64,7 +64,7 @@ export function CategoriesTab({
               >
                 <span className="size-2 shrink-0 rounded-[2px]" style={{ backgroundColor: rankColor(index) }} aria-hidden="true" />
                 <span className="min-w-0 flex-1 truncate text-sm font-bold">{look(row.category).label}</span>
-                <span className="figures w-10 shrink-0 text-right text-xs font-bold text-muted-foreground">{formatPercent(row.total / spending)}</span>
+                <span className="figures w-14 shrink-0 text-right text-xs font-bold text-muted-foreground">{formatPercent(row.total / spending)}</span>
                 <span className="figures w-[100px] shrink-0 text-right text-sm font-extrabold">{formatMoney(row.total)}</span>
               </button>
             </li>

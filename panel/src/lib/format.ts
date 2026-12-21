@@ -29,7 +29,8 @@ export function formatPercent(share: number): string {
   return withMinus(
     new Intl.NumberFormat(locale(), {
       style: "percent",
-      maximumFractionDigits: 0,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
     }).format(share),
   );
 }
