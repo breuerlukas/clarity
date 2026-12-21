@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { AreaLine } from "@/components/charts/area-line";
+import { DepotChart } from "@/components/charts/depot-chart";
 import { Chip } from "@/components/panel";
 import type { InvestmentPosition, InvestmentPrice } from "@/lib/api";
 import { isoDate } from "@/lib/dates";
@@ -13,7 +13,8 @@ const POSITIONS = 3;
 /**
  * The depot on the overview, on a par with the money until payday: its
  * value, the gain, the course of the last year and how the largest
- * positions fare.
+ * positions fare. Hovering the course shows the figures of that day, as on
+ * the depot page.
  */
 export function InvestmentsCard({ positions, prices, viewAll }: { positions: InvestmentPosition[]; prices: InvestmentPrice[]; viewAll: string }) {
   const { t } = useTranslation();
@@ -33,7 +34,9 @@ export function InvestmentsCard({ positions, prices, viewAll }: { positions: Inv
           {formatMoney(depot.gain, "EUR", { signed: true })} ({formatPercent(Math.abs(depot.share))})
         </Chip>
       </div>
-      <AreaLine values={curve.map((point) => point.value)} label={t("investments.chart_label")} className="mt-auto block h-[84px] w-full" />
+      <div className="mt-auto">
+        <DepotChart points={curve} height={84} />
+      </div>
       <div className="flex gap-3 border-t border-divider pt-3">
         {holdings(positions).slice(0, POSITIONS).map(({ position, performance }) => (
           <div key={position.id} className="grid min-w-0 flex-1 gap-0.5">
