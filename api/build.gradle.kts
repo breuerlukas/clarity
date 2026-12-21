@@ -5,7 +5,7 @@
  */
 buildscript {
   dependencies {
-    classpath(platform("tools.jackson:jackson-bom:3.3.0"))
+    classpath(platform("tools.jackson:jackson-bom:3.3.1"))
     constraints {
       classpath("org.apache.commons:commons-lang3:3.22.0")
     }
@@ -34,7 +34,7 @@ dependencies {
   testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
   testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
   testImplementation("org.springframework:spring-test:7.1.0")
-  testImplementation("com.icegreen:greenmail:2.1.17")
+  testImplementation("com.icegreen:greenmail:2.1.18")
 
   implementation("com.google.guava:guava:33.8.0-jre")
 
@@ -76,7 +76,7 @@ dependencies {
    * platform lifts every Jackson module to the same fixed patch release;
    * drop it once Spring Boot brings 3.1.7 or later on its own.
    */
-  implementation(platform("tools.jackson:jackson-bom:3.3.0"))
+  implementation(platform("tools.jackson:jackson-bom:3.3.1"))
 
   constraints {
     /*
