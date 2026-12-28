@@ -15,7 +15,7 @@ buildscript {
 plugins {
   id("java")
   id("checkstyle")
-  id("org.springframework.boot") version "4.2.0"
+  id("org.springframework.boot") version "4.2.1"
   id("io.freefair.lombok") version "9.8.3"
   id("com.github.spotbugs") version "6.5.15"
 }
@@ -33,7 +33,7 @@ dependencies {
   testImplementation(platform("org.junit:junit-bom:6.1.3"))
   testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
   testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
-  testImplementation("org.springframework:spring-test:7.1.0")
+  testImplementation("org.springframework:spring-test:7.1.1")
   testImplementation("com.icegreen:greenmail:2.1.18")
 
   implementation("com.google.guava:guava:33.8.0-jre")
@@ -51,8 +51,8 @@ dependencies {
   implementation("org.postgresql:postgresql:42.7.15")
   implementation("org.hibernate.orm:hibernate-core:7.4.18.Final")
 
-  implementation("org.springframework.boot:spring-boot-starter-web:4.2.0")
-  implementation("org.springframework.boot:spring-boot-starter-data-jpa:4.2.0")
+  implementation("org.springframework.boot:spring-boot-starter-web:4.2.1")
+  implementation("org.springframework.boot:spring-boot-starter-data-jpa:4.2.1")
 
   implementation("de.mkammerer:argon2-jvm:2.12")
 
