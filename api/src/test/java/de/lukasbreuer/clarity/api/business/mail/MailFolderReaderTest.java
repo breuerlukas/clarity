@@ -27,6 +27,7 @@ import java.util.concurrent.CompletableFuture;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /**
  * Reads from a real IMAP server running in memory.
@@ -77,6 +78,48 @@ final class MailFolderReaderTest {
     var messages = Arrays.asList(inbox.getMessages());
     assertFalse(messages.stream().anyMatch(this::isSeen));
     inbox.close(false);
+  }
+
+  /**
+   * An attachment can be built to exhaust the memory or the stack.
+   */
+  @Test
+  void movesPastMailThatCannotBeRead() throws Exception {
+    deliver("Rechnung 1");
+    deliver("Bombe");
+    deliver("Rechnung 3");
+    assertEquals(List.of("Rechnung 1", "Rechnung 3"),
+      readFailingAt("Bombe", new StackOverflowError()));
+    assertEquals(List.of(), read());
+  }
+
+  /**
+   * As when the api is stopped in the middle of a check.
+   */
+  @Test
+  void resumesBehindLastMailOfInterruptedRead() throws Exception {
+    deliver("Rechnung 1");
+    deliver("Rechnung 2");
+    deliver("Rechnung 3");
+    assertThrows(InternalError.class,
+      () -> readFailingAt("Rechnung 2", new InternalError()));
+    assertEquals(List.of("Rechnung 2", "Rechnung 3"), read());
+  }
+
+  private List<String> readFailingAt(String subject, Error failure)
+    throws Exception {
+    var subjects = new ArrayList<String>();
+    reader.read(store, mailbox, "INBOX", mail ->
+      subjects.add(failUnless(!mail.subject().equals(subject), failure,
+        mail.subject())));
+    return subjects;
+  }
+
+  private String failUnless(boolean readable, Error failure, String subject) {
+    if (!readable) {
+      throw failure;
+    }
+    return subject;
   }
 
   private boolean isSeen(Message message) {

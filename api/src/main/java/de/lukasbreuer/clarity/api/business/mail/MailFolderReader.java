@@ -11,9 +11,6 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
@@ -21,6 +18,8 @@ import java.util.function.Consumer;
  * EXAMINE, so nothing is marked as seen, moved or deleted. The first read
  * goes back 90 days; later ones take the mails after the cursor, a limited
  * number per run, so a full mailbox is worked through over several runs.
+ * The cursor moves on after every mail, whether it could be read or not, so
+ * no mail is tried twice.
  */
 @Component
 @RequiredArgsConstructor(staticName = "create")
@@ -57,44 +56,23 @@ public final class MailFolderReader {
     Mailbox mailbox, String folderName, OpenMailFolder folder,
     Consumer<ReceivedMail> consumer
   ) throws MessagingException {
-    var uidValidity = folder.uidValidity();
-    var lastUid = lastUid(mailbox, folderName, uidValidity);
+    var progress = MailFolderProgress.of(cursorRepository, mailbox,
+      folderName, folder.uidValidity());
+    var lastUid = progress.lastUid();
     var pending = folder.pending(lastUid, Instant.now().minus(FIRST_READ),
       MAXIMUM_MAILS_PER_RUN);
-    var newestUid = process(folder, pending, consumer)
-      .orElse(lastUid.orElse(0L));
-    if (lastUid.isEmpty() && pending.size() < MAXIMUM_MAILS_PER_RUN) {
-      newestUid = Math.max(newestUid, folder.newestUid());
+    for (var message : pending) {
+      handOn(folder, message, consumer);
+      progress.advanceTo(folder.uid(message));
     }
-    save(mailbox, folderName, uidValidity, newestUid);
+    if (lastUid.isEmpty() && pending.size() < MAXIMUM_MAILS_PER_RUN) {
+      progress.advanceTo(folder.newestUid());
+    }
   }
 
   /**
-   * Empty if the folder was never read or its UIDs changed since.
-   */
-  private Optional<Long> lastUid(
-    Mailbox mailbox, String folderName, long uidValidity
-  ) {
-    return cursorRepository.findByMailboxIdAndFolder(mailbox.id(), folderName)
-      .join()
-      .filter(cursor -> cursor.isValidFor(uidValidity))
-      .map(MailFolderCursor::lastUid);
-  }
-
-  /**
-   * @return The UID of the last mail handed on
-   */
-  private Optional<Long> process(
-    OpenMailFolder folder, List<Message> messages,
-    Consumer<ReceivedMail> consumer
-  ) {
-    messages.forEach(message -> handOn(folder, message, consumer));
-    return messages.isEmpty() ? Optional.empty() :
-      Optional.of(folder.uid(messages.getLast()));
-  }
-
-  /**
-   * A mail that cannot be read is skipped rather than blocking the folder.
+   * A mail that cannot be read is skipped rather than blocking the folder,
+   * also one whose attachments exhaust the memory or the stack.
    */
   private void handOn(
     OpenMailFolder folder, Message message, Consumer<ReceivedMail> consumer
@@ -103,19 +81,10 @@ public final class MailFolderReader {
       if (message.getSize() <= MAXIMUM_MAIL_BYTES) {
         consumer.accept(mailParser.parse(message));
       }
-    } catch (MessagingException | IOException | RuntimeException exception) {
+    } catch (MessagingException | IOException | RuntimeException |
+      OutOfMemoryError | StackOverflowError exception) {
       log.warning("Skipped mail " + folder.uid(message) + ": " +
         exception.getMessage());
     }
-  }
-
-  private void save(
-    Mailbox mailbox, String folderName, long uidValidity, long lastUid
-  ) {
-    var cursor = cursorRepository.findByMailboxIdAndFolder(mailbox.id(),
-      folderName).join().orElseGet(() -> MailFolderCursor.create(
-        UUID.randomUUID(), mailbox.id(), folderName, uidValidity, 0));
-    cursor.advance(uidValidity, lastUid);
-    cursorRepository.save(cursor).join();
   }
 }

@@ -52,6 +52,13 @@ each mail Clarity keeps PDFs, XML files and attached (not inline) images of
 at most 10 MB, at most 20 per mail, including those inside forwarded mails.
 See [invoice-recognition.md](invoice-recognition.md) for how they are read.
 
+Anyone who knows the address can mail a file to it, so files are only read
+within limits: an image goes to Tesseract only as a PNG or JPEG of at most
+40 megapixels, and a PDF page larger than A3 is rendered at a lower
+resolution. The place in a folder is saved after every mail, and a mail that
+cannot be read, even one built to exhaust the memory, is skipped. One bad
+mail therefore never blocks the ones after it, and is not tried again.
+
 ## When a check fails
 
 The mailbox card shows why the last check failed:

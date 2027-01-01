@@ -31,11 +31,13 @@ public final class Ocr {
   }
 
   /**
-   * @param image A PNG or JPEG
+   * @param image A PNG or JPEG; anything else, and an image too large to be
+   *              a scan, is not handed to Tesseract
    */
   public Optional<String> read(byte[] image) {
-    return command().flatMap(tesseract -> TesseractRun.of(tesseract, log)
-      .outputFor(image));
+    return command().filter(_ -> ScanImage.of(image).isReadable())
+      .flatMap(tesseract -> TesseractRun.of(tesseract, log)
+        .outputFor(image));
   }
 
   /**
