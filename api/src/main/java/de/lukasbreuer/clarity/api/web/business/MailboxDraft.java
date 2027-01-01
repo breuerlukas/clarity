@@ -2,6 +2,7 @@ package de.lukasbreuer.clarity.api.web.business;
 
 import de.lukasbreuer.clarity.api.business.mail.MailSecurity;
 import de.lukasbreuer.clarity.api.business.mail.Mailbox;
+import de.lukasbreuer.clarity.api.secret.SecretBox;
 import de.lukasbreuer.clarity.api.web.request.ApiRequestBody;
 import lombok.With;
 
@@ -14,7 +15,10 @@ import java.util.UUID;
  * The connection details of a mailbox as the panel sends them, checked: a
  * host name or address, a port, TLS or STARTTLS, a user name and the folders
  * to read. An empty password means keeping the stored one, and an empty
- * outgoing folder means reading none.
+ * outgoing folder means reading none. The stored password is only ever used
+ * for the server and user name it was saved with; for any other the owner
+ * types it again, so nobody who got hold of a session can have it sent to a
+ * server of their own.
  */
 record MailboxDraft(
   String host, int port, MailSecurity security, String username,
@@ -66,6 +70,21 @@ record MailboxDraft(
 
   boolean hasPassword() {
     return !password.isEmpty();
+  }
+
+  /**
+   * @return The draft with the password stored for the mailbox, or nothing
+   *         if the draft names another server or user name
+   */
+  Optional<MailboxDraft> withPasswordOf(Mailbox mailbox, SecretBox secretBox) {
+    return Optional.of(mailbox).filter(this::hasLoginOf)
+      .map(stored -> withPassword(secretBox.decrypt(
+        stored.encryptedPassword())));
+  }
+
+  private boolean hasLoginOf(Mailbox mailbox) {
+    return host.equalsIgnoreCase(mailbox.host()) && port == mailbox.port() &&
+      username.equals(mailbox.username());
   }
 
   /**

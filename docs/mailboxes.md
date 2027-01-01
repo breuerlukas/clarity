@@ -33,7 +33,11 @@ login works, Clarity lists the folders to pick from:
   `Sent`, `Gesendet` or `[Gmail]/Gesendet`.
 
 The password is stored encrypted with the key in `secrets.key_file`
-(`/app/data/clarity.key` in Docker). It is never sent back to the panel.
+(`/app/data/clarity.key` in Docker). It is never sent back to the panel, and
+it is only used for the server and user name it was saved with: change the
+host, the port or the user name and Clarity asks for the password again.
+Otherwise someone who got hold of a session could point the mailbox at a
+server of their own and read the password there.
 
 ## 3. What is read
 

@@ -420,6 +420,7 @@
       "1007": "Check the server, addresses and password.",
       "1008": "The test mail couldn't be sent. Check server, port and login.",
       "1009": "Save the settings first.",
+      "1012": "Enter the password again for another server or user name.",
       "9000": "The demo sends no mails."
     }
   },
@@ -756,6 +757,7 @@
       "6001": "This mailbox no longer exists.",
       "6002": "Connecting or signing in failed. Please check server, port, encryption and login.",
       "6003": "The mailbox has no such folder. Load the folders and pick one.",
+      "6004": "Enter the password again for another server or user name.",
       "7000": "Please check the fields. Invoice number, date and gross amount are required.",
       "7001": "This invoice no longer exists.",
       "7002": "This booking no longer exists.",

@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Comparator;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
@@ -27,7 +28,8 @@ import java.util.concurrent.CompletableFuture;
  * changes them. A mailbox is only saved once the api could log in and found
  * its folders; the password is stored encrypted and never sent back. Error
  * codes: 6000 invalid mailbox, 6001 unknown mailbox, 6002 connection or
- * login failed, 6003 folder not found, 5001 unknown or personal space.
+ * login failed, 6003 folder not found, 6004 the password is needed again
+ * for another server or user name, 5001 unknown or personal space.
  */
 @RestController
 @RequiredArgsConstructor
@@ -100,15 +102,17 @@ public final class MailboxController {
   }
 
   /**
-   * Without a new password the login is tried with the stored one.
+   * Without a new password the login is tried with the stored one, as long
+   * as server and user name stay the saved ones.
    */
   private CompletableFuture<ApiResponse> update(
     Mailbox mailbox, MailboxDraft draft
   ) {
-    var complete = draft.hasPassword() ? draft :
-      draft.withPassword(secretBox.decrypt(mailbox.encryptedPassword()));
-    return connection.whenVerified(complete,
-      () -> save(edit(mailbox, draft)));
+    var complete = draft.hasPassword() ? Optional.of(draft) :
+      draft.withPasswordOf(mailbox, secretBox);
+    return complete.map(verifiable -> connection.whenVerified(verifiable,
+        () -> save(edit(mailbox, draft))))
+      .orElseGet(() -> ApiResponse.error(6004).future());
   }
 
   /**
