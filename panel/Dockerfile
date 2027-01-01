@@ -13,9 +13,15 @@ FROM nginx:1.31.11-alpine
 RUN apk upgrade --no-cache
 
 COPY --from=build /app/dist /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# A template: the image's entrypoint writes it to conf.d on every start, with
+# TRUSTED_PROXY filled in. Nothing reaches the panel from the default, so
+# unless a compose file names a reverse proxy, no forwarded address is
+# believed.
+COPY nginx.conf /etc/nginx/templates/default.conf.template
+ENV TRUSTED_PROXY=127.0.0.1
 
-RUN chown -R 1000:1000 /usr/share/nginx/html /etc/nginx/conf.d \
+RUN rm /etc/nginx/conf.d/default.conf && \
+    chown -R 1000:1000 /usr/share/nginx/html /etc/nginx/conf.d \
       /var/cache/nginx /var/run /run /tmp
 
 USER 1000

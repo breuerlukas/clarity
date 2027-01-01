@@ -22,6 +22,11 @@ services:
     build: !reset null
     image: ghcr.io/breuerlukas/clarity-panel:latest
     ports: !reset []
+    environment:
+      # No port of the panel is published here, so Caddy is all that reaches
+      # it, and the visitor's address it reports is believed whatever
+      # address Docker gave Caddy.
+      TRUSTED_PROXY: 0.0.0.0/0
     mem_limit: 64m
     cpus: 0.25
   caddy:

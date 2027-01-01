@@ -44,6 +44,11 @@ services:
   panel:
     build: ./panel
     restart: unless-stopped
+    environment:
+      # Only with a reverse proxy of your own in front: the address it
+      # reaches the panel from, so the visitor's address it reports is
+      # believed (docs/server.md). By default nobody is believed.
+      TRUSTED_PROXY: ${TRUSTED_PROXY:-127.0.0.1}
     ports:
       # Only reachable from this machine by default. To use Clarity on your
       # phone, reach it through a VPN or an HTTPS reverse proxy instead of
