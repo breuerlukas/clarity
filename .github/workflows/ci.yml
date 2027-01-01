@@ -75,6 +75,16 @@ jobs:
       - run: npm test
       - run: npm run build
 
+      # The image's entrypoint fills TRUSTED_PROXY into nginx.conf on every
+      # start; a mistake there would only show once the server pulled the
+      # image. Checked for the default and for the server setup.
+      - name: Check the nginx configuration in the image
+        run: |
+          docker build --tag clarity-panel-check .
+          docker run --rm --add-host api:127.0.0.1 clarity-panel-check nginx -t
+          docker run --rm --add-host api:127.0.0.1 \
+            --env TRUSTED_PROXY=0.0.0.0/0 clarity-panel-check nginx -t
+
   # Publishes the images the server pulls on a timer (docs/server.md). Only
   # on a push to main, never for a pull request, so only what landed on main
   # gets deployed. The images hold no secrets: config.ini, the Enable Banking

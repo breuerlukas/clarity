@@ -177,10 +177,16 @@ services:
   sessions are HttpOnly, Secure, SameSite=Strict cookies that end with the
   browser, or five minutes after the last open tab is gone.
 - Caddy sends HSTS, so the browser never tries plain HTTP again.
-- The edge passes 443 through by SNI, so Caddy and Clarity see the edge
-  proxy's address, not the visitor's. The login throttle and the session
-  list therefore show one address for everyone. If that matters, enable the
-  PROXY protocol between edge and Caddy.
+- Five wrong logins lock an address out for 15 minutes, so Clarity has to
+  know the visitor's address: Caddy reports it, and the panel believes it
+  because nothing but Caddy reaches the panel in this setup
+  (`TRUSTED_PROXY` in `docker-compose.server.yml`).
+- The edge passes 443 through by SNI, so Caddy itself sees the edge proxy's
+  address, not the visitor's. Then everyone shares one address: the session
+  list shows it for all, and five wrong logins by anyone lock the owner out
+  too. Enable the PROXY protocol between edge and Caddy to avoid that
+  (`proxy_protocol on;` in the edge's `stream` server, and the
+  `proxy_protocol` listener wrapper in Caddy's global options).
 - To be reachable only from home or a VPN, add a matcher to the Caddyfile,
   e.g. `@outside not remote_ip 192.168.178.0/24 10.8.0.0/24` with
   `respond @outside 403`, and leave the domain out of public DNS if possible.
