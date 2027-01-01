@@ -25,8 +25,9 @@ import java.util.function.Supplier;
  * Fetches new mails of every mailbox every 15 minutes, or of one space when
  * the owner asks, and matches payments afterwards. The sent folder is read
  * first, so a payment advice finds the invoice it announces even when both
- * arrived since the last check. Only one check runs at a time. A failing
- * mailbox records why on itself and the others go on.
+ * arrived since the last check. Only one check runs at a time, beside the
+ * one thread all timed jobs share, so a slow mailbox never holds up the bank
+ * sync. A failing mailbox records why on itself and the others go on.
  */
 @Component
 @RequiredArgsConstructor
@@ -44,7 +45,8 @@ public final class MailCheck {
   @Scheduled(fixedDelay = 15, initialDelay = 2, timeUnit = TimeUnit.MINUTES)
   void checkAll() {
     if (running.compareAndSet(false, true)) {
-      checkAndRelease(mailboxRepository::findAll);
+      CompletableFuture.runAsync(() ->
+        checkAndRelease(mailboxRepository::findAll));
     }
   }
 

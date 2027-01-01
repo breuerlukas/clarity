@@ -44,11 +44,13 @@ final class MailParts {
   }
 
   /**
-   * The plain text, or the HTML text without its tags if there is none.
+   * The plain text, or the HTML text without its tags if there is none. A
+   * tag ends at the next bracket of either kind, so a row of unclosed ones
+   * is not searched to the end of the mail once each.
    */
   String body() {
     return !plainBody.isEmpty() ? plainBody.toString() :
-      htmlBody.toString().replaceAll("<[^>]*>", " ");
+      htmlBody.toString().replaceAll("<[^<>]*>", " ");
   }
 
   List<InvoiceFile> attachments() {
