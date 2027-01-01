@@ -9,15 +9,18 @@ import java.util.Optional;
 /**
  * An amount as invoices print it: German "1.234,56", English "1,234.56", or
  * plain "1234.56". The last separator followed by exactly one or two digits
- * is the decimal one.
+ * is the decimal one. A row of digits longer than any amount is none; it
+ * would only cost time to parse.
  */
 @RequiredArgsConstructor(staticName = "of")
 public final class AmountText {
+  private static final int MAXIMUM_LENGTH = 24;
+
   private final String text;
 
   public Optional<BigDecimal> value() {
     var digits = text.replaceAll("[^0-9,.\\-]", "");
-    if (!digits.matches(".*[0-9].*")) {
+    if (digits.length() > MAXIMUM_LENGTH || !digits.matches(".*[0-9].*")) {
       return Optional.empty();
     }
     return parse(withDecimalPoint(digits));

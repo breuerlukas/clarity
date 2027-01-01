@@ -13,13 +13,17 @@ import java.util.stream.IntStream;
 /**
  * Reads {@code invoice-vocabulary.json} and turns its phrases into an
  * {@link InvoiceVocabulary}: headings at the start of a line, and labels
- * followed by the number, amount or date they name.
+ * followed by the number, amount or date they name. The text comes from
+ * mails anyone can send, so no expression may look at the same run of
+ * whitespace twice: the gap after a label is one run with at most one
+ * colon or dot in it, and a heading is looked for on its own line only.
  */
 @RequiredArgsConstructor(staticName = "of")
 final class InvoiceVocabularyFile {
   private static final String RESOURCE = "/invoice-vocabulary.json";
   private static final int FLAGS = AmountLabels.FLAGS;
-  private static final String LABEL_END = "\\.?\\s*[:.]?\\s*";
+  private static final String LABEL_END = "\\.?\\s*(?:[:.]\\s*)?";
+  private static final String LINE_START = "^[ \\t\\x0B\\f]*";
   private static final String NUMBER =
     "([A-Z0-9][A-Z0-9\\-/_.]{1,30}[A-Z0-9])";
   private static final String TAX_RATE =
@@ -54,7 +58,7 @@ final class InvoiceVocabularyFile {
   }
 
   private Pattern lineStart(String key) {
-    return Pattern.compile("^\\s*" + phrases(key).anyOf() + "\\b",
+    return Pattern.compile(LINE_START + phrases(key).anyOf() + "\\b",
       FLAGS | Pattern.MULTILINE);
   }
 

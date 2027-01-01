@@ -50,10 +50,21 @@ public final class PdfInvoiceReader {
     return new PdfContent(xml, text, false);
   }
 
+  /**
+   * Stops where {@link PdfText} is full and keeps what was read until then.
+   */
   private String text(PDDocument document) throws IOException {
     var stripper = new PDFTextStripper();
     stripper.setEndPage(MAXIMUM_TEXT_PAGES);
-    return stripper.getText(document);
+    var text = PdfText.create();
+    try {
+      stripper.writeText(document, text);
+    } catch (IOException exception) {
+      if (!text.isFull()) {
+        throw exception;
+      }
+    }
+    return text.collected();
   }
 
   private long letters(String text) {

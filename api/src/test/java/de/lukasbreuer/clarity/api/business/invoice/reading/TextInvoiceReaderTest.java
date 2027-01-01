@@ -3,10 +3,12 @@ package de.lukasbreuer.clarity.api.business.invoice.reading;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 final class TextInvoiceReaderTest {
@@ -86,5 +88,21 @@ final class TextInvoiceReaderTest {
     assertEquals(LocalDate.of(2026, 10, 3), fields.invoiceDate());
     assertEquals(LocalDate.of(2026, 10, 17), fields.dueDate());
     assertEquals(new BigDecimal("59.50"), fields.grossAmount());
+  }
+
+  /**
+   * Anyone can mail a text; none may keep the reader busy for long.
+   */
+  @Test
+  void staysFastOnLongRunsOfWhitespace() {
+    assertTimeoutPreemptively(Duration.ofSeconds(5),
+      this::readLongRunsOfWhitespace);
+  }
+
+  private void readLongRunsOfWhitespace() {
+    var spaces = " ".repeat(200_000);
+    reader.read("Rechnungsnr" + spaces, RECEIVED);
+    reader.read("Rechnungsdatum" + spaces, RECEIVED);
+    reader.read("\n".repeat(200_000), RECEIVED);
   }
 }

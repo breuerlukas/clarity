@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -57,6 +59,20 @@ final class PdfInvoiceReaderTest {
     assertTrue(invoice.needsReview());
     assertEquals("4711", invoice.fields().number());
     assertEquals(new BigDecimal("59.50"), invoice.fields().grossAmount());
+  }
+
+  /**
+   * A small PDF can unfold into far more text than any invoice has.
+   */
+  @Test
+  void readsOnlyTheStartOfEndlessText() throws IOException {
+    var lines = new ArrayList<>(List.of("Rechnung", "Rechnungsnummer: 4711",
+      "Gesamtbetrag 59,50 EUR"));
+    lines.addAll(Collections.nCopies(5_000, "x".repeat(100)));
+    var result = recognise(new InvoiceFile("4711.pdf", "application/pdf",
+      InvoicePdf.of(lines, null).bytes()));
+    assertEquals("4711", result.invoice().orElseThrow().fields().number());
+    assertTrue(result.text().length() <= 200_000);
   }
 
   @Test

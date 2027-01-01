@@ -10,12 +10,14 @@ import jakarta.mail.internet.MimeMultipart;
 import jakarta.mail.util.ByteArrayDataSource;
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
 import java.util.Date;
 import java.util.List;
 import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 final class MailParserTest {
@@ -43,6 +45,20 @@ final class MailParserTest {
     assertTrue(isAdvice("Zahlungsavis 4711", ""));
     assertTrue(isAdvice("Payment", "Remittance advice for RE-1"));
     assertFalse(isAdvice("Rechnung 4711", "Anbei die Rechnung"));
+  }
+
+  /**
+   * Unclosed tags used to be scanned to the end of the mail, once each.
+   */
+  @Test
+  void stripsTagsOfBrokenHtmlQuickly() throws Exception {
+    var message = new MimeMessage(Session.getInstance(new Properties()));
+    message.setContent("<p>Rechnung</p>" + "<".repeat(90_000), "text/html");
+    message.saveChanges();
+    var mail = assertTimeoutPreemptively(Duration.ofSeconds(5),
+      () -> parser.parse(message));
+    assertTrue(mail.body().contains("Rechnung"));
+    assertFalse(mail.body().contains("<p>"));
   }
 
   private boolean isAdvice(String subject, String body) {

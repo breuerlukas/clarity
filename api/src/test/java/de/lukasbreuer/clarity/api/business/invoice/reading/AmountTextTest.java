@@ -28,4 +28,11 @@ final class AmountTextTest {
   void ignoresTextWithoutDigits() {
     assertTrue(AmountText.of("EUR").value().isEmpty());
   }
+
+  @Test
+  void ignoresNumbersLongerThanAnyAmount() {
+    assertTrue(AmountText.of("9".repeat(100_000)).value().isEmpty());
+    assertEquals(new BigDecimal("999999999999.99"),
+      AmountText.of("999.999.999.999,99").value().orElseThrow());
+  }
 }
