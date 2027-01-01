@@ -4,7 +4,9 @@ Clarity mails the owner about what happens while the panel is closed. It
 sends through the owner's own SMTP server (Jakarta Mail, SSL/TLS or
 STARTTLS, certificate checked); no push service or other third party is
 involved. The settings live in one `notification_settings` row, the SMTP
-password encrypted with the `SecretBox` like mailbox passwords.
+password encrypted with the `SecretBox` like mailbox passwords. Like those
+it is only used for the server and user name it was saved with; for another
+host, port or user name it has to be entered again.
 
 ## Events
 

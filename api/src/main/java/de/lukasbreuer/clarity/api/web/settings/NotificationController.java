@@ -23,7 +23,8 @@ import java.util.concurrent.CompletableFuture;
 /**
  * Where notifications go, which ones, and a test mail through the saved
  * settings. Error codes: 1007 invalid settings or no password yet, 1008
- * the test mail could not be sent, 1009 nothing saved yet.
+ * the test mail could not be sent, 1009 nothing saved yet, 1012 the
+ * password is needed again for another server or user name.
  */
 @RestController
 @RequiredArgsConstructor
@@ -57,6 +58,9 @@ public final class NotificationController {
   ) {
     if (stored.isEmpty() && !draft.hasPassword()) {
       return ApiResponse.error(1007).future();
+    }
+    if (!draft.hasPassword() && !draft.hasLoginOf(stored.get())) {
+      return ApiResponse.error(1012).future();
     }
     var settings = stored.orElse(draft.settings());
     settings.edit(draft.settings(), draft.hasPassword() ?

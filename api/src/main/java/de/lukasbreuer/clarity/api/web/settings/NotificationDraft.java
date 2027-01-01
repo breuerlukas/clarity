@@ -12,7 +12,10 @@ import java.util.UUID;
 /**
  * The notification settings as the panel sends them, checked: an SMTP host
  * and port, TLS or STARTTLS, a user name, valid sender and recipient
- * addresses and a known language. An empty password keeps the stored one.
+ * addresses and a known language. An empty password keeps the stored one,
+ * but only for the server and user name it was saved with: for any other
+ * the owner types it again, so nobody who got hold of a session can have it
+ * sent to a server of their own.
  */
 record NotificationDraft(NotificationSettings settings, String password) {
   private static final String HOST_PATTERN = "[A-Za-z0-9.:\\-\\[\\]]{1,253}";
@@ -48,5 +51,11 @@ record NotificationDraft(NotificationSettings settings, String password) {
 
   boolean hasPassword() {
     return !password.isEmpty();
+  }
+
+  boolean hasLoginOf(NotificationSettings stored) {
+    return settings.host().equalsIgnoreCase(stored.host()) &&
+      settings.port() == stored.port() &&
+      settings.username().equals(stored.username());
   }
 }

@@ -420,6 +420,7 @@
       "1007": "Prüf Server, Adressen und Passwort.",
       "1008": "Die Testmail ließ sich nicht senden. Prüf Server, Port und Login.",
       "1009": "Speichere die Einstellungen zuerst.",
+      "1012": "Gib das Passwort für einen anderen Server oder Benutzernamen neu ein.",
       "9000": "Die Demo verschickt keine Mails."
     }
   },
@@ -756,6 +757,7 @@
       "6001": "Dieses Postfach gibt es nicht mehr.",
       "6002": "Die Verbindung oder Anmeldung ist fehlgeschlagen. Bitte prüf Server, Port, Verschlüsselung und Zugangsdaten.",
       "6003": "Diesen Ordner gibt es im Postfach nicht. Lade die Ordner und wähl einen aus.",
+      "6004": "Gib das Passwort für einen anderen Server oder Benutzernamen neu ein.",
       "7000": "Bitte prüf die Angaben. Rechnungsnummer, Datum und Bruttobetrag sind nötig.",
       "7001": "Diese Rechnung gibt es nicht mehr.",
       "7002": "Diese Buchung gibt es nicht mehr.",
